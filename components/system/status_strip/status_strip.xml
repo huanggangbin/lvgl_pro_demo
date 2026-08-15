@@ -1,0 +1,27 @@
+<component>
+	<previews>
+		<preview name="default" width="296" height="52" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="title" type="string" default="设备就绪" />
+		<prop name="item1" type="string" default="杯子" />
+		<prop name="item2" type="string" default="秤盘" />
+	</api>
+
+	<styles>
+		<!-- pad / gap 走 row 的局部样式（见 <view>）：局部样式优先级高于命名样式，
+		     在这里写 pad_hor、pad_column 会被静默覆盖。 -->
+		<style name="style_status" bg_color="#color_dark_panel" bg_opa="100%" radius="#radius_sm" border_width="1" border_color="#color_track" border_opa="#opa_border" />
+	</styles>
+
+	<view extends="row" width="100%" height="#home_status_h" pad="#space_md" gap="#space_sm" vertical_align="center">
+		<style name="style_status" />
+		<lv_label text="$title" style_text_font="font_cn_sm" style_text_color="#color_accent" />
+		<container grow="1" pad="0" />
+		<lv_label text="•" style_text_font="font_body" style_text_color="#color_accent" />
+		<lv_label text="$item1" style_text_font="font_cn_sm" style_text_opa="#opa_emphasis_muted" />
+		<lv_label text="•" style_text_font="font_body" style_text_color="#color_accent" />
+		<lv_label text="$item2" style_text_font="font_cn_sm" style_text_opa="#opa_emphasis_muted" />
+	</view>
+</component>

@@ -1,0 +1,4 @@
+<component>
+	<previews><preview name="default" width="300" height="180" style_bg_color="#color_dark_bg" /></previews>
+	<view extends="dialog_card" title="缺粉" message="请补充茶粉后点击补料" action_text="补料" close_subject="subject_show_refill" />
+</component>

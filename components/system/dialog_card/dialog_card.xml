@@ -1,0 +1,27 @@
+<component>
+	<previews>
+		<preview name="default" width="300" height="200" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="title" type="string" default="提示" />
+		<prop name="message" type="string" default="请确认当前操作" />
+		<prop name="action_text" type="string" default="确认" />
+		<prop name="close_subject" type="subject" default="subject_show_tip" />
+	</api>
+
+	<styles>
+		<!-- pad 走 column 的局部样式（见 <view>）：局部样式优先级高于命名样式，
+		     在这里写 pad_all 会被静默覆盖。pad_row 是行间距，不受影响。 -->
+		<style name="style_dialog" width="#dialog_w" bg_color="#color_dark_surface" bg_opa="100%" radius="#radius_default" border_width="1" border_color="#color_track" border_opa="40%" pad_row="#space_md" flex_cross_place="center" flex_track_place="center" />
+	</styles>
+
+	<view extends="column" width="#dialog_w" pad="#space_lg" gap="#space_md" horizontal_align="center">
+		<style name="style_dialog" />
+		<lv_label text="$title" style_text_font="font_cn" style_text_color="#color_dark_text" />
+		<lv_label text="$message" width="100%" style_text_font="font_cn" style_text_align="center" style_text_opa="#opa_supporting" />
+		<secondary_button text="$action_text" height="#touch_icon_md">
+			<subject_set_int_event trigger="clicked" subject="$close_subject" value="0" />
+		</secondary_button>
+	</view>
+</component>

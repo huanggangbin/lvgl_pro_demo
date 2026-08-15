@@ -1,0 +1,7 @@
+<component>
+	<previews><preview name="default" width="320" height="52" style_bg_color="#color_dark_bg" /></previews>
+	<view extends="row" width="100%" pad="#space_lg" gap="#space_sm" horizontal_align="start">
+		<nav_chip text="模式一" mode="1" /><nav_chip text="模式二" mode="2" /><nav_chip text="模式三" mode="3" />
+		<nav_chip text="模式四" mode="4" /><nav_chip text="模式五" mode="5" /><nav_chip text="模式六" mode="6" />
+	</view>
+</component>

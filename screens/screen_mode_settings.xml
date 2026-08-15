@@ -1,0 +1,19 @@
+<screen permanent="true">
+	<view extends="screen_scaffold">
+		<screen_scaffold-content>
+			<app_bar title="模式设置" back_screen="screen_settings" />
+			<mode_selector />
+			<column width="100%" grow="1" pad="#space_lg" gap="#space_lg">
+				<section_header title="当前配方" trailing="" />
+				<lv_label bind_text="subject_edit_mode" bind_text-fmt="配方 %d" style_text_font="font_cn" style_text_color="#color_accent" />
+				<param_field label="水量" unit="g" value="120.0" />
+				<param_field label="粉量" unit="g" value="5.0" />
+				<param_field label="水温" unit="C" value="70" />
+				<row width="100%" gap="#space_sm"><lv_label text="搅拌阶段" width="72" style_text_opa="#opa_muted" style_text_font="font_cn_sm" /><container grow="1" pad="0"><lv_label text="s" width="100%" style_text_opa="#opa_muted" style_text_align="center" /></container><container grow="1" pad="0"><lv_label text="%" width="100%" style_text_opa="#opa_muted" style_text_align="center" /></container></row>
+				<stir_row stage="分段一" duration="10" speed="40" /><stir_row stage="分段二" duration="30" speed="80" /><stir_row stage="分段三" duration="15" speed="50" />
+				<lv_label text="分段一：预分散 · 分段二：打泡 · 分段三：均质" width="100%" style_text_align="center" style_text_opa="#opa_subtle" style_text_font="font_cn_sm" />
+			</column>
+			<container width="100%" pad="0"><bind_flag_if_eq flag="hidden" subject="subject_show_numpad" ref_value="0" /><num_keypad /></container>
+		</screen_scaffold-content>
+	</view>
+</screen>

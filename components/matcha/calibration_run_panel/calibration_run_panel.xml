@@ -1,0 +1,18 @@
+<component>
+	<previews><preview name="default" width="320" height="760" style_bg_color="#color_dark_bg" /></previews>
+	<api>
+		<prop name="title" type="string" default="出水校准" />
+		<prop name="instruction" type="string" default="将校准容器放到出茶口下方，再开始校准" />
+		<prop name="visible_subject" type="subject" default="subject_show_calib_water" />
+	</api>
+	<view extends="column" width="100%" grow="1" pad="#space_lg" gap="#space_lg" horizontal_align="center">
+		<bind_flag_if_eq flag="hidden" subject="$visible_subject" ref_value="0" />
+		<lv_label text="$title" style_text_font="font_cn_title" />
+		<lv_label bind_text="subject_calib_time" bind_text-fmt="上次校准：%s" width="100%" style_text_align="right" style_text_opa="#opa_muted" style_text_font="font_cn_sm" />
+		<container grow="1" />
+		<lv_label text="$instruction" width="100%" style_text_align="center" style_text_font="font_cn" />
+		<container grow="1" />
+		<primary_button text="开始校准"><subject_set_string_event trigger="clicked" subject="subject_calib_time" value="just now" /></primary_button>
+		<container grow="1" />
+	</view>
+</component>

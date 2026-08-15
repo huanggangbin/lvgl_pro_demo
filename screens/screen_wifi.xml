@@ -1,0 +1,22 @@
+<screen permanent="true">
+	<view extends="screen_scaffold">
+		<screen_scaffold-content>
+			<app_bar title="网络连接" back_screen="screen_home" />
+			<column width="100%" grow="1" pad="#space_lg" gap="#space_lg">
+				<wifi_status />
+				<section_header title="附近网络" trailing="扫描" />
+				<wifi_network_row ssid="AUTATA-Shop" rssi="-48" />
+				<wifi_network_row ssid="Guest-WiFi" rssi="-72" />
+				<wifi_network_row ssid="Office-5G" rssi="-61" />
+				<lv_label text="已选网络" style_text_opa="#opa_muted" style_text_font="font_cn_sm" />
+				<lv_label bind_text="subject_wifi_ssid" style_text_color="#color_accent" style_text_font="font_h4" />
+				<text_input name="wifi_password" placeholder="Password" password="true" width="100%"><subject_set_int_event subject="subject_show_keyboard" trigger="focused" value="1" /><subject_set_int_event subject="subject_show_keyboard" trigger="defocused" value="0" /></text_input>
+				<row width="100%" gap="#space_md">
+					<container grow="1" pad="0"><secondary_button text="扫描" /></container>
+					<container grow="1" pad="0"><primary_button text="连接" height="#control_h_lg"><subject_set_int_event trigger="clicked" subject="subject_wifi_connected" value="1" /></primary_button></container>
+				</row>
+			</column>
+			<keyboard name="wifi_kb" textarea="wifi_password" floating="true" align="bottom_mid"><bind_flag_if_eq flag="hidden" subject="subject_show_keyboard" ref_value="0" /><subject_set_int_event trigger="cancel" value="0" subject="subject_show_keyboard" /><subject_set_int_event trigger="ready" value="0" subject="subject_show_keyboard" /></keyboard>
+		</screen_scaffold-content>
+	</view>
+</screen>

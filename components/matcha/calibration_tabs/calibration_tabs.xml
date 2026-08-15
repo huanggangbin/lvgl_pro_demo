@@ -1,0 +1,8 @@
+<component>
+	<previews><preview name="default" width="320" height="76" style_bg_color="#color_dark_bg" /></previews>
+	<view extends="row" width="100%" pad="#space_lg" gap="#space_sm">
+		<container grow="1" pad="0"><secondary_button text="出水" height="#control_h_md"><subject_set_int_event trigger="clicked" subject="subject_calib_tab" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_water" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_powder" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_scale" value="0" /></secondary_button></container>
+		<container grow="1" pad="0"><secondary_button text="出粉" height="#control_h_md"><subject_set_int_event trigger="clicked" subject="subject_calib_tab" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_water" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_powder" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_scale" value="0" /></secondary_button></container>
+		<container grow="1" pad="0"><secondary_button text="秤盘" height="#control_h_md"><subject_set_int_event trigger="clicked" subject="subject_calib_tab" value="2" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_water" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_powder" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_scale" value="1" /></secondary_button></container>
+	</view>
+</component>

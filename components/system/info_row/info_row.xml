@@ -1,0 +1,17 @@
+<component>
+	<previews>
+		<preview name="default" width="296" height="76" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="label" type="string" default="设备型号" />
+		<prop name="value" type="string" default="AUTATA Matcha Bar" />
+	</api>
+
+	<view extends="surface_card" gap="#space_sm">
+		<surface_card-content>
+			<lv_label text="$label" style_text_font="font_cn_sm" style_text_opa="#opa_muted" />
+			<lv_label text="$value" style_text_font="font_h5" style_text_color="#color_dark_text" />
+		</surface_card-content>
+	</view>
+</component>

@@ -1,0 +1,15 @@
+<screen permanent="true">
+	<view extends="screen_scaffold">
+		<screen_scaffold-content>
+			<app_bar title="关于本机" back_screen="screen_settings" />
+			<column width="100%" grow="1" pad="#space_lg" gap="#space_lg">
+				<device_identity />
+				<device_subject_info_row label="设备型号" value_subject="subject_about_model" />
+				<device_subject_info_row label="固件版本" value_subject="subject_about_fw" />
+				<device_subject_info_row label="序列号" value_subject="subject_about_sn" />
+				<device_info_row label="屏幕" value="320 x 960" />
+				<lv_label text="扫码订单功能已预留，可按订单自动调用配方" width="100%" style_text_font="font_cn_sm" style_text_opa="#opa_muted" style_text_align="center" />
+			</column>
+		</screen_scaffold-content>
+	</view>
+</screen>

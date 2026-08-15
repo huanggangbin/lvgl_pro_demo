@@ -1,0 +1,14 @@
+<component>
+	<previews><preview name="default" width="88" height="40" style_bg_color="#color_dark_bg" /><preview name="selected" width="88" height="40" style_bg_color="#color_dark_bg"><set_subject name="subject_edit_mode" value="1" /></preview></previews>
+	<api><prop name="text" type="string" default="模式一" /><prop name="mode" type="int" default="1" /></api>
+	<styles>
+		<style name="style_chip" bg_color="#color_chip" bg_opa="100%" radius="20" border_width="1" border_color="#color_track" border_opa="#opa_border" pad_hor="#space_md" pad_ver="#space_sm" shadow_width="0" />
+		<style name="style_pressed" bg_color="#color_accent_soft" bg_opa="100%" />
+		<style name="style_selected" bg_color="#color_accent" bg_opa="100%" border_color="#color_accent" /><style name="style_text_selected" text_color="#color_accent_text" />
+	</styles>
+	<view extends="lv_button" width="content" height="#control_h_sm" flex_flow="row" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center">
+		<style name="style_chip" /><style name="style_pressed" selector="pressed" /><bind_style name="style_selected" subject="subject_edit_mode" ref_value="$mode" />
+		<subject_set_int_event trigger="clicked" subject="subject_edit_mode" value="$mode" />
+		<lv_label text="$text" style_text_font="font_cn_sm" style_text_color="#color_dark_text"><bind_style name="style_text_selected" subject="subject_edit_mode" ref_value="$mode" /></lv_label>
+	</view>
+</component>

@@ -1,0 +1,15 @@
+<component>
+	<previews>
+		<preview name="default" width="320" height="960" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<slot name="content" />
+	</api>
+
+	<view extends="base_box" width="100%" height="100%" flex_flow="column">
+		<style name="style_matcha_screen" />
+		<style name="style_scrollbar" selector="scrollbar" />
+		<container name="content" width="100%" grow="1" pad="0" gap="0" />
+	</view>
+</component>

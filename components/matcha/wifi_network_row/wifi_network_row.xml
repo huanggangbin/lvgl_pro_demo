@@ -1,0 +1,17 @@
+<component>
+	<previews><preview name="default" width="296" height="60" style_bg_color="#color_dark_bg" /></previews>
+	<api>
+		<prop name="ssid" type="string" default="AUTATA-Shop" />
+		<prop name="rssi" type="string" default="-48" />
+	</api>
+	<styles>
+		<style name="style_row" bg_color="#color_dark_panel" bg_opa="100%" radius="#radius_default" border_width="1" border_color="#color_track" border_opa="#opa_muted" shadow_width="0" pad_hor="#space_lg" flex_main_place="space_between" flex_cross_place="center" flex_track_place="center" />
+		<style name="style_pressed" bg_color="#color_accent_soft" bg_opa="100%" />
+	</styles>
+	<view extends="lv_button" width="100%" height="#list_row_h" flex_flow="row">
+		<style name="style_row" /><style name="style_pressed" selector="pressed" />
+		<subject_set_string_event trigger="clicked" subject="subject_wifi_ssid" value="$ssid" />
+		<lv_label text="$ssid" style_text_font="font_body" />
+		<lv_label text="$rssi" style_text_font="font_body" style_text_opa="#opa_subtle" />
+	</view>
+</component>

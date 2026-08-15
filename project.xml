@@ -1,0 +1,8 @@
+<project lvgl_version="9.5.0" theme="simple">
+	<targets>
+		<!-- Keep name target1 so template components (h1 etc.) if_target still validate -->
+		<target name="target1">
+			<display width="320" height="960" />
+		</target>
+	</targets>
+</project>

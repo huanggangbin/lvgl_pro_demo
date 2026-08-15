@@ -1,0 +1,14 @@
+<component>
+	<previews><preview name="default" width="296" height="124" style_bg_color="#color_dark_bg" /></previews>
+	<view extends="accent_card" gap="#space_sm">
+		<accent_card-content>
+			<lv_label text="网络状态" style_text_font="font_cn_sm" style_text_color="#color_accent" />
+			<row width="100%" vertical_align="center">
+				<lv_label bind_text="subject_wifi_connected" bind_text-fmt="已连接" style_text_font="font_cn_title" />
+				<container grow="1" pad="0" />
+				<lv_label bind_text="subject_wifi_rssi" bind_text-fmt="%d dBm" style_text_font="font_cn_sm" style_text_color="#color_accent" />
+			</row>
+			<lv_label bind_text="subject_wifi_ip" bind_text-fmt="设备地址  %s" style_text_font="font_cn_sm" style_text_opa="#opa_supporting" />
+		</accent_card-content>
+	</view>
+</component>

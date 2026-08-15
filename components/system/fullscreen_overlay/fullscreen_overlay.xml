@@ -1,0 +1,20 @@
+<component>
+	<previews>
+		<preview name="default" width="320" height="960" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="visible_subject" type="subject" default="subject_work_visible" />
+		<slot name="content" />
+	</api>
+
+	<styles>
+		<style name="style_fullscreen" bg_color="#color_dark_bg" bg_opa="100%" border_width="0" pad_all="0" />
+	</styles>
+
+	<view extends="lv_obj" width="100%" height="100%" floating="true" align="center" flex_flow="column">
+		<style name="style_fullscreen" />
+		<bind_flag_if_eq flag="hidden" subject="$visible_subject" ref_value="0" />
+		<container name="content" width="100%" height="100%" pad="0" />
+	</view>
+</component>

@@ -1,0 +1,33 @@
+<component>
+	<previews><preview name="default" width="320" height="760" style_bg_color="#color_dark_bg" /></previews>
+	<view extends="column" width="100%" grow="1" pad="#space_lg" gap="#space_md" horizontal_align="center">
+		<bind_flag_if_eq flag="hidden" subject="subject_show_calib_scale" ref_value="0" />
+		<lv_label text="秤盘校准" style_text_font="font_cn_title" />
+		<lv_label bind_text="subject_calib_time" bind_text-fmt="上次校准：%s" width="100%" style_text_align="right" style_text_opa="#opa_muted" style_text_font="font_cn_sm" />
+		<row width="100%" gap="#space_sm" vertical_align="center">
+			<lv_label text="1 清空" style_text_color="#color_accent" style_text_font="font_cn_sm" /><lv_label text="-" style_text_opa="#opa_subtle" />
+			<lv_label text="2 放砝码" style_text_opa="#opa_muted" style_text_font="font_cn_sm" /><lv_label text="-" style_text_opa="#opa_subtle" />
+			<lv_label text="3 完成" style_text_opa="#opa_muted" style_text_font="font_cn_sm" />
+		</row>
+		<container grow="1" />
+		<column width="100%" gap="#space_md" pad="0" horizontal_align="center">
+			<bind_flag_if_eq flag="hidden" subject="subject_scale_step1" ref_value="0" />
+			<lv_label text="请清空秤盘" style_text_font="font_cn_title" />
+			<lv_label bind_text="subject_scale_weight_x10" bind_text-fmt="当前重量：%d" style_text_color="#color_accent" style_text_font="font_cn" />
+			<primary_button text="确认清空"><subject_set_int_event trigger="clicked" subject="subject_scale_step" value="2" /><subject_set_int_event trigger="clicked" subject="subject_scale_step1" value="0" /><subject_set_int_event trigger="clicked" subject="subject_scale_step2" value="1" /><subject_set_int_event trigger="clicked" subject="subject_scale_step3" value="0" /><subject_set_int_event trigger="clicked" subject="subject_scale_weight_x10" value="1000" /></primary_button>
+		</column>
+		<column width="100%" gap="#space_md" pad="0" horizontal_align="center">
+			<bind_flag_if_eq flag="hidden" subject="subject_scale_step2" ref_value="0" />
+			<lv_label text="请放置 100g 砝码" style_text_font="font_cn_title" />
+			<lv_label bind_text="subject_scale_weight_x10" bind_text-fmt="当前重量：%d" style_text_color="#color_accent" style_text_font="font_cn" />
+			<primary_button text="确认砝码"><subject_set_int_event trigger="clicked" subject="subject_scale_step" value="3" /><subject_set_int_event trigger="clicked" subject="subject_scale_step1" value="0" /><subject_set_int_event trigger="clicked" subject="subject_scale_step2" value="0" /><subject_set_int_event trigger="clicked" subject="subject_scale_step3" value="1" /><subject_set_int_event trigger="clicked" subject="subject_scale_calibrated" value="1" /></primary_button>
+		</column>
+		<column width="100%" gap="#space_md" pad="0" horizontal_align="center">
+			<bind_flag_if_eq flag="hidden" subject="subject_scale_step3" ref_value="0" />
+			<lv_label text="校准完成" style_text_font="font_cn_title" style_text_color="#color_accent" />
+			<lv_label text="秤盘已就绪，可以开始制作" style_text_opa="#opa_supporting" style_text_font="font_cn" />
+			<secondary_button text="重新校准"><subject_set_int_event trigger="clicked" subject="subject_scale_step" value="1" /><subject_set_int_event trigger="clicked" subject="subject_scale_step1" value="1" /><subject_set_int_event trigger="clicked" subject="subject_scale_step2" value="0" /><subject_set_int_event trigger="clicked" subject="subject_scale_step3" value="0" /><subject_set_int_event trigger="clicked" subject="subject_scale_weight_x10" value="0" /></secondary_button>
+		</column>
+		<container grow="1" />
+	</view>
+</component>

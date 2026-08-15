@@ -1,0 +1,120 @@
+<component>
+	<previews>
+		<preview name="run" width="320" height="960" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<!-- Fixed-height production screen: never scroll while a drink is being made. -->
+	<styles>
+		<style
+			name="style_root"
+			bg_color="#color_dark_bg"
+			bg_opa="100%"
+			border_width="0"
+			pad_top="16"
+			pad_bottom="24"
+			pad_left="16"
+			pad_right="16"
+			pad_row="10"
+			text_font="font_cn"
+		/>
+		<style
+			name="style_stage"
+			bg_color="#color_dark_panel"
+			bg_opa="100%"
+			radius="#radius_default"
+			border_width="1"
+			border_color="#color_track"
+			border_opa="70%"
+			pad_all="#space_md"
+		/>
+		<style
+			name="style_stage_active"
+			bg_color="#color_dark_surface"
+			border_color="#color_accent"
+			border_opa="100%"
+			border_width="2"
+		/>
+		<style name="style_dot_idle" bg_color="#color_track" bg_opa="100%" radius="8" width="16" height="16" border_width="0" />
+		<style name="style_dot_active" bg_color="#color_accent" bg_opa="100%" radius="8" width="16" height="16" border_width="0" />
+		<style
+			name="style_stop"
+			bg_color="#color_danger"
+			bg_opa="100%"
+			radius="16"
+			border_width="0"
+			shadow_width="0"
+			text_color="0xFFFFFF"
+		/>
+		<style name="style_stop_pressed" bg_color="0xA94747" bg_opa="100%" />
+		<style name="style_stat_name" text_align="center" text_opa="65%" />
+		<style name="style_stat_value" text_align="center" text_font="font_h4" />
+	</styles>
+
+	<view extends="lv_obj" width="100%" height="100%" flex_flow="column">
+		<style name="style_root" />
+
+		<row width="100%" vertical_align="center">
+			<column grow="1" gap="#space_xs" pad="0">
+				<lv_label text="正在制作" style_text_font="font_cn_title" />
+				<lv_label text="请勿移开杯子" style_text_font="font_cn_sm" style_text_opa="60%" />
+			</column>
+			<column gap="#space_xs" pad="0" horizontal_align="end">
+				<lv_label bind_text="subject_mode_selected" bind_text-fmt="配方 %d" style_text_font="font_cn" style_text_color="#color_accent" />
+				<lv_label bind_text="subject_temp_c" bind_text-fmt="%d C" style_text_font="font_h4" style_text_color="#color_accent" />
+			</column>
+		</row>
+
+		<row width="100%" gap="#space_sm">
+			<column grow="1" gap="2" pad="#space_sm" horizontal_align="center" style_bg_color="#color_dark_panel" style_bg_opa="100%" style_radius="#radius_sm">
+				<lv_label text="水量" style_text_font="font_cn_sm"><style name="style_stat_name" /></lv_label>
+				<lv_label bind_text="subject_water_now_x10" bind_text-fmt="%d"><style name="style_stat_value" /></lv_label>
+			</column>
+			<column grow="1" gap="2" pad="#space_sm" horizontal_align="center" style_bg_color="#color_dark_panel" style_bg_opa="100%" style_radius="#radius_sm">
+				<lv_label text="粉量" style_text_font="font_cn_sm"><style name="style_stat_name" /></lv_label>
+				<lv_label bind_text="subject_powder_now_x10" bind_text-fmt="%d"><style name="style_stat_value" /></lv_label>
+			</column>
+			<column grow="1" gap="2" pad="#space_sm" horizontal_align="center" style_bg_color="#color_dark_panel" style_bg_opa="100%" style_radius="#radius_sm">
+				<lv_label text="总量" style_text_font="font_cn_sm"><style name="style_stat_name" /></lv_label>
+				<lv_label bind_text="subject_total_x10" bind_text-fmt="%d"><style name="style_stat_value" /></lv_label>
+			</column>
+		</row>
+
+		<lv_obj width="100%" height="230" flex_flow="column" style_bg_color="#color_dark_panel" style_bg_opa="100%" style_radius="16" style_border_width="1" style_border_color="#color_track" style_border_opa="70%" style_pad_all="16" style_pad_row="#space_sm">
+			<row width="100%" vertical_align="center">
+				<lv_obj><style name="style_dot_idle" /><bind_style name="style_dot_active" subject="subject_show_stage_water" ref_value="1" /></lv_obj>
+				<lv_label text="出水" style_text_font="font_cn" />
+				<container grow="1" pad="0" />
+				<lv_label text="进行中" style_text_font="font_cn_sm" style_text_color="#color_accent"><bind_flag_if_eq flag="hidden" subject="subject_show_stage_water" ref_value="0" /></lv_label>
+			</row>
+			<column width="100%" grow="1" gap="#space_sm" pad="0" horizontal_align="center" vertical_align="center">
+				<bind_flag_if_eq flag="hidden" subject="subject_show_stage_water" ref_value="0" />
+				<lv_label bind_text="subject_water_now_x10" bind_text-fmt="%d" style_text_font="font_h1" style_text_color="#color_accent" />
+				<lv_label bind_text="subject_water_target_x10" bind_text-fmt="目标 %d" style_text_font="font_cn_sm" style_text_opa="65%" />
+			</column>
+			<row width="100%" vertical_align="center">
+				<lv_obj><style name="style_dot_idle" /><bind_style name="style_dot_active" subject="subject_show_stage_powder" ref_value="1" /></lv_obj>
+				<lv_label text="出粉" style_text_font="font_cn" />
+				<container grow="1" pad="0" />
+				<lv_label text="下一步" style_text_font="font_cn_sm" style_text_opa="55%" />
+			</row>
+			<row width="100%" vertical_align="center">
+				<lv_obj><style name="style_dot_idle" /><bind_style name="style_dot_active" subject="subject_show_stage_stir" ref_value="1" /></lv_obj>
+				<lv_label text="搅拌" style_text_font="font_cn" />
+				<container grow="1" pad="0" />
+				<lv_label bind_text="subject_stir_remain_s" bind_text-fmt="剩余 %d s" style_text_font="font_cn_sm" style_text_color="#color_accent"><bind_flag_if_eq flag="hidden" subject="subject_show_stage_stir" ref_value="0" /></lv_label>
+			</row>
+		</lv_obj>
+
+		<lv_obj width="100%" height="86" style_bg_color="#color_dark_panel" style_bg_opa="100%" style_radius="#radius_default" style_border_width="1" style_border_color="#color_track" style_border_opa="70%" style_pad_all="#space_md">
+			<bind_flag_if_eq flag="hidden" subject="subject_show_stage_stir" ref_value="0" />
+			<lv_label text="搅拌进度" style_text_font="font_cn_sm" style_text_opa="65%" />
+			<bar subject="subject_stir_progress" width="100%" />
+		</lv_obj>
+
+		<container grow="1" pad="0" />
+
+		<danger_button text="停止制作">
+			<subject_set_int_event trigger="clicked" subject="subject_work_visible" value="0" />
+		</danger_button>
+	</view>
+</component>

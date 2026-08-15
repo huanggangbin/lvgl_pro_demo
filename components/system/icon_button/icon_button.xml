@@ -1,0 +1,21 @@
+<component>
+	<previews>
+		<preview name="default" width="64" height="64" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="icon" type="image" default="icon_settings" />
+		<prop name="size" type="int" default="#touch_icon_md" />
+	</api>
+
+	<styles>
+		<style name="style_icon_button" bg_color="#color_chip" bg_opa="100%" radius="18" border_width="1" border_color="#color_track" border_opa="#opa_border" shadow_width="0" pad_all="0" flex_main_place="center" flex_cross_place="center" flex_track_place="center" />
+		<style name="style_pressed" bg_color="#color_accent_soft" bg_opa="100%" />
+	</styles>
+
+	<view extends="lv_button" width="$size" height="$size" flex_flow="row">
+		<style name="style_icon_button" />
+		<style name="style_pressed" selector="pressed" />
+		<lv_image src="$icon" style_image_recolor="#color_dark_text" style_image_recolor_opa="100%" />
+	</view>
+</component>

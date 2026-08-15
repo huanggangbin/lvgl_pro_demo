@@ -1,0 +1,5 @@
+<component>
+	<previews><preview name="default" width="300" height="200" style_bg_color="#color_dark_bg" /></previews>
+	<api><prop name="title" type="string" default="提示" /><prop name="message" type="string" default="请放置杯子" /><prop name="ok_text" type="string" default="确认" /></api>
+	<view extends="dialog_card" title="$title" message="$message" action_text="$ok_text" close_subject="subject_show_tip" />
+</component>

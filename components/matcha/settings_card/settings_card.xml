@@ -1,0 +1,15 @@
+<component>
+	<previews><preview name="default" width="296" height="#settings_card_h" style_bg_color="#color_dark_bg" /></previews>
+	<api><prop name="title" type="string" default="模式设置" /><prop name="subtitle" type="string" default="点击进入" /><prop name="badge" type="string" default="01" /><prop name="target_screen" type="string" default="screen_mode_settings" /></api>
+	<styles>
+		<style name="style_card" bg_color="#color_dark_panel" bg_opa="100%" radius="#radius_default" pad_all="#space_lg" border_width="1" border_color="#color_track" border_opa="#opa_border" flex_cross_place="center" flex_track_place="center" pad_column="#space_md" shadow_width="0" />
+		<style name="style_pressed" bg_color="#color_accent_soft" bg_opa="100%" />
+		<style name="style_badge" bg_color="#color_accent_soft" bg_opa="100%" radius="26" width="52" height="52" border_width="0" pad_all="0" flex_main_place="center" flex_cross_place="center" flex_track_place="center" />
+	</styles>
+	<view extends="lv_button" width="100%" height="#settings_card_h" flex_flow="row">
+		<style name="style_card" /><style name="style_pressed" selector="pressed" /><screen_load_event screen="$target_screen" trigger="clicked" anim_type="move_left" duration="200" />
+		<row width="52" height="52" pad="0" horizontal_align="center" vertical_align="center"><style name="style_badge" /><lv_label text="$badge" style_text_font="font_h5" style_text_color="#color_accent" /></row>
+		<column grow="1" gap="#space_xs" pad="0"><lv_label text="$title" style_text_font="font_cn" /><lv_label text="$subtitle" style_text_font="font_cn_sm" style_text_opa="#opa_muted" /></column>
+		<lv_image src="icon_chevron_right" style_image_recolor="#color_dark_text" style_image_recolor_opa="100%" />
+	</view>
+</component>

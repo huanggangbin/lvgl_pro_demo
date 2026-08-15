@@ -1,0 +1,4 @@
+<component>
+	<previews><preview name="default" width="296" height="52" style_bg_color="#color_dark_bg" /></previews>
+	<view extends="status_strip" title="设备就绪" item1="杯子" item2="秤盘" />
+</component>

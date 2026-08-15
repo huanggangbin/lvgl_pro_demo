@@ -1,0 +1,16 @@
+<component>
+	<previews>
+		<preview name="default" width="296" height="48" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="title" type="string" default="标题" />
+		<prop name="trailing" type="string" default="" />
+	</api>
+
+	<view extends="row" width="100%" pad="0" vertical_align="center">
+		<lv_label text="$title" style_text_font="font_cn" style_text_color="#color_dark_text" />
+		<container grow="1" pad="0" />
+		<lv_label text="$trailing" hidden="{!trailing}" style_text_font="font_cn_sm" style_text_color="#color_accent" style_text_opa="#opa_emphasis_muted" />
+	</view>
+</component>
