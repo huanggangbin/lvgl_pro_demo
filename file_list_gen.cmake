@@ -25,23 +25,28 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/app_bar/app_bar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/calibration_run_panel/calibration_run_panel_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/calibration_tabs/calibration_tabs_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/decimal_stepper/decimal_stepper_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/decimal_value/decimal_value_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/device_identity/device_identity_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/device_info_row/device_info_row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/device_subject_info_row/device_subject_info_row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/dim_overlay/dim_overlay_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/home_header/home_header_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/int_stepper/int_stepper_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/machine_status/machine_status_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/mode_selector/mode_selector_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/mode_tile/mode_tile_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/nav_chip/nav_chip_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/num_keypad/num_keypad_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/param_field/param_field_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_params_panel/recipe_params_panel_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_readout/recipe_readout_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_stir_panel/recipe_stir_panel_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_summary/recipe_summary_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_temp_chip/recipe_temp_chip_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_work_target/recipe_work_target_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/refill_dialog/refill_dialog_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/scale_calibration_panel/scale_calibration_panel_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/settings_card/settings_card_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/simple_dialog/simple_dialog_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/stir_row/stir_row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/wifi_network_row/wifi_network_row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/wifi_status/wifi_status_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/work_dialog/work_dialog_gen.c
@@ -52,7 +57,6 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/system/icon_button/icon_button_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/info_row/info_row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/modal_overlay/modal_overlay_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/system/number_badge/number_badge_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/primary_button/primary_button_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/screen_scaffold/screen_scaffold_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/secondary_button/secondary_button_gen.c
@@ -60,7 +64,6 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/system/status_strip/status_strip_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/subject_info_row/subject_info_row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/surface_card/surface_card_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/system/value_button/value_button_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/typography/h1/h1_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/typography/h2/h2_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/typography/h3/h3_gen.c
@@ -71,7 +74,6 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_body_symbols_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_cn_action_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_cn_data.c
-  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_cn_fallback_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_cn_sm_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_cn_title_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_h1_data.c
@@ -132,4 +134,5 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/screens/screen_home_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/screen_mode_settings_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/screen_settings_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/screen_stir_settings_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/screen_wifi_gen.c)

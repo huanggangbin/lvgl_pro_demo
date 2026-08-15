@@ -1,7 +1,7 @@
 <component>
 	<previews><preview name="default" width="320" height="#app_bar_h" style_bg_color="#color_dark_bg" /></previews>
 	<view extends="row" width="100%" height="#app_bar_h" pad="#space_lg" gap="#space_md" vertical_align="center">
-		<column gap="0" pad="0"><lv_label text="CHAGEE" style_text_font="font_h4" /><lv_label text="抹茶制作设备" style_text_font="font_cn_sm" style_text_color="#color_accent" /></column>
+		<column gap="0" pad="0"><lv_label text="CHAGEE" style_text_font="font_h3" /><lv_label text="抹茶制作设备" style_text_font="font_cn" style_text_color="#color_accent" /></column>
 		<container grow="1" pad="0" />
 		<icon_button icon="icon_wifi"><screen_load_event screen="screen_wifi" trigger="clicked" anim_type="move_left" duration="200" /></icon_button>
 		<icon_button icon="icon_settings"><screen_load_event screen="screen_settings" trigger="clicked" anim_type="move_left" duration="200" /></icon_button>

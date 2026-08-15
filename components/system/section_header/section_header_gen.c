@@ -53,7 +53,7 @@ lv_obj_t * section_header_create(lv_obj_t * parent, const char * title, const ch
         lv_obj_t * lv_label_1 = lv_label_create(row_0);
         lv_label_set_text(lv_label_1, trailing);
         lv_obj_set_flag(lv_label_1, LV_OBJ_FLAG_HIDDEN, !trailing);
-        lv_obj_set_style_text_font(lv_label_1, font_cn_sm, 0);
+        lv_obj_set_style_text_font(lv_label_1, font_cn, 0);
         lv_obj_set_style_text_color(lv_label_1, COLOR_ACCENT, 0);
         lv_obj_set_style_text_opa(lv_label_1, OPA_EMPHASIS_MUTED, 0);
 

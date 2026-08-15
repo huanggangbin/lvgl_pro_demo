@@ -37,7 +37,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * mode_tile_create(lv_obj_t * parent, int32_t mode, const char * badge, const char * label);
+lv_obj_t * mode_tile_create(lv_obj_t * parent, int32_t mode, const char * label);
 
 /**********************
  *      MACROS

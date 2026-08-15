@@ -1,0 +1,49 @@
+<component>
+	<previews>
+		<preview name="default" width="296" height="#control_h_lg" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="label" type="string" default="水温" />
+		<prop name="unit" type="string" default="°C" />
+		<prop name="subject" type="subject" default="subject_r1_temp" />
+		<prop name="step_up" type="int" default="1" help="Added on +; must be positive" />
+		<prop name="step_down" type="int" default="-1" help="Added on -; must be negative" />
+		<prop name="min" type="int" default="20" />
+		<prop name="max" type="int" default="80" />
+	</api>
+
+	<styles>
+		<!-- 44 wide, not 48: inside a surface_card the row only has 248px and
+		     label + 2 buttons + value + unit has to fit without clipping. -->
+		<style name="style_step_btn" width="#touch_icon_sm" height="#touch_icon_md" bg_color="#color_chip" bg_opa="100%" radius="#radius_sm" border_width="1" border_color="#color_track" border_opa="#opa_border" shadow_width="0" pad_all="0" flex_main_place="center" flex_cross_place="center" flex_track_place="center" />
+		<style name="style_step_pressed" bg_color="#color_accent_soft" border_color="#color_accent" border_opa="100%" />
+		<style name="style_step_icon" image_recolor="#color_accent" image_recolor_opa="100%" />
+	</styles>
+
+	<!-- XML cannot negate a prop, so the two directions take separate step
+	     props. min/max are set on the events because the subject's own
+	     min_value/max_value in globals.xml is editor metadata, not a clamp. -->
+	<view extends="row" width="100%" pad="0" gap="#space_sm" vertical_align="center">
+		<lv_label text="$label" style_text_font="font_cn" />
+		<container grow="1" pad="0" />
+
+		<lv_button>
+			<style name="style_step_btn" />
+			<style name="style_step_pressed" selector="pressed" />
+			<subject_increment_event trigger="clicked" subject="$subject" step="$step_down" min_value="$min" max_value="$max" />
+			<lv_image src="icon_minus" clickable="false"><style name="style_step_icon" /></lv_image>
+		</lv_button>
+
+		<lv_label bind_text="$subject" bind_text-fmt="%d" width="56" style_text_font="font_h4" style_text_align="center" />
+
+		<lv_button>
+			<style name="style_step_btn" />
+			<style name="style_step_pressed" selector="pressed" />
+			<subject_increment_event trigger="clicked" subject="$subject" step="$step_up" min_value="$min" max_value="$max" />
+			<lv_image src="icon_plus" clickable="false"><style name="style_step_icon" /></lv_image>
+		</lv_button>
+
+		<lv_label text="$unit" width="28" style_text_font="font_body" style_text_opa="#opa_muted" />
+	</view>
+</component>

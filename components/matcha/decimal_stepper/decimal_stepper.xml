@@ -1,0 +1,60 @@
+<component>
+	<previews>
+		<preview name="default" width="296" height="96" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="label" type="string" default="水量" />
+		<prop name="unit" type="string" default="g" />
+		<prop name="whole" type="subject" default="subject_r1_water_g" help="Whole grams" />
+		<prop name="frac" type="subject" default="subject_r1_water_dg" help="Tenths, 0-9" />
+		<prop name="min" type="int" default="10" />
+		<prop name="max" type="int" default="160" />
+	</api>
+
+	<styles>
+		<style name="style_step_btn" height="#touch_icon_md" bg_color="#color_chip" bg_opa="100%" radius="#radius_sm" border_width="1" border_color="#color_track" border_opa="#opa_border" shadow_width="0" pad_all="0" flex_main_place="center" flex_cross_place="center" flex_track_place="center" text_color="#color_accent" text_font="font_h5" />
+		<style name="style_step_pressed" bg_color="#color_accent_soft" border_color="#color_accent" border_opa="100%" />
+	</styles>
+
+	<!-- Two subjects, not one: lv_label_bind_text renders an int subject with a
+	     single "%d", so "120.0" has to be drawn as whole + "." + tenths.
+	     Consequence: the 0.1 buttons do NOT carry into the grams column, they
+	     stop at .0 / .9 (rollover would make the value jump backwards). Use the
+	     1 g buttons to cross a gram boundary. -->
+	<view extends="column" width="100%" pad="0" gap="#space_sm">
+		<row width="100%" pad="0" gap="#space_sm" vertical_align="center">
+			<lv_label text="$label" style_text_font="font_cn" />
+			<container grow="1" pad="0" />
+			<decimal_value whole="$whole" frac="$frac" style_text_font="font_h4" />
+			<lv_label text="$unit" width="34" style_text_font="font_body" style_text_opa="#opa_muted" style_text_align="right" />
+		</row>
+
+		<row width="100%" pad="0" gap="#space_sm">
+			<lv_button flex_grow="1">
+				<style name="style_step_btn" />
+				<style name="style_step_pressed" selector="pressed" />
+				<subject_increment_event trigger="clicked" subject="$whole" step="-1" min_value="$min" max_value="$max" />
+				<lv_label text="-1" clickable="false" />
+			</lv_button>
+			<lv_button flex_grow="1">
+				<style name="style_step_btn" />
+				<style name="style_step_pressed" selector="pressed" />
+				<subject_increment_event trigger="clicked" subject="$frac" step="-1" min_value="0" max_value="9" />
+				<lv_label text="-0.1" clickable="false" />
+			</lv_button>
+			<lv_button flex_grow="1">
+				<style name="style_step_btn" />
+				<style name="style_step_pressed" selector="pressed" />
+				<subject_increment_event trigger="clicked" subject="$frac" step="1" min_value="0" max_value="9" />
+				<lv_label text="+0.1" clickable="false" />
+			</lv_button>
+			<lv_button flex_grow="1">
+				<style name="style_step_btn" />
+				<style name="style_step_pressed" selector="pressed" />
+				<subject_increment_event trigger="clicked" subject="$whole" step="1" min_value="$min" max_value="$max" />
+				<lv_label text="+1" clickable="false" />
+			</lv_button>
+		</row>
+	</view>
+</component>

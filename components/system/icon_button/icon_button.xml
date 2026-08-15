@@ -16,6 +16,6 @@
 	<view extends="lv_button" width="$size" height="$size" flex_flow="row">
 		<style name="style_icon_button" />
 		<style name="style_pressed" selector="pressed" />
-		<lv_image src="$icon" style_image_recolor="#color_dark_text" style_image_recolor_opa="100%" />
+		<lv_image src="$icon" clickable="false" style_image_recolor="#color_dark_text" style_image_recolor_opa="100%" />
 	</view>
 </component>

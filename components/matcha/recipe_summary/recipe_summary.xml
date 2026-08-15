@@ -3,35 +3,24 @@
 		<preview name="default" width="296" height="#featured_h" style_bg_color="#color_dark_bg" />
 	</previews>
 
+	<!-- Units live in the label, not the value. Three columns are only ~88px
+	     wide here, and "120.0 g" at 26px overruns that and silently clips. -->
 	<view extends="accent_card" gap="#space_lg">
 		<accent_card-content>
-			<row width="100%" gap="#space_md" vertical_align="center">
-				<column grow="1" gap="#space_xs" pad="0">
-					<lv_label text="当前配方" style_text_font="font_cn_sm" style_text_color="#color_accent" />
-					<row width="100%" gap="#space_sm" vertical_align="center">
-						<lv_label text="配方" style_text_font="font_cn_title" style_text_color="#color_dark_text" />
-						<lv_label bind_text="subject_mode_selected" bind_text-fmt="%d" style_text_font="font_cn_title" style_text_color="#color_accent" />
-					</row>
-				</column>
-				<row width="76" height="34" pad="0" horizontal_align="center" vertical_align="center" style_bg_color="#color_accent" style_bg_opa="18%" style_radius="17" style_border_width="0">
-					<lv_label text="已选" style_text_font="font_cn_sm" style_text_color="#color_accent" />
+			<column width="100%" gap="#space_xs" pad="0">
+				<lv_label text="当前配方" style_text_font="font_cn" style_text_opa="#opa_muted" />
+				<row width="100%" gap="#space_sm" vertical_align="center">
+					<lv_label text="配方" style_text_font="font_cn_title" style_text_color="#color_dark_text" />
+					<lv_label bind_text="subject_mode_selected" bind_text-fmt="%d" style_text_font="font_cn_title" style_text_color="#color_accent" />
 				</row>
-			</row>
-			<row width="100%" gap="#space_sm">
-				<column grow="1" gap="#space_xs" pad="#space_md" style_bg_color="#color_dark_bg" style_bg_opa="68%" style_radius="#radius_sm">
-					<lv_label text="水量" style_text_font="font_cn_sm" style_text_opa="#opa_muted" />
-					<lv_label bind_text="subject_param_water" bind_text-fmt="%s g" width="100%" long_mode="clip" style_text_font="font_h5" />
-				</column>
-				<column grow="1" gap="#space_xs" pad="#space_md" style_bg_color="#color_dark_bg" style_bg_opa="68%" style_radius="#radius_sm">
-					<lv_label text="粉量" style_text_font="font_cn_sm" style_text_opa="#opa_muted" />
-					<lv_label bind_text="subject_param_powder" bind_text-fmt="%s g" width="100%" long_mode="clip" style_text_font="font_h5" />
-				</column>
-				<column grow="1" gap="#space_xs" pad="#space_md" style_bg_color="#color_dark_bg" style_bg_opa="68%" style_radius="#radius_sm">
-					<lv_label text="水温" style_text_font="font_cn_sm" style_text_opa="#opa_muted" />
-					<lv_label bind_text="subject_param_temp" bind_text-fmt="%s °C" width="100%" long_mode="clip" style_text_font="font_h5" />
-				</column>
-			</row>
-			<lv_label text="放好杯子  选择配方  开始制作" style_text_font="font_cn_sm" style_text_opa="#opa_supporting" />
+			</column>
+			<!-- One readout per recipe; only the selected one is visible. -->
+			<recipe_readout mode="1" water_g="subject_r1_water_g" water_dg="subject_r1_water_dg" powder_g="subject_r1_powder_g" powder_dg="subject_r1_powder_dg" temp="subject_r1_temp" />
+			<recipe_readout mode="2" water_g="subject_r2_water_g" water_dg="subject_r2_water_dg" powder_g="subject_r2_powder_g" powder_dg="subject_r2_powder_dg" temp="subject_r2_temp" />
+			<recipe_readout mode="3" water_g="subject_r3_water_g" water_dg="subject_r3_water_dg" powder_g="subject_r3_powder_g" powder_dg="subject_r3_powder_dg" temp="subject_r3_temp" />
+			<recipe_readout mode="4" water_g="subject_r4_water_g" water_dg="subject_r4_water_dg" powder_g="subject_r4_powder_g" powder_dg="subject_r4_powder_dg" temp="subject_r4_temp" />
+			<recipe_readout mode="5" water_g="subject_r5_water_g" water_dg="subject_r5_water_dg" powder_g="subject_r5_powder_g" powder_dg="subject_r5_powder_dg" temp="subject_r5_temp" />
+			<recipe_readout mode="6" water_g="subject_r6_water_g" water_dg="subject_r6_water_dg" powder_g="subject_r6_powder_g" powder_dg="subject_r6_powder_dg" temp="subject_r6_temp" />
 		</accent_card-content>
 	</view>
 </component>

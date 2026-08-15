@@ -47,11 +47,11 @@ lv_obj_t * home_header_create(lv_obj_t * parent)
         lv_obj_t * column_0 = column_create(row_0, 0, 0, 0, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
         lv_obj_t * lv_label_0 = lv_label_create(column_0);
         lv_label_set_text(lv_label_0, "CHAGEE");
-        lv_obj_set_style_text_font(lv_label_0, font_h4, 0);
+        lv_obj_set_style_text_font(lv_label_0, font_h3, 0);
 
         lv_obj_t * lv_label_1 = lv_label_create(column_0);
         lv_label_set_text(lv_label_1, "抹茶制作设备");
-        lv_obj_set_style_text_font(lv_label_1, font_cn_sm, 0);
+        lv_obj_set_style_text_font(lv_label_1, font_cn, 0);
         lv_obj_set_style_text_color(lv_label_1, COLOR_ACCENT, 0);
 
         container_create(row_0, 0, 0, LV_FLEX_FLOW_COLUMN, 1);

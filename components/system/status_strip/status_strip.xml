@@ -1,27 +1,66 @@
 <component>
 	<previews>
-		<preview name="default" width="296" height="52" style_bg_color="#color_dark_bg" />
+		<preview name="ready" width="296" height="#home_status_h" style_bg_color="#color_dark_bg" />
+		<preview name="missing" width="296" height="#home_status_h" style_bg_color="#color_dark_bg">
+			<set_subject name="subject_cup_present" value="0" />
+			<set_subject name="subject_pan_present" value="0" />
+		</preview>
 	</previews>
 
 	<api>
-		<prop name="title" type="string" default="设备就绪" />
 		<prop name="item1" type="string" default="杯子" />
 		<prop name="item2" type="string" default="秤盘" />
 	</api>
 
 	<styles>
-		<!-- pad / gap 走 row 的局部样式（见 <view>）：局部样式优先级高于命名样式，
-		     在这里写 pad_hor、pad_column 会被静默覆盖。 -->
 		<style name="style_status" bg_color="#color_dark_panel" bg_opa="100%" radius="#radius_sm" border_width="1" border_color="#color_track" border_opa="#opa_border" />
+		<style name="style_led" width="14" height="14" radius="7" bg_color="#color_danger" bg_opa="100%" border_width="0" />
+		<style name="style_led_on" bg_color="#color_accent" />
+		<style name="style_item_off" text_color="#color_danger" text_opa="100%" />
+		<style name="style_sensor" bg_opa="0%" border_width="0" shadow_width="0" pad_hor="#space_sm" pad_ver="0" radius="#radius_sm" flex_cross_place="center" flex_track_place="center" />
+		<style name="style_sensor_pressed" bg_color="#color_chip" bg_opa="100%" />
 	</styles>
 
-	<view extends="row" width="100%" height="#home_status_h" pad="#space_md" gap="#space_sm" vertical_align="center">
+	<!-- Lamp only: 有/无 are not in the CJK subset and would draw as tofu.
+	     The two lamps are buttons that flip their sensor subject, so the
+	     no-cup / no-pan states are reachable without hardware. rollover turns
+	     a 0..1 increment into a toggle. -->
+	<view extends="row" width="100%" height="#home_status_h" pad="#space_md" gap="#space_md" vertical_align="center">
 		<style name="style_status" />
-		<lv_label text="$title" style_text_font="font_cn_sm" style_text_color="#color_accent" />
+
+		<lv_label text="设备就绪" style_text_font="font_cn" style_text_color="#color_accent">
+			<bind_flag_if_not_eq subject="subject_cup_present" flag="hidden" ref_value="1" />
+		</lv_label>
+		<lv_label text="请放置杯子" style_text_font="font_cn" style_text_color="#color_danger">
+			<bind_flag_if_not_eq subject="subject_cup_present" flag="hidden" ref_value="0" />
+		</lv_label>
+
 		<container grow="1" pad="0" />
-		<lv_label text="•" style_text_font="font_body" style_text_color="#color_accent" />
-		<lv_label text="$item1" style_text_font="font_cn_sm" style_text_opa="#opa_emphasis_muted" />
-		<lv_label text="•" style_text_font="font_body" style_text_color="#color_accent" />
-		<lv_label text="$item2" style_text_font="font_cn_sm" style_text_opa="#opa_emphasis_muted" />
+
+		<lv_button height="100%" flex_flow="row" style_pad_column="#space_sm">
+			<style name="style_sensor" />
+			<style name="style_sensor_pressed" selector="pressed" />
+			<subject_increment_event trigger="clicked" subject="subject_cup_present" step="1" min_value="0" max_value="1" rollover="true" />
+			<lv_obj clickable="false">
+				<style name="style_led" />
+				<bind_style name="style_led_on" subject="subject_cup_present" ref_value="1" />
+			</lv_obj>
+			<lv_label text="$item1" clickable="false" style_text_font="font_cn">
+				<bind_style name="style_item_off" subject="subject_cup_present" ref_value="0" />
+			</lv_label>
+		</lv_button>
+
+		<lv_button height="100%" flex_flow="row" style_pad_column="#space_sm">
+			<style name="style_sensor" />
+			<style name="style_sensor_pressed" selector="pressed" />
+			<subject_increment_event trigger="clicked" subject="subject_pan_present" step="1" min_value="0" max_value="1" rollover="true" />
+			<lv_obj clickable="false">
+				<style name="style_led" />
+				<bind_style name="style_led_on" subject="subject_pan_present" ref_value="1" />
+			</lv_obj>
+			<lv_label text="$item2" clickable="false" style_text_font="font_cn">
+				<bind_style name="style_item_off" subject="subject_pan_present" ref_value="0" />
+			</lv_label>
+		</lv_button>
 	</view>
 </component>

@@ -1,9 +1,0 @@
-<component>
-	<previews><preview name="default" width="296" height="52" style_bg_color="#color_dark_bg" /></previews>
-	<api><prop name="stage" type="string" default="分段一" /><prop name="duration" type="string" default="10" /><prop name="speed" type="string" default="40" /></api>
-	<view extends="row" width="100%" pad="0" gap="#space_sm" vertical_align="center">
-		<lv_label text="$stage" width="72" style_text_font="font_cn_sm" />
-		<container grow="1" pad="0"><value_button value="$duration" unit="" height="48" /></container>
-		<container grow="1" pad="0"><value_button value="$speed" unit="" height="48" /></container>
-	</view>
-</component>

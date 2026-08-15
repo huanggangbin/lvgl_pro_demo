@@ -30,12 +30,13 @@
  *   GLOBAL FUNCTIONS
  **********************/
 
-lv_obj_t * wifi_network_row_create(lv_obj_t * parent, const char * ssid, const char * rssi)
+lv_obj_t * wifi_network_row_create(lv_obj_t * parent, const char * ssid, int32_t rssi)
 {
     LV_TRACE_OBJ_CREATE("begin");
 
     static lv_style_t style_row;
     static lv_style_t style_pressed;
+    static lv_style_t style_selected;
 
     static bool style_inited = false;
 
@@ -43,6 +44,7 @@ lv_obj_t * wifi_network_row_create(lv_obj_t * parent, const char * ssid, const c
         /*Init all styles*/
         lv_style_init(&style_row);
         lv_style_init(&style_pressed);
+        lv_style_init(&style_selected);
 
         lv_style_set_bg_color(&style_row, COLOR_DARK_PANEL);
         lv_style_set_bg_opa(&style_row, (255 * 100 / 100));
@@ -57,6 +59,8 @@ lv_obj_t * wifi_network_row_create(lv_obj_t * parent, const char * ssid, const c
         lv_style_set_flex_track_place(&style_row, LV_FLEX_ALIGN_CENTER);
         lv_style_set_bg_color(&style_pressed, COLOR_ACCENT_SOFT);
         lv_style_set_bg_opa(&style_pressed, (255 * 100 / 100));
+        lv_style_set_border_color(&style_selected, COLOR_ACCENT);
+        lv_style_set_border_opa(&style_selected, (255 * 100 / 100));
 
         style_inited = true;
     }
@@ -75,14 +79,17 @@ lv_obj_t * wifi_network_row_create(lv_obj_t * parent, const char * ssid, const c
         lv_obj_add_style(lv_button_0, &style_row, 0);
         lv_obj_add_style(lv_button_0, &style_pressed, LV_STATE_PRESSED);
         lv_obj_add_subject_set_string_event(lv_button_0, &subject_wifi_ssid, LV_EVENT_CLICKED, ssid);
+        lv_obj_add_subject_set_int_event(lv_button_0, &subject_wifi_rssi, LV_EVENT_CLICKED, rssi);
         lv_obj_t * lv_label_0 = lv_label_create(lv_button_0);
         lv_label_set_text(lv_label_0, ssid);
-        lv_obj_set_style_text_font(lv_label_0, font_body, 0);
+        lv_obj_set_flag(lv_label_0, LV_OBJ_FLAG_CLICKABLE, false);
+        lv_obj_set_style_text_font(lv_label_0, font_h4, 0);
 
         lv_obj_t * lv_label_1 = lv_label_create(lv_button_0);
         lv_label_set_text(lv_label_1, rssi);
+        lv_obj_set_flag(lv_label_1, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_set_style_text_font(lv_label_1, font_body, 0);
-        lv_obj_set_style_text_opa(lv_label_1, OPA_SUBTLE, 0);
+        lv_obj_set_style_text_opa(lv_label_1, OPA_MUTED, 0);
 
         the_root = lv_button_0;
     }

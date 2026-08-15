@@ -1,0 +1,17 @@
+<component>
+	<previews>
+		<preview name="default" width="120" height="40" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="mode" type="int" default="1" />
+		<prop name="temp" type="subject" default="subject_r1_temp" />
+	</api>
+
+	<!-- Target temperature of the recipe being brewed, gated on
+	     subject_mode_selected. -->
+	<view extends="row" pad="0" gap="0" vertical_align="center">
+		<bind_flag_if_not_eq subject="subject_mode_selected" flag="hidden" ref_value="$mode" />
+		<lv_label bind_text="$temp" bind_text-fmt="%d °C" style_text_font="font_h4" style_text_color="#color_accent" />
+	</view>
+</component>

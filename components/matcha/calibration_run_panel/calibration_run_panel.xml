@@ -1,18 +1,70 @@
 <component>
-	<previews><preview name="default" width="320" height="760" style_bg_color="#color_dark_bg" /></previews>
+	<previews>
+		<preview name="place" width="320" height="760" style_bg_color="#color_dark_bg" />
+		<preview name="running" width="320" height="760" style_bg_color="#color_dark_bg">
+			<set_subject name="subject_calib_water_step" value="2" />
+		</preview>
+		<preview name="done" width="320" height="760" style_bg_color="#color_dark_bg">
+			<set_subject name="subject_calib_water_step" value="3" />
+		</preview>
+	</previews>
+
 	<api>
 		<prop name="title" type="string" default="出水校准" />
 		<prop name="instruction" type="string" default="将校准容器放到出茶口下方，再开始校准" />
 		<prop name="visible_subject" type="subject" default="subject_show_calib_water" />
+		<prop name="step" type="subject" default="subject_calib_water_step" help="1 place, 2 running, 3 done" />
 	</api>
-	<view extends="column" width="100%" grow="1" pad="#space_lg" gap="#space_lg" horizontal_align="center">
+
+	<!-- Shared calibration skeleton, must stay identical to
+	     scale_calibration_panel: content flows from the top, ONE grow spacer,
+	     action pinned bottom. Any tab that adds a second spacer floats its
+	     button and the button jumps as you switch tabs.
+	     Step 2 advances on a tap because the real machine reports completion
+	     over the wire; XML has no timer to wait on. -->
+	<view extends="column" width="100%" grow="1" pad="#space_lg" gap="#space_lg">
 		<bind_flag_if_eq flag="hidden" subject="$visible_subject" ref_value="0" />
-		<lv_label text="$title" style_text_font="font_cn_title" />
-		<lv_label bind_text="subject_calib_time" bind_text-fmt="上次校准：%s" width="100%" style_text_align="right" style_text_opa="#opa_muted" style_text_font="font_cn_sm" />
-		<container grow="1" />
-		<lv_label text="$instruction" width="100%" style_text_align="center" style_text_font="font_cn" />
-		<container grow="1" />
-		<primary_button text="开始校准"><subject_set_string_event trigger="clicked" subject="subject_calib_time" value="just now" /></primary_button>
-		<container grow="1" />
+
+		<column width="100%" pad="0" gap="#space_xs">
+			<lv_label text="$title" width="100%" style_text_font="font_cn_title" />
+			<lv_label bind_text="subject_calib_time" bind_text-fmt="上次校准 %s" width="100%" style_text_opa="#opa_muted" style_text_font="font_cn_sm" />
+		</column>
+
+		<surface_card gap="#space_sm">
+			<surface_card-content>
+				<lv_label text="校准步骤" style_text_font="font_cn" style_text_color="#color_accent" />
+				<lv_label text="$instruction" width="100%" style_text_font="font_cn" style_text_opa="#opa_supporting">
+					<bind_flag_if_not_eq subject="$step" flag="hidden" ref_value="1" />
+				</lv_label>
+				<lv_label text="机构正在出料，请等待完成" width="100%" style_text_font="font_cn" style_text_opa="#opa_supporting">
+					<bind_flag_if_not_eq subject="$step" flag="hidden" ref_value="2" />
+				</lv_label>
+				<lv_label text="校准完成，可以开始制作" width="100%" style_text_font="font_cn" style_text_opa="#opa_supporting">
+					<bind_flag_if_not_eq subject="$step" flag="hidden" ref_value="3" />
+				</lv_label>
+			</surface_card-content>
+		</surface_card>
+
+		<container grow="1" pad="0" />
+
+		<container width="100%" pad="0">
+			<bind_flag_if_not_eq subject="$step" flag="hidden" ref_value="1" />
+			<primary_button text="开始校准" height="#control_h_xl">
+				<subject_set_int_event trigger="clicked" subject="$step" value="2" />
+			</primary_button>
+		</container>
+		<container width="100%" pad="0">
+			<bind_flag_if_not_eq subject="$step" flag="hidden" ref_value="2" />
+			<primary_button text="完成校准" height="#control_h_xl">
+				<subject_set_int_event trigger="clicked" subject="$step" value="3" />
+				<subject_set_string_event trigger="clicked" subject="subject_calib_time" value="just now" />
+			</primary_button>
+		</container>
+		<container width="100%" pad="0">
+			<bind_flag_if_not_eq subject="$step" flag="hidden" ref_value="3" />
+			<secondary_button text="重新校准" height="#control_h_xl">
+				<subject_set_int_event trigger="clicked" subject="$step" value="1" />
+			</secondary_button>
+		</container>
 	</view>
 </component>

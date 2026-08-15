@@ -1,0 +1,21 @@
+<component>
+	<previews>
+		<preview name="default" width="160" height="60" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="whole" type="subject" default="subject_water_now_g" />
+		<prop name="frac" type="subject" default="subject_water_now_dg" />
+	</api>
+
+	<!-- Renders "<whole>.<frac>" from two int subjects, because
+	     lv_label_bind_text formats an int subject with a single "%d" and
+	     therefore cannot produce a decimal from one subject.
+	     The digits carry no font of their own: text_font inherits in LVGL, so
+	     the caller sizes this with style_text_font on the instance. -->
+	<view extends="row" pad="0" gap="0" clickable="false">
+		<lv_label bind_text="$whole" bind_text-fmt="%d" clickable="false" />
+		<lv_label text="." clickable="false" />
+		<lv_label bind_text="$frac" bind_text-fmt="%d" clickable="false" />
+	</view>
+</component>

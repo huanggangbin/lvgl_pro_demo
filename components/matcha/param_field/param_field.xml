@@ -1,8 +1,0 @@
-<component>
-	<previews><preview name="default" width="296" height="82" style_bg_color="#color_dark_bg" /></previews>
-	<api><prop name="label" type="string" default="水量" /><prop name="unit" type="string" default="g" /><prop name="value" type="string" default="120.0" /></api>
-	<view extends="column" width="100%" pad="0" gap="#space_xs">
-		<lv_label text="$label" style_text_opa="#opa_emphasis_muted" style_text_font="font_cn_sm" />
-		<value_button value="$value" unit="$unit" />
-	</view>
-</component>

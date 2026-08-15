@@ -1,7 +1,7 @@
 <component>
 	<previews>
-		<preview name="default" width="296" height="64" style_bg_color="#color_dark_bg" />
-		<preview name="pressed" width="296" height="64" style_bg_color="#color_dark_bg" />
+		<preview name="default" width="296" height="#control_h_xl" style_bg_color="#color_dark_bg" />
+		<preview name="pressed" width="296" height="#control_h_xl" style_bg_color="#color_dark_bg" />
 	</previews>
 
 	<api>
@@ -9,9 +9,19 @@
 		<prop name="height" type="int" default="#control_h_xl" />
 	</api>
 
+	<styles>
+		<!-- Needed by bind_state_if_eq state="disabled"; without it a gated
+		     button looks identical to an active one. -->
+		<style name="style_disabled" bg_color="#color_chip" bg_opa="100%" shadow_width="0" />
+		<style name="style_disabled_text" text_color="#color_dark_text" text_opa="35%" />
+	</styles>
+
 	<view extends="lv_button" width="100%" height="$height" flex_flow="row" style_pad_all="0" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center">
 		<style name="style_matcha_primary_action" />
 		<style name="style_matcha_primary_pressed" selector="pressed" />
-		<lv_label text="$text" style_text_font="font_cn_action" style_text_color="#color_accent_text" />
+		<style name="style_disabled" selector="disabled" />
+		<lv_label text="$text" clickable="false" style_text_font="font_cn_action" style_text_color="#color_accent_text">
+			<style name="style_disabled_text" selector="disabled" />
+		</lv_label>
 	</view>
 </component>

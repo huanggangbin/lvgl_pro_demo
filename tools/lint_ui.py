@@ -24,6 +24,8 @@ BUILTIN_TAGS = {
     "bind_style", "bind_style_prop", "bind_text", "bind_checked",
     "bind_flag_if_eq", "bind_flag_if_not_eq", "bind_flag_if_gt",
     "bind_flag_if_ge", "bind_flag_if_lt", "bind_flag_if_le",
+    "bind_state_if_eq", "bind_state_if_not_eq", "bind_state_if_gt",
+    "bind_state_if_ge", "bind_state_if_lt", "bind_state_if_le",
     "subject_set_int_event", "subject_set_string_event",
     "subject_toggle_event", "subject_increment_event", "screen_load_event",
     "event_cb", "animate", "enumdef", "enumvalue",

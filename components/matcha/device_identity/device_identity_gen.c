@@ -46,7 +46,7 @@ lv_obj_t * device_identity_create(lv_obj_t * parent)
         if (accent_card_0_content) {
         lv_obj_t * lv_label_0 = lv_label_create(accent_card_0_content);
         lv_label_set_text(lv_label_0, "CHAGEE");
-        lv_obj_set_style_text_font(lv_label_0, font_h4, 0);
+        lv_obj_set_style_text_font(lv_label_0, font_h3, 0);
 
         lv_obj_t * lv_label_1 = lv_label_create(accent_card_0_content);
         lv_label_set_text(lv_label_1, "抹茶制作设备");
@@ -55,7 +55,7 @@ lv_obj_t * device_identity_create(lv_obj_t * parent)
 
         lv_obj_t * lv_label_2 = lv_label_create(accent_card_0_content);
         lv_label_set_text(lv_label_2, "门店设备信息");
-        lv_obj_set_style_text_font(lv_label_2, font_cn_sm, 0);
+        lv_obj_set_style_text_font(lv_label_2, font_cn, 0);
         lv_obj_set_style_text_opa(lv_label_2, OPA_MUTED, 0);
         } else {
         LV_LOG_WARN("`content` slot of `accent_card_0` doesn't exist");

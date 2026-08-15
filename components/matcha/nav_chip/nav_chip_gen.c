@@ -54,7 +54,7 @@ lv_obj_t * nav_chip_create(lv_obj_t * parent, const char * text, int32_t mode)
         lv_style_set_border_width(&style_chip, 1);
         lv_style_set_border_color(&style_chip, COLOR_TRACK);
         lv_style_set_border_opa(&style_chip, OPA_BORDER);
-        lv_style_set_pad_hor(&style_chip, SPACE_MD);
+        lv_style_set_pad_hor(&style_chip, SPACE_SM);
         lv_style_set_pad_ver(&style_chip, SPACE_SM);
         lv_style_set_shadow_width(&style_chip, 0);
         lv_style_set_bg_color(&style_pressed, COLOR_ACCENT_SOFT);
@@ -74,7 +74,7 @@ lv_obj_t * nav_chip_create(lv_obj_t * parent, const char * text, int32_t mode)
     if (lvgl_ui_project_check_target(LVGL_UI_PROJECT_TARGET_ALL)) {
         lv_obj_t * lv_button_0 = lv_button_create(parent);
         lv_obj_set_name_static(lv_button_0, "nav_chip_#");
-        lv_obj_set_width(lv_button_0, LV_SIZE_CONTENT);
+        lv_obj_set_width(lv_button_0, lv_pct(100));
         lv_obj_set_height(lv_button_0, CONTROL_H_SM);
         lv_obj_set_flex_flow(lv_button_0, LV_FLEX_FLOW_ROW);
         lv_obj_set_style_flex_main_place(lv_button_0, LV_FLEX_ALIGN_CENTER, 0);
@@ -87,7 +87,8 @@ lv_obj_t * nav_chip_create(lv_obj_t * parent, const char * text, int32_t mode)
         lv_obj_add_subject_set_int_event(lv_button_0, &subject_edit_mode, LV_EVENT_CLICKED, mode);
         lv_obj_t * lv_label_0 = lv_label_create(lv_button_0);
         lv_label_set_text(lv_label_0, text);
-        lv_obj_set_style_text_font(lv_label_0, font_cn_sm, 0);
+        lv_obj_set_flag(lv_label_0, LV_OBJ_FLAG_CLICKABLE, false);
+        lv_obj_set_style_text_font(lv_label_0, font_cn, 0);
         lv_obj_set_style_text_color(lv_label_0, COLOR_DARK_TEXT, 0);
         lv_obj_bind_style(lv_label_0, &style_text_selected, 0, &subject_edit_mode, mode);
 

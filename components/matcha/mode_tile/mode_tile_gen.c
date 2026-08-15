@@ -30,7 +30,7 @@
  *   GLOBAL FUNCTIONS
  **********************/
 
-lv_obj_t * mode_tile_create(lv_obj_t * parent, int32_t mode, const char * badge, const char * label)
+lv_obj_t * mode_tile_create(lv_obj_t * parent, int32_t mode, const char * label)
 {
     LV_TRACE_OBJ_CREATE("begin");
 
@@ -84,23 +84,11 @@ lv_obj_t * mode_tile_create(lv_obj_t * parent, int32_t mode, const char * badge,
         lv_obj_add_style(lv_button_0, &style_pressed, LV_STATE_PRESSED);
         lv_obj_bind_style(lv_button_0, &style_selected, 0, &subject_mode_selected, mode);
         lv_obj_add_subject_set_int_event(lv_button_0, &subject_mode_selected, LV_EVENT_CLICKED, mode);
-        lv_obj_t * column_0 = column_create(lv_button_0, 0, SPACE_MD, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER);
-        lv_obj_set_height(column_0, lv_pct(100));
-        lv_obj_add_subject_set_int_event(column_0, &subject_mode_selected, LV_EVENT_CLICKED, mode);
-        lv_obj_t * number_badge_0 = number_badge_create(column_0, badge, mode, &subject_mode_selected);
-        lv_obj_add_subject_set_int_event(number_badge_0, &subject_mode_selected, LV_EVENT_CLICKED, mode);
-
-        lv_obj_t * lv_label_0 = lv_label_create(column_0);
+        lv_obj_t * lv_label_0 = lv_label_create(lv_button_0);
         lv_label_set_text(lv_label_0, label);
-        lv_obj_set_style_text_font(lv_label_0, font_cn, 0);
+        lv_obj_set_flag(lv_label_0, LV_OBJ_FLAG_CLICKABLE, false);
+        lv_obj_set_style_text_font(lv_label_0, font_cn_title, 0);
         lv_obj_set_style_text_color(lv_label_0, COLOR_DARK_TEXT, 0);
-        lv_obj_add_subject_set_int_event(lv_label_0, &subject_mode_selected, LV_EVENT_CLICKED, mode);
-
-        lv_obj_t * lv_label_1 = lv_label_create(column_0);
-        lv_label_set_text(lv_label_1, "标准配方");
-        lv_obj_set_style_text_font(lv_label_1, font_cn_sm, 0);
-        lv_obj_set_style_text_opa(lv_label_1, OPA_SUBTLE, 0);
-        lv_obj_add_subject_set_int_event(lv_label_1, &subject_mode_selected, LV_EVENT_CLICKED, mode);
 
         the_root = lv_button_0;
     }

@@ -4,11 +4,12 @@
 			<app_bar title="设置" back_screen="screen_home" />
 			<column width="100%" grow="1" pad="#space_lg" gap="#space_lg">
 				<section_header title="设备管理" trailing="" />
-				<lv_label text="选择需要调整的项目" style_text_font="font_cn_sm" style_text_opa="#opa_muted" />
-				<settings_card title="配方设置" subtitle="水量、粉量、水温和搅拌参数" badge="01" target_screen="screen_mode_settings" />
-				<settings_card title="设备校准" subtitle="出水、出粉和秤盘校准" badge="02" target_screen="screen_calibration" />
-				<settings_card title="网络连接" subtitle="扫描并连接门店网络" badge="03" target_screen="screen_wifi" />
-				<settings_card title="设备信息" subtitle="机型、固件和序列号" badge="04" target_screen="screen_about" />
+				<!-- Subtitles stay under 9 CJK chars: at 24px only ~9 fit in the
+				     card's text column before long_mode clips them. -->
+				<settings_card title="配方设置" subtitle="水量、粉量、水温" icon="icon_edit" target_screen="screen_mode_settings" />
+				<settings_card title="设备校准" subtitle="出水、出粉、秤盘" icon="icon_refresh" target_screen="screen_calibration" />
+				<settings_card title="网络连接" subtitle="扫描门店网络" icon="icon_wifi" target_screen="screen_wifi" />
+				<settings_card title="设备信息" subtitle="机型、固件、序列号" icon="icon_info" target_screen="screen_about" />
 			</column>
 		</screen_scaffold-content>
 	</view>

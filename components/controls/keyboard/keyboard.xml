@@ -9,7 +9,7 @@
 			name="textarea"
 			type="lv_obj"
 			default="NULL"
-			help="Text field the keyboard types into; give a text_input/text_box a name and pass it here"
+			help="Text field the keyboard types into; give the field a name and pass it here"
 		/>
 		<prop
 			name="mode"
@@ -20,46 +20,57 @@
 	</api>
 
 	<styles>
-		<!-- Key buttons: rounded, theme-colored, borderless -->
+		<!-- Keys use font_body (Montserrat) with FontAwesome fallback so
+		     letters and LV_SYMBOL_* (backspace/enter/OK) both draw. -->
 		<style
 			name="style_kb_key_light"
 			bg_color="#color_light_bg"
 			text_color="#color_light_text"
-			radius="#radius_default"
+			text_font="font_body"
+			radius="8"
 			border_width="0"
+			pad_all="0"
 		/>
 		<style
 			name="style_kb_key_dark"
-			bg_color="#color_dark_bg"
+			bg_color="#color_chip"
 			text_color="#color_dark_text"
-			radius="#radius_default"
+			text_font="font_body"
+			radius="8"
 			border_width="0"
+			pad_all="0"
 		/>
-		<!-- Control keys (enter, shift, backspace…) are flagged 'checked' by the matrix -->
-		<style name="style_kb_key_accent" bg_color="#color_accent" text_color="#color_accent_text" />
-		<!-- Pressed feedback -->
+		<style
+			name="style_kb_key_accent"
+			bg_color="#color_accent"
+			text_color="#color_accent_text"
+			text_font="font_body"
+		/>
 		<style name="style_kb_key_pressed" recolor="#color_track" recolor_opa="40%" />
-		<style name="style_keyboard" pad_gap="#space_xs" pad_all="#space_md" radius="0" />
+		<style
+			name="style_keyboard"
+			bg_color="#color_dark_surface"
+			bg_opa="100%"
+			text_font="font_body"
+			pad_gap="4"
+			pad_all="8"
+			radius="12"
+			border_width="0"
+			shadow_width="0"
+		/>
 	</styles>
 
-	<!-- On-screen keyboard. Pin it to the bottom of a screen and point it at a field:
-	         <text_input name="email" />
-	         <keyboard textarea="email" />
-	     Surface + keys follow subject_theme_dark like the panels. -->
+	<!-- System lv_keyboard: types into textarea, ABC/1#/backspace/OK work.
+	     Do not use height=50% on a 320x960 bar (keys become tall pills). -->
 	<view
 		extends="lv_keyboard"
 		mode="$mode"
 		textarea="$textarea"
 		width="100%"
-		height="50%"
+		height="#keyboard_h"
 		align="bottom_mid"
 	>
 		<style name="style_keyboard" />
-		<!-- Background surface -->
-		<style name="style_panel_light" />
-		<bind_style name="style_panel_dark" subject="subject_theme_dark" ref_value="1" />
-
-		<!-- Keys -->
 		<style name="style_kb_key_light" selector="items" />
 		<bind_style name="style_kb_key_dark" subject="subject_theme_dark" ref_value="1" selector="items" />
 		<style name="style_kb_key_accent" selector="items|checked" />

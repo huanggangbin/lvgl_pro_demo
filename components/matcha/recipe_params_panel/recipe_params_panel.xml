@@ -1,0 +1,24 @@
+<component>
+	<previews>
+		<preview name="default" width="296" height="260" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="mode" type="int" default="1" />
+		<prop name="water_g" type="subject" default="subject_r1_water_g" />
+		<prop name="water_dg" type="subject" default="subject_r1_water_dg" />
+		<prop name="powder_g" type="subject" default="subject_r1_powder_g" />
+		<prop name="powder_dg" type="subject" default="subject_r1_powder_dg" />
+		<prop name="temp" type="subject" default="subject_r1_temp" />
+	</api>
+
+	<!-- One instance per recipe; only the one matching subject_edit_mode is
+	     shown. XML cannot pick a subject by index, so the panel is duplicated
+	     instead of the subject being swapped. -->
+	<view extends="column" width="100%" pad="0" gap="#space_lg">
+		<bind_flag_if_not_eq subject="subject_edit_mode" flag="hidden" ref_value="$mode" />
+		<decimal_stepper label="水量" unit="g" whole="$water_g" frac="$water_dg" min="10" max="160" />
+		<decimal_stepper label="粉量" unit="g" whole="$powder_g" frac="$powder_dg" min="0" max="16" />
+		<int_stepper label="水温" unit="°C" subject="$temp" step_up="1" step_down="-1" min="20" max="80" />
+	</view>
+</component>

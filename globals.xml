@@ -22,20 +22,22 @@
 		<int name="radius_sm" value="10" help="Small corner radius" />
 		<int name="border_width" value="1" help="Default border width" />
 
-		<int name="icon_size" value="20" help="Default icon size" />
-		<int name="touch_icon_sm" value="40" help="Compact icon touch target" />
-		<int name="touch_icon_md" value="44" help="Standard icon touch target" />
-		<int name="control_h_sm" value="40" help="Compact action height" />
-		<int name="control_h_md" value="52" help="Field and segmented action height" />
-		<int name="control_h_lg" value="56" help="Standard action height" />
-		<int name="control_h_xl" value="64" help="Primary action height" />
-		<int name="list_row_h" value="60" help="Standard list row height" />
-		<int name="dialog_w" value="280" help="Standard modal dialog width" />
-		<int name="app_bar_h" value="72" help="Touch-friendly top app bar height, including a compact display safe area" />
+		<int name="icon_size" value="28" help="Default icon size (3.2mm on this panel)" />
+		<int name="touch_icon_sm" value="44" help="Compact icon touch target" />
+		<int name="touch_icon_md" value="48" help="Standard icon touch target" />
+		<int name="control_h_sm" value="48" help="Compact action height" />
+		<int name="control_h_md" value="56" help="Field and segmented action height" />
+		<int name="control_h_lg" value="60" help="Standard action height" />
+		<int name="control_h_xl" value="72" help="Primary action height" />
+		<int name="list_row_h" value="68" help="Standard list row height" />
+		<int name="dialog_w" value="288" help="Standard modal dialog width" />
+		<int name="home_status_h" value="60" help="Machine readiness strip height" />
+		<int name="app_bar_h" value="84" help="Touch-friendly top app bar height, including a compact display safe area" />
 		<int name="mode_tile_h" value="149" help="Commercial home recipe tile height" />
-		<int name="featured_h" value="200" help="Current recipe summary height" />
-		<int name="home_status_h" value="52" help="Machine readiness strip height" />
-		<int name="settings_card_h" value="112" help="Touch-friendly settings entry height" />
+		<int name="featured_h" value="196" help="Current recipe summary height" />
+		<int name="settings_card_h" value="124" help="Touch-friendly settings entry height" />
+		<int name="sub_line_h" value="34" help="Clip height for a single 24px CJK subtitle line" />
+		<int name="keyboard_h" value="240" help="On-screen IME height on 320x960; 50% makes keys into tall pills" />
 		<opa name="opa_subtle" value="50%" help="Low-emphasis supporting content" />
 		<opa name="opa_muted" value="60%" help="Secondary content" />
 		<opa name="opa_supporting" value="70%" help="Supporting content" />
@@ -63,123 +65,126 @@
 		<color name="color_chip" value="0x1C261F" help="Chip / secondary button fill" />
 	</consts>
 
-	<!-- Fonts: Montserrat bin only (Pro WASM-safe).
-	     Do NOT use tiny_ttf here — Pro preview hits "cache not allocated".
-	     Chinese: one small SimHei bin subset (bpp=2). If globals fails again, remove font_cn. -->
+	<!-- Fonts: Latin/numbers = Montserrat; Chinese = Alibaba PuHuiTi 3.0.
+	     Do NOT use tiny_ttf — Pro preview hits "cache not allocated".
+	     Do NOT use a 256-glyph CJK range (uint8 cmap overflow in Pro WASM).
+
+	     TYPE FLOOR — 4.58" 320x960 panel is 221 PPI, so 1 px = 0.115 mm and
+	     the whole active area is only 36.8 x 110.4 mm. Legibility needs a
+	     glyph height of at least viewing_distance/200; an operator at a
+	     counter is 500-600 mm away, i.e. 2.5-3.0 mm = 22-26 px.
+	     22 px is the hard floor (units, timestamps only).
+	     24 px is body. 30 px is a screen/section title. Never go below 22.
+
+	     Latin needs MORE px than CJK for the same ink height: a CJK glyph
+	     fills the em box, while Montserrat's cap height is only 0.70 em.
+	     So font_body starts at 22 (1.77 mm cap) and anything carrying a
+	     number the operator reads uses font_h4 (26) or larger. -->
 	<fonts>
+		<!-- Keyboard symbols (backspace/enter/OK/arrows). Firmware uses
+		     sparse cmap; Pro preview WASM may still crash on this font. -->
 		<bin
 			name="font_body_symbols"
-			size="16"
+			size="22"
 			src_path="fonts/FontAwesome5.ttf"
 			bpp="4"
 			range="0xF00C,0xF00D,0xF053-0xF054,0xF077-0xF078,0xF11C,0xF55A,0xF8A2"
 			as_file="false"
 		/>
-
 		<bin
 			name="font_body"
-			size="16"
+			size="22"
 			src_path="fonts/Montserrat-Regular.ttf"
 			bpp="4"
 			range="0x20-0x7F"
-			symbols="°—•"
+			symbols="°"
 			as_file="false"
 			lv_fallback="font_body_symbols"
 		/>
 		<bin
 			name="font_h5"
-			size="18"
+			size="24"
 			src_path="fonts/Montserrat-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
-			symbols="°—•"
+			symbols="°"
 			as_file="false"
 		/>
 		<bin
 			name="font_h4"
-			size="22"
+			size="26"
 			src_path="fonts/Montserrat-SemiBold.ttf"
 			bpp="4"
 			range="0x20-0x7F"
-			symbols="°—•"
+			symbols="°"
 			as_file="false"
 		/>
 		<bin
 			name="font_h3"
-			size="26"
+			size="30"
 			src_path="fonts/Montserrat-SemiBold.ttf"
 			bpp="4"
 			range="0x20-0x7F"
-			symbols="°—•"
+			symbols="°"
 			as_file="false"
 		/>
 		<bin
 			name="font_h2"
-			size="30"
-			src_path="fonts/Montserrat-Bold.ttf"
-			bpp="4"
-			range="0x20-0x7F"
-			symbols="°—•"
-			as_file="false"
-		/>
-		<bin
-			name="font_h1"
 			size="36"
 			src_path="fonts/Montserrat-Bold.ttf"
 			bpp="4"
 			range="0x20-0x7F"
-			symbols="°—•"
+			symbols="°"
+			as_file="false"
+		/>
+		<bin
+			name="font_h1"
+			size="44"
+			src_path="fonts/Montserrat-Bold.ttf"
+			bpp="4"
+			range="0x20-0x7F"
+			symbols="°"
 			as_file="false"
 		/>
 
-		<!-- Single CJK subset for matcha screens -->
+		<!-- Chinese UI: PuHuiTi Regular for body, Medium for title/actions.
+		     All four share ONE subset so a label can switch size without
+		     turning into tofu. Regenerate with the CJK scan over the XMLs
+		     after adding new Chinese copy; keep it well under 256 glyphs. -->
 		<bin
 			name="font_cn"
-			size="20"
-			src_path="fonts/simhei.ttf"
+			size="24"
+			src_path="fonts/AlibabaPuHuiTi-3-55-Regular.ttf"
 			bpp="2"
 			range="0x20-0x7F"
-			symbols="设置返回模式一二三四五六校准关于本机点击进入水量粉水温时长速度分段预分散打泡收尾均质出茶秤盘清空放置砝码完成请称重当前上次时间先将容器置于口下方然后搅拌中停止补料水重总重未连接成功信号强度密码扫描杯子缺机型版本序列号下一步克目标配方扫码错误取消工作热点地址固件编号开始确认点启动正常推荐选择进行待精阶段度出粉出水中主推抹制作设备就绪标准已选放好后网络连接设备信息门店项目附近状态已连接未完成请操作重量重新正在勿移开触碰制作剩余进度目标管理到，再：可以提示题"
-			as_file="false"
-		/>
-		<!-- 运行时任意中文（如中文 WiFi SSID）的回退字体。挂在 font_cn_sm 的
-		     lv_fallback 上：子集里没有的字自动落到这里。
-		     当前 0x4E00-0x4EFF 共 256 字 / 14 KB，为试导范围；
-		     验证无误后可扩到 GB2312 一级字集（约 3755 字 / 139 KB）。 -->
-		<bin
-			name="font_cn_fallback"
-			size="16"
-			src_path="fonts/simhei.ttf"
-			bpp="2"
-			range="0x4E00-0x4EFF"
+			symbols="°、一上下中于以件余作信停充先入关再准出击分列到制前剩功动勿单参发取口可号后器固在地址均型备始子完容将就屏已幕序店度开式当待态总息成或打扫抹拌择按接描提搅操放散数料断新方时未本机杯构查标校检模次止正步段水泡消清温点版状现理用留盘目码砝确示秤移空等管粉络绪缺网置能自茶行补订认设请调质转近进连选速配重量长门附预题骤，"
 			as_file="false"
 		/>
 		<bin
 			name="font_cn_sm"
-			size="16"
-			src_path="fonts/simhei.ttf"
+			size="22"
+			src_path="fonts/AlibabaPuHuiTi-3-55-Regular.ttf"
 			bpp="2"
 			range="0x20-0x7F"
-			symbols="抹茶制作设备当前配方模式选择水量粉水温点击开始正常杯子秤盘就绪标准已选放好后网络连接状态已连接未连接附近热点校准设备信息门店上次完成操作正在请勿移开剩余进度目标进行中下一步•需要调整的项、和搅拌参数出扫描并机型固件序列号：二三四五六清空砝码入分段地址总订单功能预留，可按自动用阶散打泡均质"
+			symbols="°、一上下中于以件余作信停充先入关再准出击分列到制前剩功动勿单参发取口可号后器固在地址均型备始子完容将就屏已幕序店度开式当待态总息成或打扫抹拌择按接描提搅操放散数料断新方时未本机杯构查标校检模次止正步段水泡消清温点版状现理用留盘目码砝确示秤移空等管粉络绪缺网置能自茶行补订认设请调质转近进连选速配重量长门附预题骤，"
 			as_file="false"
-			lv_fallback="font_cn_fallback"
 		/>
 		<bin
 			name="font_cn_title"
-			size="26"
-			src_path="fonts/simhei.ttf"
+			size="30"
+			src_path="fonts/AlibabaPuHuiTi-3-65-Medium.ttf"
 			bpp="2"
 			range="0x20-0x7F"
-			symbols="抹茶制作设备当前配方模式选择设置校准关于本机网络连接设备信息工作中正在制作出水秤盘请清空放砝码完成已粉"
+			symbols="°、一上下中于以件余作信停充先入关再准出击分列到制前剩功动勿单参发取口可号后器固在地址均型备始子完容将就屏已幕序店度开式当待态总息成或打扫抹拌择按接描提搅操放散数料断新方时未本机杯构查标校检模次止正步段水泡消清温点版状现理用留盘目码砝确示秤移空等管粉络绪缺网置能自茶行补订认设请调质转近进连选速配重量长门附预题骤，"
 			as_file="false"
 		/>
 		<bin
 			name="font_cn_action"
-			size="24"
-			src_path="fonts/simhei.ttf"
+			size="28"
+			src_path="fonts/AlibabaPuHuiTi-3-65-Medium.ttf"
 			bpp="2"
 			range="0x20-0x7F"
-			symbols="开始制作停止确认补料下一步连接扫描校准清空砝码"
+			symbols="°、一上下中于以件余作信停充先入关再准出击分列到制前剩功动勿单参发取口可号后器固在地址均型备始子完容将就屏已幕序店度开式当待态总息成或打扫抹拌择按接描提搅操放散数料断新方时未本机杯构查标校检模次止正步段水泡消清温点版状现理用留盘目码砝确示秤移空等管粉络绪缺网置能自茶行补订认设请调质转近进连选速配重量长门附预题骤，"
 			as_file="false"
 		/>
 	</fonts>
@@ -307,9 +312,7 @@
 	<!-- Observable model — matcha UI + leftover demo subjects -->
 	<subjects>
 		<int name="subject_theme_dark" value="1" min_value="0" max_value="1" help="1 = dark Android theme (default)" />
-		<int name="subject_brightness" value="60" min_value="0" max_value="100" help="Demo / backlight example" />
 		<int name="subject_show_keyboard" value="0" help="Show text keyboard" />
-		<int name="subject_show_numpad" value="0" help="Show numeric keypad on mode settings" />
 
 		<int name="subject_mode_selected" value="1" min_value="1" max_value="6" help="Highlighted mode on home" />
 		<int name="subject_edit_mode" value="1" min_value="1" max_value="6" help="Mode being edited in mode settings" />
@@ -317,6 +320,7 @@
 		<int name="subject_scale_step" value="1" min_value="1" max_value="3" help="Scale calib wizard step" />
 
 		<int name="subject_cup_present" value="1" min_value="0" max_value="1" help="Cup on scale (sim)" />
+		<int name="subject_pan_present" value="1" min_value="0" max_value="1" help="Scale pan present (sim)" />
 		<int name="subject_scale_calibrated" value="1" min_value="0" max_value="1" help="Scale calibrated (sim)" />
 
 		<int name="subject_work_visible" value="0" min_value="0" max_value="1" help="Show work dialog overlay" />
@@ -332,36 +336,103 @@
 		<int name="subject_scale_step1" value="1" min_value="0" max_value="1" />
 		<int name="subject_scale_step2" value="0" min_value="0" max_value="1" />
 		<int name="subject_scale_step3" value="0" min_value="0" max_value="1" />
-		<string name="subject_tip_message" value="Check cup or scale" help="Tip dialog body" />
 		<string name="subject_wifi_ssid" value="AUTATA-Shop" help="Selected SSID" />
 		<string name="subject_wifi_ip" value="0.0.0.0" help="Local IP when connected" />
 		<string name="subject_calib_time" value="2026-02-19 12:00" help="Last calib timestamp" />
-		<string name="subject_param_water" value="120.0" />
-		<string name="subject_param_powder" value="5.0" />
-		<string name="subject_param_temp" value="70" />
-		<string name="subject_param_s1_t" value="10" />
-		<string name="subject_param_s1_s" value="40" />
-		<string name="subject_param_s2_t" value="30" />
-		<string name="subject_param_s2_s" value="80" />
-		<string name="subject_param_s3_t" value="15" />
-		<string name="subject_param_s3_s" value="50" />
-		<string name="subject_edit_buf" value="-" help="Numpad edit buffer" />
+		<!-- Per-recipe parameters. Six independent sets: XML has no way to
+		     index a subject at runtime, so 配方 1-6 each own their subjects and
+		     the editor shows one panel per recipe gated on subject_edit_mode.
+		     Decimals are split into whole grams + tenths because
+		     lv_label_bind_text formats an int subject with a single "%d".
+		     Ranges follow 抹茶机程序需求20260728.md. -->
+		<int name="subject_r1_water_g" value="120" min_value="10" max_value="160" help="Recipe 1 water, whole grams" />
+		<int name="subject_r1_water_dg" value="0" min_value="0" max_value="9" help="Recipe 1 water, tenths" />
+		<int name="subject_r1_powder_g" value="5" min_value="0" max_value="16" help="Recipe 1 powder, whole grams" />
+		<int name="subject_r1_powder_dg" value="0" min_value="0" max_value="9" help="Recipe 1 powder, tenths" />
+		<int name="subject_r1_temp" value="70" min_value="20" max_value="80" help="Recipe 1 water temperature C" />
+		<int name="subject_r1_s1_t" value="10" min_value="0" max_value="300" help="Recipe 1 预分散 seconds" />
+		<int name="subject_r1_s1_s" value="40" min_value="0" max_value="100" help="Recipe 1 预分散 speed" />
+		<int name="subject_r1_s2_t" value="30" min_value="0" max_value="300" help="Recipe 1 打泡 seconds" />
+		<int name="subject_r1_s2_s" value="80" min_value="0" max_value="100" help="Recipe 1 打泡 speed" />
+		<int name="subject_r1_s3_t" value="15" min_value="0" max_value="300" help="Recipe 1 均质 seconds" />
+		<int name="subject_r1_s3_s" value="50" min_value="0" max_value="100" help="Recipe 1 均质 speed" />
+		<int name="subject_r2_water_g" value="150" min_value="10" max_value="160" help="Recipe 2 water, whole grams" />
+		<int name="subject_r2_water_dg" value="0" min_value="0" max_value="9" help="Recipe 2 water, tenths" />
+		<int name="subject_r2_powder_g" value="6" min_value="0" max_value="16" help="Recipe 2 powder, whole grams" />
+		<int name="subject_r2_powder_dg" value="0" min_value="0" max_value="9" help="Recipe 2 powder, tenths" />
+		<int name="subject_r2_temp" value="75" min_value="20" max_value="80" help="Recipe 2 water temperature C" />
+		<int name="subject_r2_s1_t" value="10" min_value="0" max_value="300" help="Recipe 2 预分散 seconds" />
+		<int name="subject_r2_s1_s" value="50" min_value="0" max_value="100" help="Recipe 2 预分散 speed" />
+		<int name="subject_r2_s2_t" value="35" min_value="0" max_value="300" help="Recipe 2 打泡 seconds" />
+		<int name="subject_r2_s2_s" value="85" min_value="0" max_value="100" help="Recipe 2 打泡 speed" />
+		<int name="subject_r2_s3_t" value="15" min_value="0" max_value="300" help="Recipe 2 均质 seconds" />
+		<int name="subject_r2_s3_s" value="55" min_value="0" max_value="100" help="Recipe 2 均质 speed" />
+		<int name="subject_r3_water_g" value="100" min_value="10" max_value="160" help="Recipe 3 water, whole grams" />
+		<int name="subject_r3_water_dg" value="0" min_value="0" max_value="9" help="Recipe 3 water, tenths" />
+		<int name="subject_r3_powder_g" value="4" min_value="0" max_value="16" help="Recipe 3 powder, whole grams" />
+		<int name="subject_r3_powder_dg" value="0" min_value="0" max_value="9" help="Recipe 3 powder, tenths" />
+		<int name="subject_r3_temp" value="65" min_value="20" max_value="80" help="Recipe 3 water temperature C" />
+		<int name="subject_r3_s1_t" value="8" min_value="0" max_value="300" help="Recipe 3 预分散 seconds" />
+		<int name="subject_r3_s1_s" value="35" min_value="0" max_value="100" help="Recipe 3 预分散 speed" />
+		<int name="subject_r3_s2_t" value="25" min_value="0" max_value="300" help="Recipe 3 打泡 seconds" />
+		<int name="subject_r3_s2_s" value="75" min_value="0" max_value="100" help="Recipe 3 打泡 speed" />
+		<int name="subject_r3_s3_t" value="12" min_value="0" max_value="300" help="Recipe 3 均质 seconds" />
+		<int name="subject_r3_s3_s" value="45" min_value="0" max_value="100" help="Recipe 3 均质 speed" />
+		<int name="subject_r4_water_g" value="160" min_value="10" max_value="160" help="Recipe 4 water, whole grams" />
+		<int name="subject_r4_water_dg" value="0" min_value="0" max_value="9" help="Recipe 4 water, tenths" />
+		<int name="subject_r4_powder_g" value="8" min_value="0" max_value="16" help="Recipe 4 powder, whole grams" />
+		<int name="subject_r4_powder_dg" value="0" min_value="0" max_value="9" help="Recipe 4 powder, tenths" />
+		<int name="subject_r4_temp" value="80" min_value="20" max_value="80" help="Recipe 4 water temperature C" />
+		<int name="subject_r4_s1_t" value="12" min_value="0" max_value="300" help="Recipe 4 预分散 seconds" />
+		<int name="subject_r4_s1_s" value="60" min_value="0" max_value="100" help="Recipe 4 预分散 speed" />
+		<int name="subject_r4_s2_t" value="40" min_value="0" max_value="300" help="Recipe 4 打泡 seconds" />
+		<int name="subject_r4_s2_s" value="90" min_value="0" max_value="100" help="Recipe 4 打泡 speed" />
+		<int name="subject_r4_s3_t" value="20" min_value="0" max_value="300" help="Recipe 4 均质 seconds" />
+		<int name="subject_r4_s3_s" value="60" min_value="0" max_value="100" help="Recipe 4 均质 speed" />
+		<int name="subject_r5_water_g" value="90" min_value="10" max_value="160" help="Recipe 5 water, whole grams" />
+		<int name="subject_r5_water_dg" value="0" min_value="0" max_value="9" help="Recipe 5 water, tenths" />
+		<int name="subject_r5_powder_g" value="3" min_value="0" max_value="16" help="Recipe 5 powder, whole grams" />
+		<int name="subject_r5_powder_dg" value="5" min_value="0" max_value="9" help="Recipe 5 powder, tenths" />
+		<int name="subject_r5_temp" value="60" min_value="20" max_value="80" help="Recipe 5 water temperature C" />
+		<int name="subject_r5_s1_t" value="8" min_value="0" max_value="300" help="Recipe 5 预分散 seconds" />
+		<int name="subject_r5_s1_s" value="30" min_value="0" max_value="100" help="Recipe 5 预分散 speed" />
+		<int name="subject_r5_s2_t" value="20" min_value="0" max_value="300" help="Recipe 5 打泡 seconds" />
+		<int name="subject_r5_s2_s" value="70" min_value="0" max_value="100" help="Recipe 5 打泡 speed" />
+		<int name="subject_r5_s3_t" value="10" min_value="0" max_value="300" help="Recipe 5 均质 seconds" />
+		<int name="subject_r5_s3_s" value="40" min_value="0" max_value="100" help="Recipe 5 均质 speed" />
+		<int name="subject_r6_water_g" value="130" min_value="10" max_value="160" help="Recipe 6 water, whole grams" />
+		<int name="subject_r6_water_dg" value="0" min_value="0" max_value="9" help="Recipe 6 water, tenths" />
+		<int name="subject_r6_powder_g" value="5" min_value="0" max_value="16" help="Recipe 6 powder, whole grams" />
+		<int name="subject_r6_powder_dg" value="5" min_value="0" max_value="9" help="Recipe 6 powder, tenths" />
+		<int name="subject_r6_temp" value="72" min_value="20" max_value="80" help="Recipe 6 water temperature C" />
+		<int name="subject_r6_s1_t" value="10" min_value="0" max_value="300" help="Recipe 6 预分散 seconds" />
+		<int name="subject_r6_s1_s" value="45" min_value="0" max_value="100" help="Recipe 6 预分散 speed" />
+		<int name="subject_r6_s2_t" value="30" min_value="0" max_value="300" help="Recipe 6 打泡 seconds" />
+		<int name="subject_r6_s2_s" value="80" min_value="0" max_value="100" help="Recipe 6 打泡 speed" />
+		<int name="subject_r6_s3_t" value="15" min_value="0" max_value="300" help="Recipe 6 均质 seconds" />
+		<int name="subject_r6_s3_s" value="50" min_value="0" max_value="100" help="Recipe 6 均质 speed" />
 		<string name="subject_about_model" value="AUTATA Matcha Bar" />
 		<string name="subject_about_fw" value="UI 1.0.0" />
 		<string name="subject_about_sn" value="SN-2026-0001" />
 
 		<!-- Weights / progress: ints; water/powder often x10 for 0.1g -->
-		<int name="subject_water_target_x10" value="1200" help="Target water *10 (g)" />
-		<int name="subject_water_now_x10" value="0" help="Current water *10 (g)" />
-		<int name="subject_powder_target_x10" value="50" help="Target powder *10 (g)" />
-		<int name="subject_powder_now_x10" value="0" help="Current powder *10 (g)" />
-		<int name="subject_total_x10" value="0" help="Total weight *10 (g)" />
-		<int name="subject_temp_c" value="70" min_value="20" max_value="80" help="Target water temp C" />
+		<!-- Live readouts are whole + tenths pairs for the same reason the
+		     setpoints are: a single int subject cannot render "12.0". The work
+		     simulation in lvgl_ui_project.c keeps both halves in sync. -->
+		<int name="subject_water_now_g" value="0" help="Current water, whole grams" />
+		<int name="subject_water_now_dg" value="0" min_value="0" max_value="9" help="Current water, tenths" />
+		<int name="subject_powder_now_g" value="0" help="Current powder, whole grams" />
+		<int name="subject_powder_now_dg" value="0" min_value="0" max_value="9" help="Current powder, tenths" />
+		<int name="subject_total_g" value="0" help="Total weight, whole grams" />
+		<int name="subject_total_dg" value="0" min_value="0" max_value="9" help="Total weight, tenths" />
 		<int name="subject_stir_progress" value="0" min_value="0" max_value="100" help="Stir progress %" />
 		<int name="subject_stir_remain_s" value="0" help="Stir remaining seconds" />
-		<int name="subject_scale_weight_x10" value="0" help="Live scale weight *10" />
+		<int name="subject_scale_weight_g" value="0" help="Live scale weight, whole grams" />
+		<int name="subject_scale_weight_dg" value="0" min_value="0" max_value="9" help="Live scale weight, tenths" />
 
-		<int name="subject_wifi_connected" value="0" min_value="0" max_value="1" help="WiFi link state" />
+		<int name="subject_wifi_scanned" value="0" min_value="0" max_value="1" help="1 after 扫描 has been pressed" />
+		<int name="subject_calib_water_step" value="1" min_value="1" max_value="3" help="Water calib: 1 place 2 running 3 done" />
+		<int name="subject_calib_powder_step" value="1" min_value="1" max_value="3" help="Powder calib: 1 place 2 running 3 done" />		<int name="subject_wifi_connected" value="0" min_value="0" max_value="1" help="WiFi link state" />
 		<int name="subject_wifi_rssi" value="-65" help="RSSI dBm placeholder" />
 	</subjects>
 

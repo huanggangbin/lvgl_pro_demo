@@ -37,7 +37,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * status_strip_create(lv_obj_t * parent, const char * title, const char * item1, const char * item2);
+lv_obj_t * status_strip_create(lv_obj_t * parent, const char * item1, const char * item2);
 
 /**********************
  *      MACROS

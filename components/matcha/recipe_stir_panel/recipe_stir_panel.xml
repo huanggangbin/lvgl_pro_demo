@@ -1,0 +1,42 @@
+<component>
+	<previews>
+		<preview name="default" width="296" height="560" style_bg_color="#color_dark_bg" />
+	</previews>
+
+	<api>
+		<prop name="mode" type="int" default="1" />
+		<prop name="s1_t" type="subject" default="subject_r1_s1_t" />
+		<prop name="s1_s" type="subject" default="subject_r1_s1_s" />
+		<prop name="s2_t" type="subject" default="subject_r1_s2_t" />
+		<prop name="s2_s" type="subject" default="subject_r1_s2_s" />
+		<prop name="s3_t" type="subject" default="subject_r1_s3_t" />
+		<prop name="s3_s" type="subject" default="subject_r1_s3_s" />
+	</api>
+
+	<!-- One instance per recipe, gated on subject_edit_mode, same as
+	     recipe_params_panel. -->
+	<view extends="column" width="100%" pad="0" gap="#space_lg">
+		<bind_flag_if_not_eq subject="subject_edit_mode" flag="hidden" ref_value="$mode" />
+		<surface_card gap="#space_md">
+			<surface_card-content>
+				<lv_label text="预分散" style_text_font="font_cn_title" style_text_color="#color_accent" />
+				<int_stepper label="时长" unit="s" subject="$s1_t" step_up="5" step_down="-5" min="0" max="300" />
+				<int_stepper label="转速" unit="%" subject="$s1_s" step_up="5" step_down="-5" min="0" max="100" />
+			</surface_card-content>
+		</surface_card>
+		<surface_card gap="#space_md">
+			<surface_card-content>
+				<lv_label text="打泡" style_text_font="font_cn_title" style_text_color="#color_accent" />
+				<int_stepper label="时长" unit="s" subject="$s2_t" step_up="5" step_down="-5" min="0" max="300" />
+				<int_stepper label="转速" unit="%" subject="$s2_s" step_up="5" step_down="-5" min="0" max="100" />
+			</surface_card-content>
+		</surface_card>
+		<surface_card gap="#space_md">
+			<surface_card-content>
+				<lv_label text="均质" style_text_font="font_cn_title" style_text_color="#color_accent" />
+				<int_stepper label="时长" unit="s" subject="$s3_t" step_up="5" step_down="-5" min="0" max="300" />
+				<int_stepper label="转速" unit="%" subject="$s3_s" step_up="5" step_down="-5" min="0" max="100" />
+			</surface_card-content>
+		</surface_card>
+	</view>
+</component>

@@ -1,7 +1,17 @@
 <component>
-	<previews><preview name="default" width="320" height="52" style_bg_color="#color_dark_bg" /></previews>
-	<view extends="row" width="100%" pad="#space_lg" gap="#space_sm" horizontal_align="start">
-		<nav_chip text="模式一" mode="1" /><nav_chip text="模式二" mode="2" /><nav_chip text="模式三" mode="3" />
-		<nav_chip text="模式四" mode="4" /><nav_chip text="模式五" mode="5" /><nav_chip text="模式六" mode="6" />
+	<previews><preview name="default" width="320" height="124" style_bg_color="#color_dark_bg" /></previews>
+	<!-- 2x3, not one row: six chips in a row overflow 320px and the last one
+	     gets clipped. Each chip grows so the touch targets stay even. -->
+	<view extends="column" width="100%" pad="#space_lg" gap="#space_sm">
+		<row width="100%" pad="0" gap="#space_sm">
+			<container grow="1" pad="0"><nav_chip text="配方 1" mode="1" /></container>
+			<container grow="1" pad="0"><nav_chip text="配方 2" mode="2" /></container>
+			<container grow="1" pad="0"><nav_chip text="配方 3" mode="3" /></container>
+		</row>
+		<row width="100%" pad="0" gap="#space_sm">
+			<container grow="1" pad="0"><nav_chip text="配方 4" mode="4" /></container>
+			<container grow="1" pad="0"><nav_chip text="配方 5" mode="5" /></container>
+			<container grow="1" pad="0"><nav_chip text="配方 6" mode="6" /></container>
+		</row>
 	</view>
 </component>

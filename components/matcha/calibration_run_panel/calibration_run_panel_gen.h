@@ -37,7 +37,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * calibration_run_panel_create(lv_obj_t * parent, const char * title, const char * instruction, lv_subject_t * visible_subject);
+lv_obj_t * calibration_run_panel_create(lv_obj_t * parent, const char * title, const char * instruction, lv_subject_t * visible_subject, lv_subject_t * step);
 
 /**********************
  *      MACROS

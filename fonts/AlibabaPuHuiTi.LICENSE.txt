@@ -1,0 +1,6 @@
+Alibaba PuHuiTi 3.0 (阿里巴巴普惠体)
+
+Official site / license: https://fonts.alibabagroup.com/
+
+This project embeds Regular (55) and Medium (65) as LVGL bitmap subsets.
+Keep the Alibaba copyright notice when redistributing the original TTF files.

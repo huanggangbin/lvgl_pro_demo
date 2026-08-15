@@ -33,10 +33,11 @@
 		<lv_image
 			src="$icon"
 			hidden="{!icon}"
+			clickable="false"
 			style_image_recolor="$text_color"
 		>
 			<style name="style_button_icon" />
 		</lv_image>
-		<lv_label align="center" text="$text" hidden="{!text}" />
+		<lv_label align="center" text="$text" hidden="{!text}" clickable="false" />
 	</view>
 </component>

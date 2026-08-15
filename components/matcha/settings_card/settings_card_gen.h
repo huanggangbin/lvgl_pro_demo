@@ -37,7 +37,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * settings_card_create(lv_obj_t * parent, const char * title, const char * subtitle, const char * badge, const char * target_screen);
+lv_obj_t * settings_card_create(lv_obj_t * parent, const char * title, const char * subtitle, const void * icon, const char * target_screen);
 
 /**********************
  *      MACROS

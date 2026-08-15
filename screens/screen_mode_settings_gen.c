@@ -51,58 +51,23 @@ lv_obj_t * screen_mode_settings_create(void)
 
         lv_obj_t * column_0 = column_create(screen_scaffold_0_content, SPACE_LG, SPACE_LG, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
         lv_obj_set_width(column_0, lv_pct(100));
-        section_header_create(column_0, "当前配方", "");
+        section_header_create(column_0, "配方参数", "");
 
-        lv_obj_t * lv_label_0 = lv_label_create(column_0);
-        lv_label_bind_text(lv_label_0, &subject_edit_mode, "配方 %d");
-        lv_obj_set_style_text_font(lv_label_0, font_cn, 0);
-        lv_obj_set_style_text_color(lv_label_0, COLOR_ACCENT, 0);
+        recipe_params_panel_create(column_0, 1, &subject_r1_water_g, &subject_r1_water_dg, &subject_r1_powder_g, &subject_r1_powder_dg, &subject_r1_temp);
 
-        param_field_create(column_0, "水量", "g", "120.0");
+        recipe_params_panel_create(column_0, 2, &subject_r2_water_g, &subject_r2_water_dg, &subject_r2_powder_g, &subject_r2_powder_dg, &subject_r2_temp);
 
-        param_field_create(column_0, "粉量", "g", "5.0");
+        recipe_params_panel_create(column_0, 3, &subject_r3_water_g, &subject_r3_water_dg, &subject_r3_powder_g, &subject_r3_powder_dg, &subject_r3_temp);
 
-        param_field_create(column_0, "水温", "C", "70");
+        recipe_params_panel_create(column_0, 4, &subject_r4_water_g, &subject_r4_water_dg, &subject_r4_powder_g, &subject_r4_powder_dg, &subject_r4_temp);
 
-        lv_obj_t * row_0 = row_create(column_0, 0, SPACE_SM, 0, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
-        lv_obj_set_width(row_0, lv_pct(100));
-        lv_obj_t * lv_label_1 = lv_label_create(row_0);
-        lv_label_set_text(lv_label_1, "搅拌阶段");
-        lv_obj_set_width(lv_label_1, 72);
-        lv_obj_set_style_text_opa(lv_label_1, OPA_MUTED, 0);
-        lv_obj_set_style_text_font(lv_label_1, font_cn_sm, 0);
+        recipe_params_panel_create(column_0, 5, &subject_r5_water_g, &subject_r5_water_dg, &subject_r5_powder_g, &subject_r5_powder_dg, &subject_r5_temp);
 
-        lv_obj_t * container_0 = container_create(row_0, 0, 0, LV_FLEX_FLOW_COLUMN, 1);
-        lv_obj_t * lv_label_2 = lv_label_create(container_0);
-        lv_label_set_text(lv_label_2, "s");
-        lv_obj_set_width(lv_label_2, lv_pct(100));
-        lv_obj_set_style_text_opa(lv_label_2, OPA_MUTED, 0);
-        lv_obj_set_style_text_align(lv_label_2, LV_TEXT_ALIGN_CENTER, 0);
+        recipe_params_panel_create(column_0, 6, &subject_r6_water_g, &subject_r6_water_dg, &subject_r6_powder_g, &subject_r6_powder_dg, &subject_r6_temp);
 
-        lv_obj_t * container_1 = container_create(row_0, 0, 0, LV_FLEX_FLOW_COLUMN, 1);
-        lv_obj_t * lv_label_3 = lv_label_create(container_1);
-        lv_label_set_text(lv_label_3, "%");
-        lv_obj_set_width(lv_label_3, lv_pct(100));
-        lv_obj_set_style_text_opa(lv_label_3, OPA_MUTED, 0);
-        lv_obj_set_style_text_align(lv_label_3, LV_TEXT_ALIGN_CENTER, 0);
+        settings_card_create(column_0, "搅拌分段", "预分散、打泡、均质", icon_refresh, "screen_stir_settings");
 
-        stir_row_create(column_0, "分段一", "10", "40");
-
-        stir_row_create(column_0, "分段二", "30", "80");
-
-        stir_row_create(column_0, "分段三", "15", "50");
-
-        lv_obj_t * lv_label_4 = lv_label_create(column_0);
-        lv_label_set_text(lv_label_4, "分段一：预分散 · 分段二：打泡 · 分段三：均质");
-        lv_obj_set_width(lv_label_4, lv_pct(100));
-        lv_obj_set_style_text_align(lv_label_4, LV_TEXT_ALIGN_CENTER, 0);
-        lv_obj_set_style_text_opa(lv_label_4, OPA_SUBTLE, 0);
-        lv_obj_set_style_text_font(lv_label_4, font_cn_sm, 0);
-
-        lv_obj_t * container_2 = container_create(screen_scaffold_0_content, 0, 0, LV_FLEX_FLOW_COLUMN, 0);
-        lv_obj_set_width(container_2, lv_pct(100));
-        lv_obj_bind_flag_if_eq(container_2, &subject_show_numpad, LV_OBJ_FLAG_HIDDEN, 0);
-        num_keypad_create(container_2);
+        container_create(column_0, 0, 0, LV_FLEX_FLOW_COLUMN, 1);
         } else {
         LV_LOG_WARN("`content` slot of `screen_scaffold_0` doesn't exist");
         }

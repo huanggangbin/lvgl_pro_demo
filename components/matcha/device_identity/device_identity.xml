@@ -1,10 +1,10 @@
 <component>
-	<previews><preview name="default" width="296" height="140" style_bg_color="#color_dark_bg" /></previews>
+	<previews><preview name="default" width="296" height="160" style_bg_color="#color_dark_bg" /></previews>
 	<view extends="accent_card" gap="#space_sm">
 		<accent_card-content>
-			<lv_label text="CHAGEE" style_text_font="font_h4" />
+			<lv_label text="CHAGEE" style_text_font="font_h3" />
 			<lv_label text="抹茶制作设备" style_text_font="font_cn" style_text_color="#color_accent" />
-			<lv_label text="门店设备信息" style_text_font="font_cn_sm" style_text_opa="#opa_muted" />
+			<lv_label text="门店设备信息" style_text_font="font_cn" style_text_opa="#opa_muted" />
 		</accent_card-content>
 	</view>
 </component>

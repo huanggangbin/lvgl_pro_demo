@@ -62,7 +62,7 @@ lv_obj_t * screen_about_create(void)
         lv_obj_t * lv_label_0 = lv_label_create(column_0);
         lv_label_set_text(lv_label_0, "扫码订单功能已预留，可按订单自动调用配方");
         lv_obj_set_width(lv_label_0, lv_pct(100));
-        lv_obj_set_style_text_font(lv_label_0, font_cn_sm, 0);
+        lv_obj_set_style_text_font(lv_label_0, font_cn, 0);
         lv_obj_set_style_text_opa(lv_label_0, OPA_MUTED, 0);
         lv_obj_set_style_text_align(lv_label_0, LV_TEXT_ALIGN_CENTER, 0);
         } else {

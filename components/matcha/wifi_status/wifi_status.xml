@@ -1,14 +1,32 @@
 <component>
-	<previews><preview name="default" width="296" height="124" style_bg_color="#color_dark_bg" /></previews>
+	<previews>
+		<preview name="offline" width="296" height="140" style_bg_color="#color_dark_bg" />
+		<preview name="online" width="296" height="140" style_bg_color="#color_dark_bg">
+			<set_subject name="subject_wifi_connected" value="1" />
+		</preview>
+	</previews>
+
+	<!-- The state line used to be bind_text-fmt="已连接" with no format
+	     specifier, so it read 已连接 even while disconnected. Two gated labels
+	     instead, and the address/signal only exist once there is a link. -->
 	<view extends="accent_card" gap="#space_sm">
 		<accent_card-content>
-			<lv_label text="网络状态" style_text_font="font_cn_sm" style_text_color="#color_accent" />
+			<lv_label text="网络状态" style_text_font="font_cn" style_text_opa="#opa_muted" />
 			<row width="100%" vertical_align="center">
-				<lv_label bind_text="subject_wifi_connected" bind_text-fmt="已连接" style_text_font="font_cn_title" />
+				<lv_label text="已连接" style_text_font="font_cn_title" style_text_color="#color_accent">
+					<bind_flag_if_not_eq subject="subject_wifi_connected" flag="hidden" ref_value="1" />
+				</lv_label>
+				<lv_label text="未连接" style_text_font="font_cn_title" style_text_opa="#opa_muted">
+					<bind_flag_if_not_eq subject="subject_wifi_connected" flag="hidden" ref_value="0" />
+				</lv_label>
 				<container grow="1" pad="0" />
-				<lv_label bind_text="subject_wifi_rssi" bind_text-fmt="%d dBm" style_text_font="font_cn_sm" style_text_color="#color_accent" />
+				<lv_label bind_text="subject_wifi_rssi" bind_text-fmt="%d dBm" style_text_font="font_h5" style_text_opa="#opa_supporting">
+					<bind_flag_if_not_eq subject="subject_wifi_connected" flag="hidden" ref_value="1" />
+				</lv_label>
 			</row>
-			<lv_label bind_text="subject_wifi_ip" bind_text-fmt="设备地址  %s" style_text_font="font_cn_sm" style_text_opa="#opa_supporting" />
+			<lv_label bind_text="subject_wifi_ip" bind_text-fmt="设备地址  %s" style_text_font="font_cn" style_text_opa="#opa_supporting">
+				<bind_flag_if_not_eq subject="subject_wifi_connected" flag="hidden" ref_value="1" />
+			</lv_label>
 		</accent_card-content>
 	</view>
 </component>

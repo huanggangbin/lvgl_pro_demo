@@ -17,6 +17,74 @@ static int s_last_work_vis;
 static lv_observer_t * s_work_obs;
 static lv_observer_t * s_wifi_obs;
 
+/* Work targets in tenths of a gram, latched from the recipe when work starts. */
+static int s_water_target_dg;
+static int s_powder_target_dg;
+static int s_water_now_dg;
+static int s_powder_now_dg;
+
+/* The UI shows decimals as two int subjects because lv_label_bind_text can only
+ * format one int with "%d". Publish both halves of a tenths value. */
+static void publish_dg(lv_subject_t * whole, lv_subject_t * frac, int value_dg)
+{
+    if(value_dg < 0) value_dg = 0;
+    lv_subject_set_int(whole, value_dg / 10);
+    lv_subject_set_int(frac, value_dg % 10);
+}
+
+/* Each recipe owns its own subjects because XML cannot index one at runtime.
+ * These tables give the simulation the indexed access the UI cannot express. */
+#define RECIPE_COUNT 6
+
+static lv_subject_t * const s_water_g[RECIPE_COUNT] = {
+    &subject_r1_water_g, &subject_r2_water_g, &subject_r3_water_g,
+    &subject_r4_water_g, &subject_r5_water_g, &subject_r6_water_g,
+};
+static lv_subject_t * const s_water_dg[RECIPE_COUNT] = {
+    &subject_r1_water_dg, &subject_r2_water_dg, &subject_r3_water_dg,
+    &subject_r4_water_dg, &subject_r5_water_dg, &subject_r6_water_dg,
+};
+static lv_subject_t * const s_powder_g[RECIPE_COUNT] = {
+    &subject_r1_powder_g, &subject_r2_powder_g, &subject_r3_powder_g,
+    &subject_r4_powder_g, &subject_r5_powder_g, &subject_r6_powder_g,
+};
+static lv_subject_t * const s_powder_dg[RECIPE_COUNT] = {
+    &subject_r1_powder_dg, &subject_r2_powder_dg, &subject_r3_powder_dg,
+    &subject_r4_powder_dg, &subject_r5_powder_dg, &subject_r6_powder_dg,
+};
+static lv_subject_t * const s_stage_t[3][RECIPE_COUNT] = {
+    { &subject_r1_s1_t, &subject_r2_s1_t, &subject_r3_s1_t, &subject_r4_s1_t, &subject_r5_s1_t, &subject_r6_s1_t },
+    { &subject_r1_s2_t, &subject_r2_s2_t, &subject_r3_s2_t, &subject_r4_s2_t, &subject_r5_s2_t, &subject_r6_s2_t },
+    { &subject_r1_s3_t, &subject_r2_s3_t, &subject_r3_s3_t, &subject_r4_s3_t, &subject_r5_s3_t, &subject_r6_s3_t },
+};
+
+static int active_recipe_index(void)
+{
+    int idx = lv_subject_get_int(&subject_mode_selected) - 1;
+    if(idx < 0 || idx >= RECIPE_COUNT) idx = 0;
+    return idx;
+}
+
+static int recipe_water_dg(void)
+{
+    int i = active_recipe_index();
+    return lv_subject_get_int(s_water_g[i]) * 10 + lv_subject_get_int(s_water_dg[i]);
+}
+
+static int recipe_powder_dg(void)
+{
+    int i = active_recipe_index();
+    return lv_subject_get_int(s_powder_g[i]) * 10 + lv_subject_get_int(s_powder_dg[i]);
+}
+
+static int recipe_stir_total_s(void)
+{
+    int i = active_recipe_index();
+    return lv_subject_get_int(s_stage_t[0][i]) +
+           lv_subject_get_int(s_stage_t[1][i]) +
+           lv_subject_get_int(s_stage_t[2][i]);
+}
+
 static void matcha_set_stage(int stage)
 {
     lv_subject_set_int(&subject_work_stage, stage);
@@ -34,9 +102,11 @@ static void matcha_stop_work(void)
     lv_subject_set_int(&subject_work_visible, 0);
     lv_subject_set_int(&subject_show_refill, 0);
     matcha_set_stage(1);
-    lv_subject_set_int(&subject_water_now_x10, 0);
-    lv_subject_set_int(&subject_powder_now_x10, 0);
-    lv_subject_set_int(&subject_total_x10, 0);
+    s_water_now_dg = 0;
+    s_powder_now_dg = 0;
+    publish_dg(&subject_water_now_g, &subject_water_now_dg, 0);
+    publish_dg(&subject_powder_now_g, &subject_powder_now_dg, 0);
+    publish_dg(&subject_total_g, &subject_total_dg, 0);
     lv_subject_set_int(&subject_stir_progress, 0);
     lv_subject_set_int(&subject_stir_remain_s, 0);
 }
@@ -47,41 +117,30 @@ static void matcha_work_timer_cb(lv_timer_t * t)
     int stage = lv_subject_get_int(&subject_work_stage);
 
     if(stage == 1) {
-        int now = lv_subject_get_int(&subject_water_now_x10);
-        int tgt = lv_subject_get_int(&subject_water_target_x10);
-        now += 8;
-        if(now >= tgt) {
-            now = tgt;
+        s_water_now_dg += 8;
+        if(s_water_now_dg >= s_water_target_dg) {
+            s_water_now_dg = s_water_target_dg;
             matcha_set_stage(2);
         }
-        lv_subject_set_int(&subject_water_now_x10, now);
-        lv_subject_set_int(&subject_total_x10, now + lv_subject_get_int(&subject_powder_now_x10));
+        publish_dg(&subject_water_now_g, &subject_water_now_dg, s_water_now_dg);
+        publish_dg(&subject_total_g, &subject_total_dg, s_water_now_dg + s_powder_now_dg);
     }
     else if(stage == 2) {
-        int now = lv_subject_get_int(&subject_powder_now_x10);
-        int tgt = lv_subject_get_int(&subject_powder_target_x10);
-        now += 2;
-        if(now >= tgt) {
-            now = tgt;
-            int s1 = atoi(lv_subject_get_string(&subject_param_s1_t));
-            int s2 = atoi(lv_subject_get_string(&subject_param_s2_t));
-            int s3 = atoi(lv_subject_get_string(&subject_param_s3_t));
-            int total = s1 + s2 + s3;
+        s_powder_now_dg += 2;
+        if(s_powder_now_dg >= s_powder_target_dg) {
+            s_powder_now_dg = s_powder_target_dg;
+            int total = recipe_stir_total_s();
             if(total < 1) total = 55;
             lv_subject_set_int(&subject_stir_remain_s, total);
             lv_subject_set_int(&subject_stir_progress, 0);
             matcha_set_stage(3);
         }
-        lv_subject_set_int(&subject_powder_now_x10, now);
-        lv_subject_set_int(&subject_total_x10,
-                           lv_subject_get_int(&subject_water_now_x10) + now);
+        publish_dg(&subject_powder_now_g, &subject_powder_now_dg, s_powder_now_dg);
+        publish_dg(&subject_total_g, &subject_total_dg, s_water_now_dg + s_powder_now_dg);
     }
     else if(stage == 3) {
         int remain = lv_subject_get_int(&subject_stir_remain_s);
-        int s1 = atoi(lv_subject_get_string(&subject_param_s1_t));
-        int s2 = atoi(lv_subject_get_string(&subject_param_s2_t));
-        int s3 = atoi(lv_subject_get_string(&subject_param_s3_t));
-        int total = s1 + s2 + s3;
+        int total = recipe_stir_total_s();
         if(total < 1) total = 55;
         if(remain > 0) remain--;
         int prog = (int)((total - remain) * 100 / total);
@@ -100,9 +159,15 @@ static void matcha_start_work_from_subjects(void)
         lv_subject_set_int(&subject_show_tip, 1);
         return;
     }
-    lv_subject_set_int(&subject_water_now_x10, 0);
-    lv_subject_set_int(&subject_powder_now_x10, 0);
-    lv_subject_set_int(&subject_total_x10, 0);
+    /* Latch the recipe the operator actually configured, instead of the fixed
+     * targets this used to run with. */
+    s_water_target_dg = recipe_water_dg();
+    s_powder_target_dg = recipe_powder_dg();
+    s_water_now_dg = 0;
+    s_powder_now_dg = 0;
+    publish_dg(&subject_water_now_g, &subject_water_now_dg, 0);
+    publish_dg(&subject_powder_now_g, &subject_powder_now_dg, 0);
+    publish_dg(&subject_total_g, &subject_total_dg, 0);
     matcha_set_stage(1);
     if(s_work_timer) lv_timer_delete(s_work_timer);
     s_work_timer = lv_timer_create(matcha_work_timer_cb, 100, NULL);

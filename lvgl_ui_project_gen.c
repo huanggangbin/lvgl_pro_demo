@@ -60,6 +60,7 @@ lv_obj_t * screen_calibration = NULL;
 lv_obj_t * screen_home = NULL;
 lv_obj_t * screen_mode_settings = NULL;
 lv_obj_t * screen_settings = NULL;
+lv_obj_t * screen_stir_settings = NULL;
 lv_obj_t * screen_wifi = NULL;
 
 /*----------------
@@ -82,8 +83,6 @@ lv_font_t * font_h1;
 extern lv_font_t font_h1_data;
 lv_font_t * font_cn;
 extern lv_font_t font_cn_data;
-lv_font_t * font_cn_fallback;
-extern lv_font_t font_cn_fallback_data;
 lv_font_t * font_cn_sm;
 extern lv_font_t font_cn_sm_data;
 lv_font_t * font_cn_title;
@@ -214,14 +213,13 @@ lv_style_t style_matcha_secondary_action;
  *----------------*/
 
 lv_subject_t subject_theme_dark;
-lv_subject_t subject_brightness;
 lv_subject_t subject_show_keyboard;
-lv_subject_t subject_show_numpad;
 lv_subject_t subject_mode_selected;
 lv_subject_t subject_edit_mode;
 lv_subject_t subject_calib_tab;
 lv_subject_t subject_scale_step;
 lv_subject_t subject_cup_present;
+lv_subject_t subject_pan_present;
 lv_subject_t subject_scale_calibrated;
 lv_subject_t subject_work_visible;
 lv_subject_t subject_work_stage;
@@ -236,32 +234,91 @@ lv_subject_t subject_show_calib_scale;
 lv_subject_t subject_scale_step1;
 lv_subject_t subject_scale_step2;
 lv_subject_t subject_scale_step3;
-lv_subject_t subject_tip_message;
 lv_subject_t subject_wifi_ssid;
 lv_subject_t subject_wifi_ip;
 lv_subject_t subject_calib_time;
-lv_subject_t subject_param_water;
-lv_subject_t subject_param_powder;
-lv_subject_t subject_param_temp;
-lv_subject_t subject_param_s1_t;
-lv_subject_t subject_param_s1_s;
-lv_subject_t subject_param_s2_t;
-lv_subject_t subject_param_s2_s;
-lv_subject_t subject_param_s3_t;
-lv_subject_t subject_param_s3_s;
-lv_subject_t subject_edit_buf;
+lv_subject_t subject_r1_water_g;
+lv_subject_t subject_r1_water_dg;
+lv_subject_t subject_r1_powder_g;
+lv_subject_t subject_r1_powder_dg;
+lv_subject_t subject_r1_temp;
+lv_subject_t subject_r1_s1_t;
+lv_subject_t subject_r1_s1_s;
+lv_subject_t subject_r1_s2_t;
+lv_subject_t subject_r1_s2_s;
+lv_subject_t subject_r1_s3_t;
+lv_subject_t subject_r1_s3_s;
+lv_subject_t subject_r2_water_g;
+lv_subject_t subject_r2_water_dg;
+lv_subject_t subject_r2_powder_g;
+lv_subject_t subject_r2_powder_dg;
+lv_subject_t subject_r2_temp;
+lv_subject_t subject_r2_s1_t;
+lv_subject_t subject_r2_s1_s;
+lv_subject_t subject_r2_s2_t;
+lv_subject_t subject_r2_s2_s;
+lv_subject_t subject_r2_s3_t;
+lv_subject_t subject_r2_s3_s;
+lv_subject_t subject_r3_water_g;
+lv_subject_t subject_r3_water_dg;
+lv_subject_t subject_r3_powder_g;
+lv_subject_t subject_r3_powder_dg;
+lv_subject_t subject_r3_temp;
+lv_subject_t subject_r3_s1_t;
+lv_subject_t subject_r3_s1_s;
+lv_subject_t subject_r3_s2_t;
+lv_subject_t subject_r3_s2_s;
+lv_subject_t subject_r3_s3_t;
+lv_subject_t subject_r3_s3_s;
+lv_subject_t subject_r4_water_g;
+lv_subject_t subject_r4_water_dg;
+lv_subject_t subject_r4_powder_g;
+lv_subject_t subject_r4_powder_dg;
+lv_subject_t subject_r4_temp;
+lv_subject_t subject_r4_s1_t;
+lv_subject_t subject_r4_s1_s;
+lv_subject_t subject_r4_s2_t;
+lv_subject_t subject_r4_s2_s;
+lv_subject_t subject_r4_s3_t;
+lv_subject_t subject_r4_s3_s;
+lv_subject_t subject_r5_water_g;
+lv_subject_t subject_r5_water_dg;
+lv_subject_t subject_r5_powder_g;
+lv_subject_t subject_r5_powder_dg;
+lv_subject_t subject_r5_temp;
+lv_subject_t subject_r5_s1_t;
+lv_subject_t subject_r5_s1_s;
+lv_subject_t subject_r5_s2_t;
+lv_subject_t subject_r5_s2_s;
+lv_subject_t subject_r5_s3_t;
+lv_subject_t subject_r5_s3_s;
+lv_subject_t subject_r6_water_g;
+lv_subject_t subject_r6_water_dg;
+lv_subject_t subject_r6_powder_g;
+lv_subject_t subject_r6_powder_dg;
+lv_subject_t subject_r6_temp;
+lv_subject_t subject_r6_s1_t;
+lv_subject_t subject_r6_s1_s;
+lv_subject_t subject_r6_s2_t;
+lv_subject_t subject_r6_s2_s;
+lv_subject_t subject_r6_s3_t;
+lv_subject_t subject_r6_s3_s;
 lv_subject_t subject_about_model;
 lv_subject_t subject_about_fw;
 lv_subject_t subject_about_sn;
-lv_subject_t subject_water_target_x10;
-lv_subject_t subject_water_now_x10;
-lv_subject_t subject_powder_target_x10;
-lv_subject_t subject_powder_now_x10;
-lv_subject_t subject_total_x10;
-lv_subject_t subject_temp_c;
+lv_subject_t subject_water_now_g;
+lv_subject_t subject_water_now_dg;
+lv_subject_t subject_powder_now_g;
+lv_subject_t subject_powder_now_dg;
+lv_subject_t subject_total_g;
+lv_subject_t subject_total_dg;
 lv_subject_t subject_stir_progress;
 lv_subject_t subject_stir_remain_s;
-lv_subject_t subject_scale_weight_x10;
+lv_subject_t subject_scale_weight_g;
+lv_subject_t subject_scale_weight_dg;
+lv_subject_t subject_wifi_scanned;
+lv_subject_t subject_calib_water_step;
+lv_subject_t subject_calib_powder_step;
 lv_subject_t subject_wifi_connected;
 lv_subject_t subject_wifi_rssi;
 
@@ -341,12 +398,6 @@ void lvgl_ui_project_init_gen(const char * asset_path)
             /* font_cn */
             /* get font 'font_cn' from a C array */
             font_cn = &font_cn_data;
-
-        }
-        if (!font_cn_fallback) {
-            /* font_cn_fallback */
-            /* get font 'font_cn_fallback' from a C array */
-            font_cn_fallback = &font_cn_fallback_data;
 
         }
         if (!font_cn_sm) {
@@ -666,11 +717,7 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_subject_init_int(&subject_theme_dark, 1);
     lv_subject_set_min_value_int(&subject_theme_dark, 0);
     lv_subject_set_max_value_int(&subject_theme_dark, 1);
-    lv_subject_init_int(&subject_brightness, 60);
-    lv_subject_set_min_value_int(&subject_brightness, 0);
-    lv_subject_set_max_value_int(&subject_brightness, 100);
     lv_subject_init_int(&subject_show_keyboard, 0);
-    lv_subject_init_int(&subject_show_numpad, 0);
     lv_subject_init_int(&subject_mode_selected, 1);
     lv_subject_set_min_value_int(&subject_mode_selected, 1);
     lv_subject_set_max_value_int(&subject_mode_selected, 6);
@@ -686,6 +733,9 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_subject_init_int(&subject_cup_present, 1);
     lv_subject_set_min_value_int(&subject_cup_present, 0);
     lv_subject_set_max_value_int(&subject_cup_present, 1);
+    lv_subject_init_int(&subject_pan_present, 1);
+    lv_subject_set_min_value_int(&subject_pan_present, 0);
+    lv_subject_set_max_value_int(&subject_pan_present, 1);
     lv_subject_init_int(&subject_scale_calibrated, 1);
     lv_subject_set_min_value_int(&subject_scale_calibrated, 0);
     lv_subject_set_max_value_int(&subject_scale_calibrated, 1);
@@ -728,14 +778,6 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_subject_init_int(&subject_scale_step3, 0);
     lv_subject_set_min_value_int(&subject_scale_step3, 0);
     lv_subject_set_max_value_int(&subject_scale_step3, 1);
-    static char subject_tip_message_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_tip_message_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_tip_message,
-                           subject_tip_message_buf,
-                           subject_tip_message_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "Check cup or scale"
-                          );
     static char subject_wifi_ssid_buf[UI_SUBJECT_STRING_LENGTH];
     static char subject_wifi_ssid_prev_buf[UI_SUBJECT_STRING_LENGTH];
     lv_subject_init_string(&subject_wifi_ssid,
@@ -760,86 +802,204 @@ void lvgl_ui_project_init_gen(const char * asset_path)
                            UI_SUBJECT_STRING_LENGTH,
                            "2026-02-19 12:00"
                           );
-    static char subject_param_water_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_param_water_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_param_water,
-                           subject_param_water_buf,
-                           subject_param_water_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "120.0"
-                          );
-    static char subject_param_powder_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_param_powder_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_param_powder,
-                           subject_param_powder_buf,
-                           subject_param_powder_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "5.0"
-                          );
-    static char subject_param_temp_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_param_temp_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_param_temp,
-                           subject_param_temp_buf,
-                           subject_param_temp_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "70"
-                          );
-    static char subject_param_s1_t_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_param_s1_t_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_param_s1_t,
-                           subject_param_s1_t_buf,
-                           subject_param_s1_t_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "10"
-                          );
-    static char subject_param_s1_s_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_param_s1_s_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_param_s1_s,
-                           subject_param_s1_s_buf,
-                           subject_param_s1_s_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "40"
-                          );
-    static char subject_param_s2_t_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_param_s2_t_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_param_s2_t,
-                           subject_param_s2_t_buf,
-                           subject_param_s2_t_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "30"
-                          );
-    static char subject_param_s2_s_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_param_s2_s_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_param_s2_s,
-                           subject_param_s2_s_buf,
-                           subject_param_s2_s_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "80"
-                          );
-    static char subject_param_s3_t_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_param_s3_t_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_param_s3_t,
-                           subject_param_s3_t_buf,
-                           subject_param_s3_t_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "15"
-                          );
-    static char subject_param_s3_s_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_param_s3_s_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_param_s3_s,
-                           subject_param_s3_s_buf,
-                           subject_param_s3_s_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "50"
-                          );
-    static char subject_edit_buf_buf[UI_SUBJECT_STRING_LENGTH];
-    static char subject_edit_buf_prev_buf[UI_SUBJECT_STRING_LENGTH];
-    lv_subject_init_string(&subject_edit_buf,
-                           subject_edit_buf_buf,
-                           subject_edit_buf_prev_buf,
-                           UI_SUBJECT_STRING_LENGTH,
-                           "-"
-                          );
+    lv_subject_init_int(&subject_r1_water_g, 120);
+    lv_subject_set_min_value_int(&subject_r1_water_g, 10);
+    lv_subject_set_max_value_int(&subject_r1_water_g, 160);
+    lv_subject_init_int(&subject_r1_water_dg, 0);
+    lv_subject_set_min_value_int(&subject_r1_water_dg, 0);
+    lv_subject_set_max_value_int(&subject_r1_water_dg, 9);
+    lv_subject_init_int(&subject_r1_powder_g, 5);
+    lv_subject_set_min_value_int(&subject_r1_powder_g, 0);
+    lv_subject_set_max_value_int(&subject_r1_powder_g, 16);
+    lv_subject_init_int(&subject_r1_powder_dg, 0);
+    lv_subject_set_min_value_int(&subject_r1_powder_dg, 0);
+    lv_subject_set_max_value_int(&subject_r1_powder_dg, 9);
+    lv_subject_init_int(&subject_r1_temp, 70);
+    lv_subject_set_min_value_int(&subject_r1_temp, 20);
+    lv_subject_set_max_value_int(&subject_r1_temp, 80);
+    lv_subject_init_int(&subject_r1_s1_t, 10);
+    lv_subject_set_min_value_int(&subject_r1_s1_t, 0);
+    lv_subject_set_max_value_int(&subject_r1_s1_t, 300);
+    lv_subject_init_int(&subject_r1_s1_s, 40);
+    lv_subject_set_min_value_int(&subject_r1_s1_s, 0);
+    lv_subject_set_max_value_int(&subject_r1_s1_s, 100);
+    lv_subject_init_int(&subject_r1_s2_t, 30);
+    lv_subject_set_min_value_int(&subject_r1_s2_t, 0);
+    lv_subject_set_max_value_int(&subject_r1_s2_t, 300);
+    lv_subject_init_int(&subject_r1_s2_s, 80);
+    lv_subject_set_min_value_int(&subject_r1_s2_s, 0);
+    lv_subject_set_max_value_int(&subject_r1_s2_s, 100);
+    lv_subject_init_int(&subject_r1_s3_t, 15);
+    lv_subject_set_min_value_int(&subject_r1_s3_t, 0);
+    lv_subject_set_max_value_int(&subject_r1_s3_t, 300);
+    lv_subject_init_int(&subject_r1_s3_s, 50);
+    lv_subject_set_min_value_int(&subject_r1_s3_s, 0);
+    lv_subject_set_max_value_int(&subject_r1_s3_s, 100);
+    lv_subject_init_int(&subject_r2_water_g, 150);
+    lv_subject_set_min_value_int(&subject_r2_water_g, 10);
+    lv_subject_set_max_value_int(&subject_r2_water_g, 160);
+    lv_subject_init_int(&subject_r2_water_dg, 0);
+    lv_subject_set_min_value_int(&subject_r2_water_dg, 0);
+    lv_subject_set_max_value_int(&subject_r2_water_dg, 9);
+    lv_subject_init_int(&subject_r2_powder_g, 6);
+    lv_subject_set_min_value_int(&subject_r2_powder_g, 0);
+    lv_subject_set_max_value_int(&subject_r2_powder_g, 16);
+    lv_subject_init_int(&subject_r2_powder_dg, 0);
+    lv_subject_set_min_value_int(&subject_r2_powder_dg, 0);
+    lv_subject_set_max_value_int(&subject_r2_powder_dg, 9);
+    lv_subject_init_int(&subject_r2_temp, 75);
+    lv_subject_set_min_value_int(&subject_r2_temp, 20);
+    lv_subject_set_max_value_int(&subject_r2_temp, 80);
+    lv_subject_init_int(&subject_r2_s1_t, 10);
+    lv_subject_set_min_value_int(&subject_r2_s1_t, 0);
+    lv_subject_set_max_value_int(&subject_r2_s1_t, 300);
+    lv_subject_init_int(&subject_r2_s1_s, 50);
+    lv_subject_set_min_value_int(&subject_r2_s1_s, 0);
+    lv_subject_set_max_value_int(&subject_r2_s1_s, 100);
+    lv_subject_init_int(&subject_r2_s2_t, 35);
+    lv_subject_set_min_value_int(&subject_r2_s2_t, 0);
+    lv_subject_set_max_value_int(&subject_r2_s2_t, 300);
+    lv_subject_init_int(&subject_r2_s2_s, 85);
+    lv_subject_set_min_value_int(&subject_r2_s2_s, 0);
+    lv_subject_set_max_value_int(&subject_r2_s2_s, 100);
+    lv_subject_init_int(&subject_r2_s3_t, 15);
+    lv_subject_set_min_value_int(&subject_r2_s3_t, 0);
+    lv_subject_set_max_value_int(&subject_r2_s3_t, 300);
+    lv_subject_init_int(&subject_r2_s3_s, 55);
+    lv_subject_set_min_value_int(&subject_r2_s3_s, 0);
+    lv_subject_set_max_value_int(&subject_r2_s3_s, 100);
+    lv_subject_init_int(&subject_r3_water_g, 100);
+    lv_subject_set_min_value_int(&subject_r3_water_g, 10);
+    lv_subject_set_max_value_int(&subject_r3_water_g, 160);
+    lv_subject_init_int(&subject_r3_water_dg, 0);
+    lv_subject_set_min_value_int(&subject_r3_water_dg, 0);
+    lv_subject_set_max_value_int(&subject_r3_water_dg, 9);
+    lv_subject_init_int(&subject_r3_powder_g, 4);
+    lv_subject_set_min_value_int(&subject_r3_powder_g, 0);
+    lv_subject_set_max_value_int(&subject_r3_powder_g, 16);
+    lv_subject_init_int(&subject_r3_powder_dg, 0);
+    lv_subject_set_min_value_int(&subject_r3_powder_dg, 0);
+    lv_subject_set_max_value_int(&subject_r3_powder_dg, 9);
+    lv_subject_init_int(&subject_r3_temp, 65);
+    lv_subject_set_min_value_int(&subject_r3_temp, 20);
+    lv_subject_set_max_value_int(&subject_r3_temp, 80);
+    lv_subject_init_int(&subject_r3_s1_t, 8);
+    lv_subject_set_min_value_int(&subject_r3_s1_t, 0);
+    lv_subject_set_max_value_int(&subject_r3_s1_t, 300);
+    lv_subject_init_int(&subject_r3_s1_s, 35);
+    lv_subject_set_min_value_int(&subject_r3_s1_s, 0);
+    lv_subject_set_max_value_int(&subject_r3_s1_s, 100);
+    lv_subject_init_int(&subject_r3_s2_t, 25);
+    lv_subject_set_min_value_int(&subject_r3_s2_t, 0);
+    lv_subject_set_max_value_int(&subject_r3_s2_t, 300);
+    lv_subject_init_int(&subject_r3_s2_s, 75);
+    lv_subject_set_min_value_int(&subject_r3_s2_s, 0);
+    lv_subject_set_max_value_int(&subject_r3_s2_s, 100);
+    lv_subject_init_int(&subject_r3_s3_t, 12);
+    lv_subject_set_min_value_int(&subject_r3_s3_t, 0);
+    lv_subject_set_max_value_int(&subject_r3_s3_t, 300);
+    lv_subject_init_int(&subject_r3_s3_s, 45);
+    lv_subject_set_min_value_int(&subject_r3_s3_s, 0);
+    lv_subject_set_max_value_int(&subject_r3_s3_s, 100);
+    lv_subject_init_int(&subject_r4_water_g, 160);
+    lv_subject_set_min_value_int(&subject_r4_water_g, 10);
+    lv_subject_set_max_value_int(&subject_r4_water_g, 160);
+    lv_subject_init_int(&subject_r4_water_dg, 0);
+    lv_subject_set_min_value_int(&subject_r4_water_dg, 0);
+    lv_subject_set_max_value_int(&subject_r4_water_dg, 9);
+    lv_subject_init_int(&subject_r4_powder_g, 8);
+    lv_subject_set_min_value_int(&subject_r4_powder_g, 0);
+    lv_subject_set_max_value_int(&subject_r4_powder_g, 16);
+    lv_subject_init_int(&subject_r4_powder_dg, 0);
+    lv_subject_set_min_value_int(&subject_r4_powder_dg, 0);
+    lv_subject_set_max_value_int(&subject_r4_powder_dg, 9);
+    lv_subject_init_int(&subject_r4_temp, 80);
+    lv_subject_set_min_value_int(&subject_r4_temp, 20);
+    lv_subject_set_max_value_int(&subject_r4_temp, 80);
+    lv_subject_init_int(&subject_r4_s1_t, 12);
+    lv_subject_set_min_value_int(&subject_r4_s1_t, 0);
+    lv_subject_set_max_value_int(&subject_r4_s1_t, 300);
+    lv_subject_init_int(&subject_r4_s1_s, 60);
+    lv_subject_set_min_value_int(&subject_r4_s1_s, 0);
+    lv_subject_set_max_value_int(&subject_r4_s1_s, 100);
+    lv_subject_init_int(&subject_r4_s2_t, 40);
+    lv_subject_set_min_value_int(&subject_r4_s2_t, 0);
+    lv_subject_set_max_value_int(&subject_r4_s2_t, 300);
+    lv_subject_init_int(&subject_r4_s2_s, 90);
+    lv_subject_set_min_value_int(&subject_r4_s2_s, 0);
+    lv_subject_set_max_value_int(&subject_r4_s2_s, 100);
+    lv_subject_init_int(&subject_r4_s3_t, 20);
+    lv_subject_set_min_value_int(&subject_r4_s3_t, 0);
+    lv_subject_set_max_value_int(&subject_r4_s3_t, 300);
+    lv_subject_init_int(&subject_r4_s3_s, 60);
+    lv_subject_set_min_value_int(&subject_r4_s3_s, 0);
+    lv_subject_set_max_value_int(&subject_r4_s3_s, 100);
+    lv_subject_init_int(&subject_r5_water_g, 90);
+    lv_subject_set_min_value_int(&subject_r5_water_g, 10);
+    lv_subject_set_max_value_int(&subject_r5_water_g, 160);
+    lv_subject_init_int(&subject_r5_water_dg, 0);
+    lv_subject_set_min_value_int(&subject_r5_water_dg, 0);
+    lv_subject_set_max_value_int(&subject_r5_water_dg, 9);
+    lv_subject_init_int(&subject_r5_powder_g, 3);
+    lv_subject_set_min_value_int(&subject_r5_powder_g, 0);
+    lv_subject_set_max_value_int(&subject_r5_powder_g, 16);
+    lv_subject_init_int(&subject_r5_powder_dg, 5);
+    lv_subject_set_min_value_int(&subject_r5_powder_dg, 0);
+    lv_subject_set_max_value_int(&subject_r5_powder_dg, 9);
+    lv_subject_init_int(&subject_r5_temp, 60);
+    lv_subject_set_min_value_int(&subject_r5_temp, 20);
+    lv_subject_set_max_value_int(&subject_r5_temp, 80);
+    lv_subject_init_int(&subject_r5_s1_t, 8);
+    lv_subject_set_min_value_int(&subject_r5_s1_t, 0);
+    lv_subject_set_max_value_int(&subject_r5_s1_t, 300);
+    lv_subject_init_int(&subject_r5_s1_s, 30);
+    lv_subject_set_min_value_int(&subject_r5_s1_s, 0);
+    lv_subject_set_max_value_int(&subject_r5_s1_s, 100);
+    lv_subject_init_int(&subject_r5_s2_t, 20);
+    lv_subject_set_min_value_int(&subject_r5_s2_t, 0);
+    lv_subject_set_max_value_int(&subject_r5_s2_t, 300);
+    lv_subject_init_int(&subject_r5_s2_s, 70);
+    lv_subject_set_min_value_int(&subject_r5_s2_s, 0);
+    lv_subject_set_max_value_int(&subject_r5_s2_s, 100);
+    lv_subject_init_int(&subject_r5_s3_t, 10);
+    lv_subject_set_min_value_int(&subject_r5_s3_t, 0);
+    lv_subject_set_max_value_int(&subject_r5_s3_t, 300);
+    lv_subject_init_int(&subject_r5_s3_s, 40);
+    lv_subject_set_min_value_int(&subject_r5_s3_s, 0);
+    lv_subject_set_max_value_int(&subject_r5_s3_s, 100);
+    lv_subject_init_int(&subject_r6_water_g, 130);
+    lv_subject_set_min_value_int(&subject_r6_water_g, 10);
+    lv_subject_set_max_value_int(&subject_r6_water_g, 160);
+    lv_subject_init_int(&subject_r6_water_dg, 0);
+    lv_subject_set_min_value_int(&subject_r6_water_dg, 0);
+    lv_subject_set_max_value_int(&subject_r6_water_dg, 9);
+    lv_subject_init_int(&subject_r6_powder_g, 5);
+    lv_subject_set_min_value_int(&subject_r6_powder_g, 0);
+    lv_subject_set_max_value_int(&subject_r6_powder_g, 16);
+    lv_subject_init_int(&subject_r6_powder_dg, 5);
+    lv_subject_set_min_value_int(&subject_r6_powder_dg, 0);
+    lv_subject_set_max_value_int(&subject_r6_powder_dg, 9);
+    lv_subject_init_int(&subject_r6_temp, 72);
+    lv_subject_set_min_value_int(&subject_r6_temp, 20);
+    lv_subject_set_max_value_int(&subject_r6_temp, 80);
+    lv_subject_init_int(&subject_r6_s1_t, 10);
+    lv_subject_set_min_value_int(&subject_r6_s1_t, 0);
+    lv_subject_set_max_value_int(&subject_r6_s1_t, 300);
+    lv_subject_init_int(&subject_r6_s1_s, 45);
+    lv_subject_set_min_value_int(&subject_r6_s1_s, 0);
+    lv_subject_set_max_value_int(&subject_r6_s1_s, 100);
+    lv_subject_init_int(&subject_r6_s2_t, 30);
+    lv_subject_set_min_value_int(&subject_r6_s2_t, 0);
+    lv_subject_set_max_value_int(&subject_r6_s2_t, 300);
+    lv_subject_init_int(&subject_r6_s2_s, 80);
+    lv_subject_set_min_value_int(&subject_r6_s2_s, 0);
+    lv_subject_set_max_value_int(&subject_r6_s2_s, 100);
+    lv_subject_init_int(&subject_r6_s3_t, 15);
+    lv_subject_set_min_value_int(&subject_r6_s3_t, 0);
+    lv_subject_set_max_value_int(&subject_r6_s3_t, 300);
+    lv_subject_init_int(&subject_r6_s3_s, 50);
+    lv_subject_set_min_value_int(&subject_r6_s3_s, 0);
+    lv_subject_set_max_value_int(&subject_r6_s3_s, 100);
     static char subject_about_model_buf[UI_SUBJECT_STRING_LENGTH];
     static char subject_about_model_prev_buf[UI_SUBJECT_STRING_LENGTH];
     lv_subject_init_string(&subject_about_model,
@@ -864,19 +1024,35 @@ void lvgl_ui_project_init_gen(const char * asset_path)
                            UI_SUBJECT_STRING_LENGTH,
                            "SN-2026-0001"
                           );
-    lv_subject_init_int(&subject_water_target_x10, 1200);
-    lv_subject_init_int(&subject_water_now_x10, 0);
-    lv_subject_init_int(&subject_powder_target_x10, 50);
-    lv_subject_init_int(&subject_powder_now_x10, 0);
-    lv_subject_init_int(&subject_total_x10, 0);
-    lv_subject_init_int(&subject_temp_c, 70);
-    lv_subject_set_min_value_int(&subject_temp_c, 20);
-    lv_subject_set_max_value_int(&subject_temp_c, 80);
+    lv_subject_init_int(&subject_water_now_g, 0);
+    lv_subject_init_int(&subject_water_now_dg, 0);
+    lv_subject_set_min_value_int(&subject_water_now_dg, 0);
+    lv_subject_set_max_value_int(&subject_water_now_dg, 9);
+    lv_subject_init_int(&subject_powder_now_g, 0);
+    lv_subject_init_int(&subject_powder_now_dg, 0);
+    lv_subject_set_min_value_int(&subject_powder_now_dg, 0);
+    lv_subject_set_max_value_int(&subject_powder_now_dg, 9);
+    lv_subject_init_int(&subject_total_g, 0);
+    lv_subject_init_int(&subject_total_dg, 0);
+    lv_subject_set_min_value_int(&subject_total_dg, 0);
+    lv_subject_set_max_value_int(&subject_total_dg, 9);
     lv_subject_init_int(&subject_stir_progress, 0);
     lv_subject_set_min_value_int(&subject_stir_progress, 0);
     lv_subject_set_max_value_int(&subject_stir_progress, 100);
     lv_subject_init_int(&subject_stir_remain_s, 0);
-    lv_subject_init_int(&subject_scale_weight_x10, 0);
+    lv_subject_init_int(&subject_scale_weight_g, 0);
+    lv_subject_init_int(&subject_scale_weight_dg, 0);
+    lv_subject_set_min_value_int(&subject_scale_weight_dg, 0);
+    lv_subject_set_max_value_int(&subject_scale_weight_dg, 9);
+    lv_subject_init_int(&subject_wifi_scanned, 0);
+    lv_subject_set_min_value_int(&subject_wifi_scanned, 0);
+    lv_subject_set_max_value_int(&subject_wifi_scanned, 1);
+    lv_subject_init_int(&subject_calib_water_step, 1);
+    lv_subject_set_min_value_int(&subject_calib_water_step, 1);
+    lv_subject_set_max_value_int(&subject_calib_water_step, 3);
+    lv_subject_init_int(&subject_calib_powder_step, 1);
+    lv_subject_set_min_value_int(&subject_calib_powder_step, 1);
+    lv_subject_set_max_value_int(&subject_calib_powder_step, 3);
     lv_subject_init_int(&subject_wifi_connected, 0);
     lv_subject_set_min_value_int(&subject_wifi_connected, 0);
     lv_subject_set_max_value_int(&subject_wifi_connected, 1);
@@ -904,7 +1080,6 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     check_font(&font_h2, "font_h2");
     check_font(&font_h1, "font_h1");
     check_font(&font_cn, "font_cn");
-    check_font(&font_cn_fallback, "font_cn_fallback");
     check_font(&font_cn_sm, "font_cn_sm");
     check_font(&font_cn_title, "font_cn_title");
     check_font(&font_cn_action, "font_cn_action");
@@ -918,21 +1093,19 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_xml_register_font(NULL, "font_h2", font_h2);
     lv_xml_register_font(NULL, "font_h1", font_h1);
     lv_xml_register_font(NULL, "font_cn", font_cn);
-    lv_xml_register_font(NULL, "font_cn_fallback", font_cn_fallback);
     lv_xml_register_font(NULL, "font_cn_sm", font_cn_sm);
     lv_xml_register_font(NULL, "font_cn_title", font_cn_title);
     lv_xml_register_font(NULL, "font_cn_action", font_cn_action);
 
     /* Register subjects */
     lv_xml_register_subject(NULL, "subject_theme_dark", &subject_theme_dark);
-    lv_xml_register_subject(NULL, "subject_brightness", &subject_brightness);
     lv_xml_register_subject(NULL, "subject_show_keyboard", &subject_show_keyboard);
-    lv_xml_register_subject(NULL, "subject_show_numpad", &subject_show_numpad);
     lv_xml_register_subject(NULL, "subject_mode_selected", &subject_mode_selected);
     lv_xml_register_subject(NULL, "subject_edit_mode", &subject_edit_mode);
     lv_xml_register_subject(NULL, "subject_calib_tab", &subject_calib_tab);
     lv_xml_register_subject(NULL, "subject_scale_step", &subject_scale_step);
     lv_xml_register_subject(NULL, "subject_cup_present", &subject_cup_present);
+    lv_xml_register_subject(NULL, "subject_pan_present", &subject_pan_present);
     lv_xml_register_subject(NULL, "subject_scale_calibrated", &subject_scale_calibrated);
     lv_xml_register_subject(NULL, "subject_work_visible", &subject_work_visible);
     lv_xml_register_subject(NULL, "subject_work_stage", &subject_work_stage);
@@ -947,32 +1120,91 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "subject_scale_step1", &subject_scale_step1);
     lv_xml_register_subject(NULL, "subject_scale_step2", &subject_scale_step2);
     lv_xml_register_subject(NULL, "subject_scale_step3", &subject_scale_step3);
-    lv_xml_register_subject(NULL, "subject_tip_message", &subject_tip_message);
     lv_xml_register_subject(NULL, "subject_wifi_ssid", &subject_wifi_ssid);
     lv_xml_register_subject(NULL, "subject_wifi_ip", &subject_wifi_ip);
     lv_xml_register_subject(NULL, "subject_calib_time", &subject_calib_time);
-    lv_xml_register_subject(NULL, "subject_param_water", &subject_param_water);
-    lv_xml_register_subject(NULL, "subject_param_powder", &subject_param_powder);
-    lv_xml_register_subject(NULL, "subject_param_temp", &subject_param_temp);
-    lv_xml_register_subject(NULL, "subject_param_s1_t", &subject_param_s1_t);
-    lv_xml_register_subject(NULL, "subject_param_s1_s", &subject_param_s1_s);
-    lv_xml_register_subject(NULL, "subject_param_s2_t", &subject_param_s2_t);
-    lv_xml_register_subject(NULL, "subject_param_s2_s", &subject_param_s2_s);
-    lv_xml_register_subject(NULL, "subject_param_s3_t", &subject_param_s3_t);
-    lv_xml_register_subject(NULL, "subject_param_s3_s", &subject_param_s3_s);
-    lv_xml_register_subject(NULL, "subject_edit_buf", &subject_edit_buf);
+    lv_xml_register_subject(NULL, "subject_r1_water_g", &subject_r1_water_g);
+    lv_xml_register_subject(NULL, "subject_r1_water_dg", &subject_r1_water_dg);
+    lv_xml_register_subject(NULL, "subject_r1_powder_g", &subject_r1_powder_g);
+    lv_xml_register_subject(NULL, "subject_r1_powder_dg", &subject_r1_powder_dg);
+    lv_xml_register_subject(NULL, "subject_r1_temp", &subject_r1_temp);
+    lv_xml_register_subject(NULL, "subject_r1_s1_t", &subject_r1_s1_t);
+    lv_xml_register_subject(NULL, "subject_r1_s1_s", &subject_r1_s1_s);
+    lv_xml_register_subject(NULL, "subject_r1_s2_t", &subject_r1_s2_t);
+    lv_xml_register_subject(NULL, "subject_r1_s2_s", &subject_r1_s2_s);
+    lv_xml_register_subject(NULL, "subject_r1_s3_t", &subject_r1_s3_t);
+    lv_xml_register_subject(NULL, "subject_r1_s3_s", &subject_r1_s3_s);
+    lv_xml_register_subject(NULL, "subject_r2_water_g", &subject_r2_water_g);
+    lv_xml_register_subject(NULL, "subject_r2_water_dg", &subject_r2_water_dg);
+    lv_xml_register_subject(NULL, "subject_r2_powder_g", &subject_r2_powder_g);
+    lv_xml_register_subject(NULL, "subject_r2_powder_dg", &subject_r2_powder_dg);
+    lv_xml_register_subject(NULL, "subject_r2_temp", &subject_r2_temp);
+    lv_xml_register_subject(NULL, "subject_r2_s1_t", &subject_r2_s1_t);
+    lv_xml_register_subject(NULL, "subject_r2_s1_s", &subject_r2_s1_s);
+    lv_xml_register_subject(NULL, "subject_r2_s2_t", &subject_r2_s2_t);
+    lv_xml_register_subject(NULL, "subject_r2_s2_s", &subject_r2_s2_s);
+    lv_xml_register_subject(NULL, "subject_r2_s3_t", &subject_r2_s3_t);
+    lv_xml_register_subject(NULL, "subject_r2_s3_s", &subject_r2_s3_s);
+    lv_xml_register_subject(NULL, "subject_r3_water_g", &subject_r3_water_g);
+    lv_xml_register_subject(NULL, "subject_r3_water_dg", &subject_r3_water_dg);
+    lv_xml_register_subject(NULL, "subject_r3_powder_g", &subject_r3_powder_g);
+    lv_xml_register_subject(NULL, "subject_r3_powder_dg", &subject_r3_powder_dg);
+    lv_xml_register_subject(NULL, "subject_r3_temp", &subject_r3_temp);
+    lv_xml_register_subject(NULL, "subject_r3_s1_t", &subject_r3_s1_t);
+    lv_xml_register_subject(NULL, "subject_r3_s1_s", &subject_r3_s1_s);
+    lv_xml_register_subject(NULL, "subject_r3_s2_t", &subject_r3_s2_t);
+    lv_xml_register_subject(NULL, "subject_r3_s2_s", &subject_r3_s2_s);
+    lv_xml_register_subject(NULL, "subject_r3_s3_t", &subject_r3_s3_t);
+    lv_xml_register_subject(NULL, "subject_r3_s3_s", &subject_r3_s3_s);
+    lv_xml_register_subject(NULL, "subject_r4_water_g", &subject_r4_water_g);
+    lv_xml_register_subject(NULL, "subject_r4_water_dg", &subject_r4_water_dg);
+    lv_xml_register_subject(NULL, "subject_r4_powder_g", &subject_r4_powder_g);
+    lv_xml_register_subject(NULL, "subject_r4_powder_dg", &subject_r4_powder_dg);
+    lv_xml_register_subject(NULL, "subject_r4_temp", &subject_r4_temp);
+    lv_xml_register_subject(NULL, "subject_r4_s1_t", &subject_r4_s1_t);
+    lv_xml_register_subject(NULL, "subject_r4_s1_s", &subject_r4_s1_s);
+    lv_xml_register_subject(NULL, "subject_r4_s2_t", &subject_r4_s2_t);
+    lv_xml_register_subject(NULL, "subject_r4_s2_s", &subject_r4_s2_s);
+    lv_xml_register_subject(NULL, "subject_r4_s3_t", &subject_r4_s3_t);
+    lv_xml_register_subject(NULL, "subject_r4_s3_s", &subject_r4_s3_s);
+    lv_xml_register_subject(NULL, "subject_r5_water_g", &subject_r5_water_g);
+    lv_xml_register_subject(NULL, "subject_r5_water_dg", &subject_r5_water_dg);
+    lv_xml_register_subject(NULL, "subject_r5_powder_g", &subject_r5_powder_g);
+    lv_xml_register_subject(NULL, "subject_r5_powder_dg", &subject_r5_powder_dg);
+    lv_xml_register_subject(NULL, "subject_r5_temp", &subject_r5_temp);
+    lv_xml_register_subject(NULL, "subject_r5_s1_t", &subject_r5_s1_t);
+    lv_xml_register_subject(NULL, "subject_r5_s1_s", &subject_r5_s1_s);
+    lv_xml_register_subject(NULL, "subject_r5_s2_t", &subject_r5_s2_t);
+    lv_xml_register_subject(NULL, "subject_r5_s2_s", &subject_r5_s2_s);
+    lv_xml_register_subject(NULL, "subject_r5_s3_t", &subject_r5_s3_t);
+    lv_xml_register_subject(NULL, "subject_r5_s3_s", &subject_r5_s3_s);
+    lv_xml_register_subject(NULL, "subject_r6_water_g", &subject_r6_water_g);
+    lv_xml_register_subject(NULL, "subject_r6_water_dg", &subject_r6_water_dg);
+    lv_xml_register_subject(NULL, "subject_r6_powder_g", &subject_r6_powder_g);
+    lv_xml_register_subject(NULL, "subject_r6_powder_dg", &subject_r6_powder_dg);
+    lv_xml_register_subject(NULL, "subject_r6_temp", &subject_r6_temp);
+    lv_xml_register_subject(NULL, "subject_r6_s1_t", &subject_r6_s1_t);
+    lv_xml_register_subject(NULL, "subject_r6_s1_s", &subject_r6_s1_s);
+    lv_xml_register_subject(NULL, "subject_r6_s2_t", &subject_r6_s2_t);
+    lv_xml_register_subject(NULL, "subject_r6_s2_s", &subject_r6_s2_s);
+    lv_xml_register_subject(NULL, "subject_r6_s3_t", &subject_r6_s3_t);
+    lv_xml_register_subject(NULL, "subject_r6_s3_s", &subject_r6_s3_s);
     lv_xml_register_subject(NULL, "subject_about_model", &subject_about_model);
     lv_xml_register_subject(NULL, "subject_about_fw", &subject_about_fw);
     lv_xml_register_subject(NULL, "subject_about_sn", &subject_about_sn);
-    lv_xml_register_subject(NULL, "subject_water_target_x10", &subject_water_target_x10);
-    lv_xml_register_subject(NULL, "subject_water_now_x10", &subject_water_now_x10);
-    lv_xml_register_subject(NULL, "subject_powder_target_x10", &subject_powder_target_x10);
-    lv_xml_register_subject(NULL, "subject_powder_now_x10", &subject_powder_now_x10);
-    lv_xml_register_subject(NULL, "subject_total_x10", &subject_total_x10);
-    lv_xml_register_subject(NULL, "subject_temp_c", &subject_temp_c);
+    lv_xml_register_subject(NULL, "subject_water_now_g", &subject_water_now_g);
+    lv_xml_register_subject(NULL, "subject_water_now_dg", &subject_water_now_dg);
+    lv_xml_register_subject(NULL, "subject_powder_now_g", &subject_powder_now_g);
+    lv_xml_register_subject(NULL, "subject_powder_now_dg", &subject_powder_now_dg);
+    lv_xml_register_subject(NULL, "subject_total_g", &subject_total_g);
+    lv_xml_register_subject(NULL, "subject_total_dg", &subject_total_dg);
     lv_xml_register_subject(NULL, "subject_stir_progress", &subject_stir_progress);
     lv_xml_register_subject(NULL, "subject_stir_remain_s", &subject_stir_remain_s);
-    lv_xml_register_subject(NULL, "subject_scale_weight_x10", &subject_scale_weight_x10);
+    lv_xml_register_subject(NULL, "subject_scale_weight_g", &subject_scale_weight_g);
+    lv_xml_register_subject(NULL, "subject_scale_weight_dg", &subject_scale_weight_dg);
+    lv_xml_register_subject(NULL, "subject_wifi_scanned", &subject_wifi_scanned);
+    lv_xml_register_subject(NULL, "subject_calib_water_step", &subject_calib_water_step);
+    lv_xml_register_subject(NULL, "subject_calib_powder_step", &subject_calib_powder_step);
     lv_xml_register_subject(NULL, "subject_wifi_connected", &subject_wifi_connected);
     lv_xml_register_subject(NULL, "subject_wifi_rssi", &subject_wifi_rssi);
 
@@ -1043,6 +1275,7 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     screen_home = screen_scaffold_create(NULL);
     screen_mode_settings = screen_scaffold_create(NULL);
     screen_settings = screen_scaffold_create(NULL);
+    screen_stir_settings = screen_scaffold_create(NULL);
     screen_wifi = screen_scaffold_create(NULL);
 
     screen_about_create();
@@ -1050,6 +1283,7 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     screen_home_create();
     screen_mode_settings_create();
     screen_settings_create();
+    screen_stir_settings_create();
     screen_wifi_create();
 #endif
 }

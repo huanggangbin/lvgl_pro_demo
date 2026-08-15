@@ -47,47 +47,59 @@ lv_obj_t * screen_home_create(void)
         if (screen_scaffold_0_content) {
         home_header_create(screen_scaffold_0_content);
 
-        lv_obj_t * column_0 = column_create(screen_scaffold_0_content, SPACE_LG, SPACE_MD, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+        lv_obj_t * column_0 = column_create(screen_scaffold_0_content, SPACE_LG, SPACE_XL, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
         lv_obj_set_width(column_0, lv_pct(100));
-        recipe_summary_create(column_0);
-
-        lv_obj_t * column_1 = column_create(column_0, 0, SPACE_MD, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+        lv_obj_t * column_1 = column_create(column_0, 0, SPACE_SM, 0, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
         lv_obj_set_width(column_1, lv_pct(100));
-        section_header_create(column_1, "选择配方", "点击选择");
+        machine_status_create(column_1);
 
-        lv_obj_t * row_0 = row_create(column_1, 0, SPACE_MD, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+        recipe_summary_create(column_1);
+
+        lv_obj_t * column_2 = column_create(column_0, 0, SPACE_MD, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+        lv_obj_set_width(column_2, lv_pct(100));
+        section_header_create(column_2, "选择配方", "");
+
+        lv_obj_t * row_0 = row_create(column_2, 0, SPACE_MD, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
         lv_obj_set_width(row_0, lv_pct(100));
         lv_obj_t * container_0 = container_create(row_0, 0, 0, LV_FLEX_FLOW_COLUMN, 1);
         lv_obj_set_height(container_0, lv_pct(100));
-        mode_tile_create(container_0, 1, "01", "配方 1");
+        mode_tile_create(container_0, 1, "配方 1");
 
         lv_obj_t * container_1 = container_create(row_0, 0, 0, LV_FLEX_FLOW_COLUMN, 1);
         lv_obj_set_height(container_1, lv_pct(100));
-        mode_tile_create(container_1, 2, "02", "配方 2");
+        mode_tile_create(container_1, 2, "配方 2");
 
-        lv_obj_t * row_1 = row_create(column_1, 0, SPACE_MD, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+        lv_obj_t * row_1 = row_create(column_2, 0, SPACE_MD, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
         lv_obj_set_width(row_1, lv_pct(100));
         lv_obj_t * container_2 = container_create(row_1, 0, 0, LV_FLEX_FLOW_COLUMN, 1);
         lv_obj_set_height(container_2, lv_pct(100));
-        mode_tile_create(container_2, 3, "03", "配方 3");
+        mode_tile_create(container_2, 3, "配方 3");
 
         lv_obj_t * container_3 = container_create(row_1, 0, 0, LV_FLEX_FLOW_COLUMN, 1);
         lv_obj_set_height(container_3, lv_pct(100));
-        mode_tile_create(container_3, 4, "04", "配方 4");
+        mode_tile_create(container_3, 4, "配方 4");
 
-        lv_obj_t * row_2 = row_create(column_1, 0, SPACE_MD, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+        lv_obj_t * row_2 = row_create(column_2, 0, SPACE_MD, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
         lv_obj_set_width(row_2, lv_pct(100));
         lv_obj_t * container_4 = container_create(row_2, 0, 0, LV_FLEX_FLOW_COLUMN, 1);
         lv_obj_set_height(container_4, lv_pct(100));
-        mode_tile_create(container_4, 5, "05", "配方 5");
+        mode_tile_create(container_4, 5, "配方 5");
 
         lv_obj_t * container_5 = container_create(row_2, 0, 0, LV_FLEX_FLOW_COLUMN, 1);
         lv_obj_set_height(container_5, lv_pct(100));
-        mode_tile_create(container_5, 6, "06", "配方 6");
+        mode_tile_create(container_5, 6, "配方 6");
 
-        machine_status_create(column_0);
+        lv_obj_t * lv_label_0 = lv_label_create(column_0);
+        lv_label_set_text(lv_label_0, "请先放置搅拌杯");
+        lv_obj_set_width(lv_label_0, lv_pct(100));
+        lv_obj_set_style_text_font(lv_label_0, font_cn, 0);
+        lv_obj_set_style_text_color(lv_label_0, COLOR_DANGER, 0);
+        lv_obj_set_style_text_align(lv_label_0, LV_TEXT_ALIGN_CENTER, 0);
+        lv_obj_bind_flag_if_not_eq(lv_label_0, &subject_cup_present, LV_OBJ_FLAG_HIDDEN, 0);
 
         lv_obj_t * primary_button_0 = primary_button_create(column_0, "开始制作", CONTROL_H_XL);
+        lv_obj_bind_state_if_eq(primary_button_0, &subject_cup_present, LV_STATE_DISABLED, 0);
+        lv_obj_bind_flag_if_eq(primary_button_0, &subject_cup_present, LV_OBJ_FLAG_CLICKABLE, 1);
         lv_obj_add_subject_set_int_event(primary_button_0, &subject_show_stage_water, LV_EVENT_CLICKED, 1);
         lv_obj_add_subject_set_int_event(primary_button_0, &subject_show_stage_powder, LV_EVENT_CLICKED, 0);
         lv_obj_add_subject_set_int_event(primary_button_0, &subject_show_stage_stir, LV_EVENT_CLICKED, 0);

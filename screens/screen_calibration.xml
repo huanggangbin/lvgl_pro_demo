@@ -3,8 +3,8 @@
 		<screen_scaffold-content>
 			<app_bar title="校准设置" back_screen="screen_settings" />
 			<calibration_tabs />
-			<calibration_run_panel title="出水校准" instruction="将校准容器放到出茶口下方，再开始校准" visible_subject="subject_show_calib_water" />
-			<calibration_run_panel title="出粉校准" instruction="将校准容器放到出粉口下方，再开始校准" visible_subject="subject_show_calib_powder" />
+			<calibration_run_panel title="出水校准" instruction="将校准容器放到出茶口下方，再开始校准" visible_subject="subject_show_calib_water" step="subject_calib_water_step" />
+			<calibration_run_panel title="出粉校准" instruction="将校准容器放到出粉口下方，再开始校准" visible_subject="subject_show_calib_powder" step="subject_calib_powder_step" />
 			<scale_calibration_panel />
 		</screen_scaffold-content>
 	</view>

@@ -1,8 +1,42 @@
 <component>
-	<previews><preview name="default" width="320" height="76" style_bg_color="#color_dark_bg" /></previews>
+	<previews>
+		<preview name="water" width="320" height="84" style_bg_color="#color_dark_bg" />
+		<preview name="scale" width="320" height="84" style_bg_color="#color_dark_bg"><set_subject name="subject_calib_tab" value="2" /></preview>
+	</previews>
+
+	<styles>
+		<!-- Segmented control: the active tab must be obvious. Plain
+		     secondary_buttons all looked identical and hid the current tab. -->
+		<style name="style_tab" bg_color="#color_chip" bg_opa="100%" radius="14" border_width="1" border_color="#color_track" border_opa="#opa_border" shadow_width="0" flex_main_place="center" flex_cross_place="center" flex_track_place="center" />
+		<style name="style_tab_pressed" bg_color="#color_accent_soft" bg_opa="100%" />
+		<style name="style_tab_selected" bg_color="#color_accent" bg_opa="100%" border_color="#color_accent" border_opa="100%" />
+		<style name="style_tab_text_selected" text_color="#color_accent_text" />
+	</styles>
+
 	<view extends="row" width="100%" pad="#space_lg" gap="#space_sm">
-		<container grow="1" pad="0"><secondary_button text="出水" height="#control_h_md"><subject_set_int_event trigger="clicked" subject="subject_calib_tab" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_water" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_powder" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_scale" value="0" /></secondary_button></container>
-		<container grow="1" pad="0"><secondary_button text="出粉" height="#control_h_md"><subject_set_int_event trigger="clicked" subject="subject_calib_tab" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_water" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_powder" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_scale" value="0" /></secondary_button></container>
-		<container grow="1" pad="0"><secondary_button text="秤盘" height="#control_h_md"><subject_set_int_event trigger="clicked" subject="subject_calib_tab" value="2" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_water" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_powder" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_scale" value="1" /></secondary_button></container>
+		<container grow="1" pad="0">
+			<lv_button width="100%" height="#control_h_md" flex_flow="row">
+				<style name="style_tab" /><style name="style_tab_pressed" selector="pressed" />
+				<bind_style name="style_tab_selected" subject="subject_calib_tab" ref_value="0" />
+				<subject_set_int_event trigger="clicked" subject="subject_calib_tab" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_water" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_powder" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_scale" value="0" />
+				<lv_label text="出水" clickable="false" style_text_font="font_cn" style_text_color="#color_dark_text"><bind_style name="style_tab_text_selected" subject="subject_calib_tab" ref_value="0" /></lv_label>
+			</lv_button>
+		</container>
+		<container grow="1" pad="0">
+			<lv_button width="100%" height="#control_h_md" flex_flow="row">
+				<style name="style_tab" /><style name="style_tab_pressed" selector="pressed" />
+				<bind_style name="style_tab_selected" subject="subject_calib_tab" ref_value="1" />
+				<subject_set_int_event trigger="clicked" subject="subject_calib_tab" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_water" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_powder" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_scale" value="0" />
+				<lv_label text="出粉" clickable="false" style_text_font="font_cn" style_text_color="#color_dark_text"><bind_style name="style_tab_text_selected" subject="subject_calib_tab" ref_value="1" /></lv_label>
+			</lv_button>
+		</container>
+		<container grow="1" pad="0">
+			<lv_button width="100%" height="#control_h_md" flex_flow="row">
+				<style name="style_tab" /><style name="style_tab_pressed" selector="pressed" />
+				<bind_style name="style_tab_selected" subject="subject_calib_tab" ref_value="2" />
+				<subject_set_int_event trigger="clicked" subject="subject_calib_tab" value="2" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_water" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_powder" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_calib_scale" value="1" />
+				<lv_label text="秤盘" clickable="false" style_text_font="font_cn" style_text_color="#color_dark_text"><bind_style name="style_tab_text_selected" subject="subject_calib_tab" ref_value="2" /></lv_label>
+			</lv_button>
+		</container>
 	</view>
 </component>

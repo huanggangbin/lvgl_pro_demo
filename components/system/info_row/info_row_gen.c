@@ -46,12 +46,12 @@ lv_obj_t * info_row_create(lv_obj_t * parent, const char * label, const char * v
         if (surface_card_0_content) {
         lv_obj_t * lv_label_0 = lv_label_create(surface_card_0_content);
         lv_label_set_text(lv_label_0, label);
-        lv_obj_set_style_text_font(lv_label_0, font_cn_sm, 0);
+        lv_obj_set_style_text_font(lv_label_0, font_cn, 0);
         lv_obj_set_style_text_opa(lv_label_0, OPA_MUTED, 0);
 
         lv_obj_t * lv_label_1 = lv_label_create(surface_card_0_content);
         lv_label_set_text(lv_label_1, value);
-        lv_obj_set_style_text_font(lv_label_1, font_h5, 0);
+        lv_obj_set_style_text_font(lv_label_1, font_h4, 0);
         lv_obj_set_style_text_color(lv_label_1, COLOR_DARK_TEXT, 0);
         } else {
         LV_LOG_WARN("`content` slot of `surface_card_0` doesn't exist");

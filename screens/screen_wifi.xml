@@ -4,19 +4,53 @@
 			<app_bar title="网络连接" back_screen="screen_home" />
 			<column width="100%" grow="1" pad="#space_lg" gap="#space_lg">
 				<wifi_status />
-				<section_header title="附近网络" trailing="扫描" />
-				<wifi_network_row ssid="AUTATA-Shop" rssi="-48" />
-				<wifi_network_row ssid="Guest-WiFi" rssi="-72" />
-				<wifi_network_row ssid="Office-5G" rssi="-61" />
-				<lv_label text="已选网络" style_text_opa="#opa_muted" style_text_font="font_cn_sm" />
-				<lv_label bind_text="subject_wifi_ssid" style_text_color="#color_accent" style_text_font="font_h4" />
-				<text_input name="wifi_password" placeholder="Password" password="true" width="100%"><subject_set_int_event subject="subject_show_keyboard" trigger="focused" value="1" /><subject_set_int_event subject="subject_show_keyboard" trigger="defocused" value="0" /></text_input>
+
+				<section_header title="附近网络" trailing="" />
+
+				<!-- The list only exists after a scan, so 扫描 has a visible
+				     effect instead of being a dead button. -->
+				<lv_label text="点击下方扫描发现门店网络" width="100%" style_text_font="font_cn" style_text_opa="#opa_muted">
+					<bind_flag_if_not_eq subject="subject_wifi_scanned" flag="hidden" ref_value="0" />
+				</lv_label>
+				<column width="100%" pad="0" gap="#space_md">
+					<bind_flag_if_not_eq subject="subject_wifi_scanned" flag="hidden" ref_value="1" />
+					<wifi_network_row ssid="AUTATA-Shop" rssi="-48" />
+					<wifi_network_row ssid="Guest-WiFi" rssi="-72" />
+					<wifi_network_row ssid="Office-5G" rssi="-61" />
+				</column>
+
+				<column width="100%" pad="0" gap="#space_sm">
+					<bind_flag_if_not_eq subject="subject_wifi_scanned" flag="hidden" ref_value="1" />
+					<lv_label text="已选网络" style_text_opa="#opa_muted" style_text_font="font_cn" />
+					<lv_label bind_text="subject_wifi_ssid" style_text_color="#color_accent" style_text_font="font_h4" />
+					<text_input name="wifi_password" placeholder="Password" password="true" width="100%"><subject_set_int_event subject="subject_show_keyboard" trigger="focused" value="1" /><subject_set_int_event subject="subject_show_keyboard" trigger="defocused" value="0" /></text_input>
+				</column>
+
+				<container grow="1" pad="0" />
+
 				<row width="100%" gap="#space_md">
-					<container grow="1" pad="0"><secondary_button text="扫描" /></container>
-					<container grow="1" pad="0"><primary_button text="连接" height="#control_h_lg"><subject_set_int_event trigger="clicked" subject="subject_wifi_connected" value="1" /></primary_button></container>
+					<container grow="1" pad="0">
+						<secondary_button text="扫描"><subject_set_int_event trigger="clicked" subject="subject_wifi_scanned" value="1" /></secondary_button>
+					</container>
+					<container grow="1" pad="0">
+						<bind_flag_if_not_eq subject="subject_wifi_connected" flag="hidden" ref_value="0" />
+						<primary_button text="连接" height="#control_h_lg">
+							<bind_state_if_eq subject="subject_wifi_scanned" state="disabled" ref_value="0" />
+							<bind_flag_if_eq subject="subject_wifi_scanned" flag="clickable" ref_value="1" />
+							<subject_set_int_event trigger="clicked" subject="subject_wifi_connected" value="1" />
+							<subject_set_string_event trigger="clicked" subject="subject_wifi_ip" value="192.168.1.88" />
+						</primary_button>
+					</container>
+					<container grow="1" pad="0">
+						<bind_flag_if_not_eq subject="subject_wifi_connected" flag="hidden" ref_value="1" />
+						<secondary_button text="断开" height="#control_h_lg">
+							<subject_set_int_event trigger="clicked" subject="subject_wifi_connected" value="0" />
+							<subject_set_string_event trigger="clicked" subject="subject_wifi_ip" value="0.0.0.0" />
+						</secondary_button>
+					</container>
 				</row>
 			</column>
-			<keyboard name="wifi_kb" textarea="wifi_password" floating="true" align="bottom_mid"><bind_flag_if_eq flag="hidden" subject="subject_show_keyboard" ref_value="0" /><subject_set_int_event trigger="cancel" value="0" subject="subject_show_keyboard" /><subject_set_int_event trigger="ready" value="0" subject="subject_show_keyboard" /></keyboard>
+			<keyboard name="wifi_kb" textarea="wifi_password" floating="true" align="bottom_mid" height="#keyboard_h"><bind_flag_if_eq flag="hidden" subject="subject_show_keyboard" ref_value="0" /><subject_set_int_event trigger="cancel" value="0" subject="subject_show_keyboard" /><subject_set_int_event trigger="ready" value="0" subject="subject_show_keyboard" /></keyboard>
 		</screen_scaffold-content>
 	</view>
 </screen>

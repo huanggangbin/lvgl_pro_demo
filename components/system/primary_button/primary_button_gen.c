@@ -34,6 +34,25 @@ lv_obj_t * primary_button_create(lv_obj_t * parent, const char * text, int32_t h
 {
     LV_TRACE_OBJ_CREATE("begin");
 
+    static lv_style_t style_disabled;
+    static lv_style_t style_disabled_text;
+
+    static bool style_inited = false;
+
+    if (!style_inited) {
+        /*Init all styles*/
+        lv_style_init(&style_disabled);
+        lv_style_init(&style_disabled_text);
+
+        lv_style_set_bg_color(&style_disabled, COLOR_CHIP);
+        lv_style_set_bg_opa(&style_disabled, (255 * 100 / 100));
+        lv_style_set_shadow_width(&style_disabled, 0);
+        lv_style_set_text_color(&style_disabled_text, COLOR_DARK_TEXT);
+        lv_style_set_text_opa(&style_disabled_text, (255 * 35 / 100));
+
+        style_inited = true;
+    }
+
 
     lv_obj_t * the_root = NULL;
 
@@ -51,10 +70,13 @@ lv_obj_t * primary_button_create(lv_obj_t * parent, const char * text, int32_t h
 
         lv_obj_add_style(lv_button_0, &style_matcha_primary_action, 0);
         lv_obj_add_style(lv_button_0, &style_matcha_primary_pressed, LV_STATE_PRESSED);
+        lv_obj_add_style(lv_button_0, &style_disabled, LV_STATE_DISABLED);
         lv_obj_t * lv_label_0 = lv_label_create(lv_button_0);
         lv_label_set_text(lv_label_0, text);
+        lv_obj_set_flag(lv_label_0, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_set_style_text_font(lv_label_0, font_cn_action, 0);
         lv_obj_set_style_text_color(lv_label_0, COLOR_ACCENT_TEXT, 0);
+        lv_obj_add_style(lv_label_0, &style_disabled_text, LV_STATE_DISABLED);
 
         the_root = lv_button_0;
     }

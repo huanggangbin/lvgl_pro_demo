@@ -67,6 +67,7 @@ lv_obj_t * secondary_button_create(lv_obj_t * parent, const char * text, int32_t
         lv_obj_add_style(lv_button_0, &style_pressed, LV_STATE_PRESSED);
         lv_obj_t * lv_label_0 = lv_label_create(lv_button_0);
         lv_label_set_text(lv_label_0, text);
+        lv_obj_set_flag(lv_label_0, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_set_style_text_font(lv_label_0, font_cn, 0);
         lv_obj_set_style_text_color(lv_label_0, COLOR_DARK_TEXT, 0);
 

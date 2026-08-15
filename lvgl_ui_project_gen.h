@@ -85,45 +85,49 @@ bool lvgl_ui_project_check_target(uint32_t target);
  */
 #define BORDER_WIDTH 1
 /**
- * Default icon size
+ * Default icon size (3.2mm on this panel)
  */
-#define ICON_SIZE 20
+#define ICON_SIZE 28
 /**
  * Compact icon touch target
  */
-#define TOUCH_ICON_SM 40
+#define TOUCH_ICON_SM 44
 /**
  * Standard icon touch target
  */
-#define TOUCH_ICON_MD 44
+#define TOUCH_ICON_MD 48
 /**
  * Compact action height
  */
-#define CONTROL_H_SM 40
+#define CONTROL_H_SM 48
 /**
  * Field and segmented action height
  */
-#define CONTROL_H_MD 52
+#define CONTROL_H_MD 56
 /**
  * Standard action height
  */
-#define CONTROL_H_LG 56
+#define CONTROL_H_LG 60
 /**
  * Primary action height
  */
-#define CONTROL_H_XL 64
+#define CONTROL_H_XL 72
 /**
  * Standard list row height
  */
-#define LIST_ROW_H 60
+#define LIST_ROW_H 68
 /**
  * Standard modal dialog width
  */
-#define DIALOG_W 280
+#define DIALOG_W 288
+/**
+ * Machine readiness strip height
+ */
+#define HOME_STATUS_H 60
 /**
  * Touch-friendly top app bar height, including a compact display safe area
  */
-#define APP_BAR_H 72
+#define APP_BAR_H 84
 /**
  * Commercial home recipe tile height
  */
@@ -131,15 +135,19 @@ bool lvgl_ui_project_check_target(uint32_t target);
 /**
  * Current recipe summary height
  */
-#define FEATURED_H 200
-/**
- * Machine readiness strip height
- */
-#define HOME_STATUS_H 52
+#define FEATURED_H 196
 /**
  * Touch-friendly settings entry height
  */
-#define SETTINGS_CARD_H 112
+#define SETTINGS_CARD_H 124
+/**
+ * Clip height for a single 24px CJK subtitle line
+ */
+#define SUB_LINE_H 34
+/**
+ * On-screen IME height on 320x960; 50% makes keys into tall pills
+ */
+#define KEYBOARD_H 240
 /**
  * Low-emphasis supporting content
  */
@@ -239,6 +247,7 @@ extern lv_obj_t * screen_calibration;
 extern lv_obj_t * screen_home;
 extern lv_obj_t * screen_mode_settings;
 extern lv_obj_t * screen_settings;
+extern lv_obj_t * screen_stir_settings;
 extern lv_obj_t * screen_wifi;
 
 /*----------------
@@ -274,7 +283,6 @@ extern lv_font_t * font_h3;
 extern lv_font_t * font_h2;
 extern lv_font_t * font_h1;
 extern lv_font_t * font_cn;
-extern lv_font_t * font_cn_fallback;
 extern lv_font_t * font_cn_sm;
 extern lv_font_t * font_cn_title;
 extern lv_font_t * font_cn_action;
@@ -337,14 +345,13 @@ extern const void * icon_wifi_zero;
  *----------------*/
 
 extern lv_subject_t subject_theme_dark;
-extern lv_subject_t subject_brightness;
 extern lv_subject_t subject_show_keyboard;
-extern lv_subject_t subject_show_numpad;
 extern lv_subject_t subject_mode_selected;
 extern lv_subject_t subject_edit_mode;
 extern lv_subject_t subject_calib_tab;
 extern lv_subject_t subject_scale_step;
 extern lv_subject_t subject_cup_present;
+extern lv_subject_t subject_pan_present;
 extern lv_subject_t subject_scale_calibrated;
 extern lv_subject_t subject_work_visible;
 extern lv_subject_t subject_work_stage;
@@ -359,32 +366,91 @@ extern lv_subject_t subject_show_calib_scale;
 extern lv_subject_t subject_scale_step1;
 extern lv_subject_t subject_scale_step2;
 extern lv_subject_t subject_scale_step3;
-extern lv_subject_t subject_tip_message;
 extern lv_subject_t subject_wifi_ssid;
 extern lv_subject_t subject_wifi_ip;
 extern lv_subject_t subject_calib_time;
-extern lv_subject_t subject_param_water;
-extern lv_subject_t subject_param_powder;
-extern lv_subject_t subject_param_temp;
-extern lv_subject_t subject_param_s1_t;
-extern lv_subject_t subject_param_s1_s;
-extern lv_subject_t subject_param_s2_t;
-extern lv_subject_t subject_param_s2_s;
-extern lv_subject_t subject_param_s3_t;
-extern lv_subject_t subject_param_s3_s;
-extern lv_subject_t subject_edit_buf;
+extern lv_subject_t subject_r1_water_g;
+extern lv_subject_t subject_r1_water_dg;
+extern lv_subject_t subject_r1_powder_g;
+extern lv_subject_t subject_r1_powder_dg;
+extern lv_subject_t subject_r1_temp;
+extern lv_subject_t subject_r1_s1_t;
+extern lv_subject_t subject_r1_s1_s;
+extern lv_subject_t subject_r1_s2_t;
+extern lv_subject_t subject_r1_s2_s;
+extern lv_subject_t subject_r1_s3_t;
+extern lv_subject_t subject_r1_s3_s;
+extern lv_subject_t subject_r2_water_g;
+extern lv_subject_t subject_r2_water_dg;
+extern lv_subject_t subject_r2_powder_g;
+extern lv_subject_t subject_r2_powder_dg;
+extern lv_subject_t subject_r2_temp;
+extern lv_subject_t subject_r2_s1_t;
+extern lv_subject_t subject_r2_s1_s;
+extern lv_subject_t subject_r2_s2_t;
+extern lv_subject_t subject_r2_s2_s;
+extern lv_subject_t subject_r2_s3_t;
+extern lv_subject_t subject_r2_s3_s;
+extern lv_subject_t subject_r3_water_g;
+extern lv_subject_t subject_r3_water_dg;
+extern lv_subject_t subject_r3_powder_g;
+extern lv_subject_t subject_r3_powder_dg;
+extern lv_subject_t subject_r3_temp;
+extern lv_subject_t subject_r3_s1_t;
+extern lv_subject_t subject_r3_s1_s;
+extern lv_subject_t subject_r3_s2_t;
+extern lv_subject_t subject_r3_s2_s;
+extern lv_subject_t subject_r3_s3_t;
+extern lv_subject_t subject_r3_s3_s;
+extern lv_subject_t subject_r4_water_g;
+extern lv_subject_t subject_r4_water_dg;
+extern lv_subject_t subject_r4_powder_g;
+extern lv_subject_t subject_r4_powder_dg;
+extern lv_subject_t subject_r4_temp;
+extern lv_subject_t subject_r4_s1_t;
+extern lv_subject_t subject_r4_s1_s;
+extern lv_subject_t subject_r4_s2_t;
+extern lv_subject_t subject_r4_s2_s;
+extern lv_subject_t subject_r4_s3_t;
+extern lv_subject_t subject_r4_s3_s;
+extern lv_subject_t subject_r5_water_g;
+extern lv_subject_t subject_r5_water_dg;
+extern lv_subject_t subject_r5_powder_g;
+extern lv_subject_t subject_r5_powder_dg;
+extern lv_subject_t subject_r5_temp;
+extern lv_subject_t subject_r5_s1_t;
+extern lv_subject_t subject_r5_s1_s;
+extern lv_subject_t subject_r5_s2_t;
+extern lv_subject_t subject_r5_s2_s;
+extern lv_subject_t subject_r5_s3_t;
+extern lv_subject_t subject_r5_s3_s;
+extern lv_subject_t subject_r6_water_g;
+extern lv_subject_t subject_r6_water_dg;
+extern lv_subject_t subject_r6_powder_g;
+extern lv_subject_t subject_r6_powder_dg;
+extern lv_subject_t subject_r6_temp;
+extern lv_subject_t subject_r6_s1_t;
+extern lv_subject_t subject_r6_s1_s;
+extern lv_subject_t subject_r6_s2_t;
+extern lv_subject_t subject_r6_s2_s;
+extern lv_subject_t subject_r6_s3_t;
+extern lv_subject_t subject_r6_s3_s;
 extern lv_subject_t subject_about_model;
 extern lv_subject_t subject_about_fw;
 extern lv_subject_t subject_about_sn;
-extern lv_subject_t subject_water_target_x10;
-extern lv_subject_t subject_water_now_x10;
-extern lv_subject_t subject_powder_target_x10;
-extern lv_subject_t subject_powder_now_x10;
-extern lv_subject_t subject_total_x10;
-extern lv_subject_t subject_temp_c;
+extern lv_subject_t subject_water_now_g;
+extern lv_subject_t subject_water_now_dg;
+extern lv_subject_t subject_powder_now_g;
+extern lv_subject_t subject_powder_now_dg;
+extern lv_subject_t subject_total_g;
+extern lv_subject_t subject_total_dg;
 extern lv_subject_t subject_stir_progress;
 extern lv_subject_t subject_stir_remain_s;
-extern lv_subject_t subject_scale_weight_x10;
+extern lv_subject_t subject_scale_weight_g;
+extern lv_subject_t subject_scale_weight_dg;
+extern lv_subject_t subject_wifi_scanned;
+extern lv_subject_t subject_calib_water_step;
+extern lv_subject_t subject_calib_powder_step;
 extern lv_subject_t subject_wifi_connected;
 extern lv_subject_t subject_wifi_rssi;
 
@@ -435,23 +501,28 @@ void lvgl_ui_project_init_gen(const char * asset_path);
 #include "components/matcha/app_bar/app_bar_gen.h"
 #include "components/matcha/calibration_run_panel/calibration_run_panel_gen.h"
 #include "components/matcha/calibration_tabs/calibration_tabs_gen.h"
+#include "components/matcha/decimal_stepper/decimal_stepper_gen.h"
+#include "components/matcha/decimal_value/decimal_value_gen.h"
 #include "components/matcha/device_identity/device_identity_gen.h"
 #include "components/matcha/device_info_row/device_info_row_gen.h"
 #include "components/matcha/device_subject_info_row/device_subject_info_row_gen.h"
 #include "components/matcha/dim_overlay/dim_overlay_gen.h"
 #include "components/matcha/home_header/home_header_gen.h"
+#include "components/matcha/int_stepper/int_stepper_gen.h"
 #include "components/matcha/machine_status/machine_status_gen.h"
 #include "components/matcha/mode_selector/mode_selector_gen.h"
 #include "components/matcha/mode_tile/mode_tile_gen.h"
 #include "components/matcha/nav_chip/nav_chip_gen.h"
-#include "components/matcha/num_keypad/num_keypad_gen.h"
-#include "components/matcha/param_field/param_field_gen.h"
+#include "components/matcha/recipe_params_panel/recipe_params_panel_gen.h"
+#include "components/matcha/recipe_readout/recipe_readout_gen.h"
+#include "components/matcha/recipe_stir_panel/recipe_stir_panel_gen.h"
 #include "components/matcha/recipe_summary/recipe_summary_gen.h"
+#include "components/matcha/recipe_temp_chip/recipe_temp_chip_gen.h"
+#include "components/matcha/recipe_work_target/recipe_work_target_gen.h"
 #include "components/matcha/refill_dialog/refill_dialog_gen.h"
 #include "components/matcha/scale_calibration_panel/scale_calibration_panel_gen.h"
 #include "components/matcha/settings_card/settings_card_gen.h"
 #include "components/matcha/simple_dialog/simple_dialog_gen.h"
-#include "components/matcha/stir_row/stir_row_gen.h"
 #include "components/matcha/wifi_network_row/wifi_network_row_gen.h"
 #include "components/matcha/wifi_status/wifi_status_gen.h"
 #include "components/matcha/work_dialog/work_dialog_gen.h"
@@ -462,7 +533,6 @@ void lvgl_ui_project_init_gen(const char * asset_path);
 #include "components/system/icon_button/icon_button_gen.h"
 #include "components/system/info_row/info_row_gen.h"
 #include "components/system/modal_overlay/modal_overlay_gen.h"
-#include "components/system/number_badge/number_badge_gen.h"
 #include "components/system/primary_button/primary_button_gen.h"
 #include "components/system/screen_scaffold/screen_scaffold_gen.h"
 #include "components/system/secondary_button/secondary_button_gen.h"
@@ -470,7 +540,6 @@ void lvgl_ui_project_init_gen(const char * asset_path);
 #include "components/system/status_strip/status_strip_gen.h"
 #include "components/system/subject_info_row/subject_info_row_gen.h"
 #include "components/system/surface_card/surface_card_gen.h"
-#include "components/system/value_button/value_button_gen.h"
 #include "components/typography/h1/h1_gen.h"
 #include "components/typography/h2/h2_gen.h"
 #include "components/typography/h3/h3_gen.h"
@@ -482,6 +551,7 @@ void lvgl_ui_project_init_gen(const char * asset_path);
 #include "screens/screen_home_gen.h"
 #include "screens/screen_mode_settings_gen.h"
 #include "screens/screen_settings_gen.h"
+#include "screens/screen_stir_settings_gen.h"
 #include "screens/screen_wifi_gen.h"
 
 #ifdef __cplusplus

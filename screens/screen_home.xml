@@ -2,16 +2,28 @@
 	<view extends="screen_scaffold">
 		<screen_scaffold-content>
 			<home_header />
-			<column width="100%" grow="1" pad="#space_lg" gap="#space_md">
-				<recipe_summary />
-				<column width="100%" grow="1" pad="0" gap="#space_md">
-					<section_header title="选择配方" trailing="点击选择" />
-					<row width="100%" grow="1" gap="#space_md"><container grow="1" height="100%" pad="0"><mode_tile mode="1" badge="01" label="配方 1" /></container><container grow="1" height="100%" pad="0"><mode_tile mode="2" badge="02" label="配方 2" /></container></row>
-					<row width="100%" grow="1" gap="#space_md"><container grow="1" height="100%" pad="0"><mode_tile mode="3" badge="03" label="配方 3" /></container><container grow="1" height="100%" pad="0"><mode_tile mode="4" badge="04" label="配方 4" /></container></row>
-					<row width="100%" grow="1" gap="#space_md"><container grow="1" height="100%" pad="0"><mode_tile mode="5" badge="05" label="配方 5" /></container><container grow="1" height="100%" pad="0"><mode_tile mode="6" badge="06" label="配方 6" /></container></row>
+			<column width="100%" grow="1" pad="#space_lg" gap="#space_xl">
+				<column width="100%" pad="0" gap="#space_sm">
+					<machine_status />
+					<recipe_summary />
 				</column>
-				<machine_status />
-				<primary_button text="开始制作"><subject_set_int_event trigger="clicked" subject="subject_show_stage_water" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_stage_powder" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_stage_stir" value="0" /><subject_set_int_event trigger="clicked" subject="subject_work_visible" value="1" /></primary_button>
+				<column width="100%" grow="1" pad="0" gap="#space_md">
+					<section_header title="选择配方" trailing="" />
+					<row width="100%" grow="1" gap="#space_md"><container grow="1" height="100%" pad="0"><mode_tile mode="1" label="配方 1" /></container><container grow="1" height="100%" pad="0"><mode_tile mode="2" label="配方 2" /></container></row>
+					<row width="100%" grow="1" gap="#space_md"><container grow="1" height="100%" pad="0"><mode_tile mode="3" label="配方 3" /></container><container grow="1" height="100%" pad="0"><mode_tile mode="4" label="配方 4" /></container></row>
+					<row width="100%" grow="1" gap="#space_md"><container grow="1" height="100%" pad="0"><mode_tile mode="5" label="配方 5" /></container><container grow="1" height="100%" pad="0"><mode_tile mode="6" label="配方 6" /></container></row>
+				</column>
+				<!-- 需求: 无杯子/未校准时点击启动无效. The button drops the clickable
+				     flag as well as entering the disabled state, because
+				     LV_STATE_DISABLED only restyles, it does not reject input. -->
+				<lv_label text="请先放置搅拌杯" width="100%" style_text_font="font_cn" style_text_color="#color_danger" style_text_align="center">
+					<bind_flag_if_not_eq subject="subject_cup_present" flag="hidden" ref_value="0" />
+				</lv_label>
+				<primary_button text="开始制作">
+					<bind_state_if_eq subject="subject_cup_present" state="disabled" ref_value="0" />
+					<bind_flag_if_eq subject="subject_cup_present" flag="clickable" ref_value="1" />
+					<subject_set_int_event trigger="clicked" subject="subject_show_stage_water" value="1" /><subject_set_int_event trigger="clicked" subject="subject_show_stage_powder" value="0" /><subject_set_int_event trigger="clicked" subject="subject_show_stage_stir" value="0" /><subject_set_int_event trigger="clicked" subject="subject_work_visible" value="1" />
+				</primary_button>
 			</column>
 			<fullscreen_overlay visible_subject="subject_work_visible"><fullscreen_overlay-content><work_dialog /></fullscreen_overlay-content></fullscreen_overlay>
 			<modal_overlay visible_subject="subject_show_tip"><modal_overlay-content><simple_dialog title="提示" message="请检查杯子或秤盘校准" ok_text="确认" /></modal_overlay-content></modal_overlay>

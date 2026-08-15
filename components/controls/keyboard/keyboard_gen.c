@@ -52,19 +52,29 @@ lv_obj_t * keyboard_create(lv_obj_t * parent, lv_obj_t * textarea, lv_keyboard_m
 
         lv_style_set_bg_color(&style_kb_key_light, COLOR_LIGHT_BG);
         lv_style_set_text_color(&style_kb_key_light, COLOR_LIGHT_TEXT);
-        lv_style_set_radius(&style_kb_key_light, RADIUS_DEFAULT);
+        lv_style_set_text_font(&style_kb_key_light, font_body);
+        lv_style_set_radius(&style_kb_key_light, 8);
         lv_style_set_border_width(&style_kb_key_light, 0);
-        lv_style_set_bg_color(&style_kb_key_dark, COLOR_DARK_BG);
+        lv_style_set_pad_all(&style_kb_key_light, 0);
+        lv_style_set_bg_color(&style_kb_key_dark, COLOR_CHIP);
         lv_style_set_text_color(&style_kb_key_dark, COLOR_DARK_TEXT);
-        lv_style_set_radius(&style_kb_key_dark, RADIUS_DEFAULT);
+        lv_style_set_text_font(&style_kb_key_dark, font_body);
+        lv_style_set_radius(&style_kb_key_dark, 8);
         lv_style_set_border_width(&style_kb_key_dark, 0);
+        lv_style_set_pad_all(&style_kb_key_dark, 0);
         lv_style_set_bg_color(&style_kb_key_accent, COLOR_ACCENT);
         lv_style_set_text_color(&style_kb_key_accent, COLOR_ACCENT_TEXT);
+        lv_style_set_text_font(&style_kb_key_accent, font_body);
         lv_style_set_recolor(&style_kb_key_pressed, COLOR_TRACK);
         lv_style_set_recolor_opa(&style_kb_key_pressed, (255 * 40 / 100));
-        lv_style_set_pad_gap(&style_keyboard, SPACE_XS);
-        lv_style_set_pad_all(&style_keyboard, SPACE_MD);
-        lv_style_set_radius(&style_keyboard, 0);
+        lv_style_set_bg_color(&style_keyboard, COLOR_DARK_SURFACE);
+        lv_style_set_bg_opa(&style_keyboard, (255 * 100 / 100));
+        lv_style_set_text_font(&style_keyboard, font_body);
+        lv_style_set_pad_gap(&style_keyboard, 4);
+        lv_style_set_pad_all(&style_keyboard, 8);
+        lv_style_set_radius(&style_keyboard, 12);
+        lv_style_set_border_width(&style_keyboard, 0);
+        lv_style_set_shadow_width(&style_keyboard, 0);
 
         style_inited = true;
     }
@@ -79,12 +89,10 @@ lv_obj_t * keyboard_create(lv_obj_t * parent, lv_obj_t * textarea, lv_keyboard_m
         lv_keyboard_set_mode(lv_keyboard_0, mode);
         lv_keyboard_set_textarea(lv_keyboard_0, textarea);
         lv_obj_set_width(lv_keyboard_0, lv_pct(100));
-        lv_obj_set_height(lv_keyboard_0, lv_pct(50));
+        lv_obj_set_height(lv_keyboard_0, KEYBOARD_H);
         lv_obj_set_align(lv_keyboard_0, LV_ALIGN_BOTTOM_MID);
 
         lv_obj_add_style(lv_keyboard_0, &style_keyboard, 0);
-        lv_obj_add_style(lv_keyboard_0, &style_panel_light, 0);
-        lv_obj_bind_style(lv_keyboard_0, &style_panel_dark, 0, &subject_theme_dark, 1);
         lv_obj_add_style(lv_keyboard_0, &style_kb_key_light, LV_PART_ITEMS);
         lv_obj_bind_style(lv_keyboard_0, &style_kb_key_dark, LV_PART_ITEMS, &subject_theme_dark, 1);
         lv_obj_add_style(lv_keyboard_0, &style_kb_key_accent, LV_PART_ITEMS | LV_STATE_CHECKED);

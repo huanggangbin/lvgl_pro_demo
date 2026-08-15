@@ -49,9 +49,9 @@ lv_obj_t * screen_calibration_create(void)
 
         calibration_tabs_create(screen_scaffold_0_content);
 
-        calibration_run_panel_create(screen_scaffold_0_content, "出水校准", "将校准容器放到出茶口下方，再开始校准", &subject_show_calib_water);
+        calibration_run_panel_create(screen_scaffold_0_content, "出水校准", "将校准容器放到出茶口下方，再开始校准", &subject_show_calib_water, &subject_calib_water_step);
 
-        calibration_run_panel_create(screen_scaffold_0_content, "出粉校准", "将校准容器放到出粉口下方，再开始校准", &subject_show_calib_powder);
+        calibration_run_panel_create(screen_scaffold_0_content, "出粉校准", "将校准容器放到出粉口下方，再开始校准", &subject_show_calib_powder, &subject_calib_powder_step);
 
         scale_calibration_panel_create(screen_scaffold_0_content);
         } else {

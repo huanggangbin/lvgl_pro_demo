@@ -1,0 +1,18 @@
+<screen permanent="true">
+	<!-- Split out of screen_mode_settings: six steppers plus the three recipe
+	     parameters overran the 960px page once the type scale went up. -->
+	<view extends="screen_scaffold">
+		<screen_scaffold-content>
+			<app_bar title="搅拌分段" back_screen="screen_mode_settings" />
+			<column width="100%" grow="1" pad="#space_lg" gap="#space_lg">
+<recipe_stir_panel mode="1" s1_t="subject_r1_s1_t" s1_s="subject_r1_s1_s" s2_t="subject_r1_s2_t" s2_s="subject_r1_s2_s" s3_t="subject_r1_s3_t" s3_s="subject_r1_s3_s" />
+				<recipe_stir_panel mode="2" s1_t="subject_r2_s1_t" s1_s="subject_r2_s1_s" s2_t="subject_r2_s2_t" s2_s="subject_r2_s2_s" s3_t="subject_r2_s3_t" s3_s="subject_r2_s3_s" />
+				<recipe_stir_panel mode="3" s1_t="subject_r3_s1_t" s1_s="subject_r3_s1_s" s2_t="subject_r3_s2_t" s2_s="subject_r3_s2_s" s3_t="subject_r3_s3_t" s3_s="subject_r3_s3_s" />
+				<recipe_stir_panel mode="4" s1_t="subject_r4_s1_t" s1_s="subject_r4_s1_s" s2_t="subject_r4_s2_t" s2_s="subject_r4_s2_s" s3_t="subject_r4_s3_t" s3_s="subject_r4_s3_s" />
+				<recipe_stir_panel mode="5" s1_t="subject_r5_s1_t" s1_s="subject_r5_s1_s" s2_t="subject_r5_s2_t" s2_s="subject_r5_s2_s" s3_t="subject_r5_s3_t" s3_s="subject_r5_s3_s" />
+				<recipe_stir_panel mode="6" s1_t="subject_r6_s1_t" s1_s="subject_r6_s1_s" s2_t="subject_r6_s2_t" s2_s="subject_r6_s2_s" s3_t="subject_r6_s3_t" s3_s="subject_r6_s3_s" />
+				<container grow="1" pad="0" />
+			</column>
+		</screen_scaffold-content>
+	</view>
+</screen>

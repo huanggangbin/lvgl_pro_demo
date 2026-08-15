@@ -76,6 +76,7 @@ lv_obj_t * icon_button_create(lv_obj_t * parent, const void * icon, int32_t size
         lv_obj_add_style(lv_button_0, &style_pressed, LV_STATE_PRESSED);
         lv_obj_t * lv_image_0 = lv_image_create(lv_button_0);
         lv_image_set_src(lv_image_0, icon);
+        lv_obj_set_flag(lv_image_0, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_set_style_image_recolor(lv_image_0, COLOR_DARK_TEXT, 0);
         lv_obj_set_style_image_recolor_opa(lv_image_0, (255 * 100 / 100), 0);
 

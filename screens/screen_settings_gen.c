@@ -51,18 +51,13 @@ lv_obj_t * screen_settings_create(void)
         lv_obj_set_width(column_0, lv_pct(100));
         section_header_create(column_0, "设备管理", "");
 
-        lv_obj_t * lv_label_0 = lv_label_create(column_0);
-        lv_label_set_text(lv_label_0, "选择需要调整的项目");
-        lv_obj_set_style_text_font(lv_label_0, font_cn_sm, 0);
-        lv_obj_set_style_text_opa(lv_label_0, OPA_MUTED, 0);
+        settings_card_create(column_0, "配方设置", "水量、粉量、水温", icon_edit, "screen_mode_settings");
 
-        settings_card_create(column_0, "配方设置", "水量、粉量、水温和搅拌参数", "01", "screen_mode_settings");
+        settings_card_create(column_0, "设备校准", "出水、出粉、秤盘", icon_refresh, "screen_calibration");
 
-        settings_card_create(column_0, "设备校准", "出水、出粉和秤盘校准", "02", "screen_calibration");
+        settings_card_create(column_0, "网络连接", "扫描门店网络", icon_wifi, "screen_wifi");
 
-        settings_card_create(column_0, "网络连接", "扫描并连接门店网络", "03", "screen_wifi");
-
-        settings_card_create(column_0, "设备信息", "机型、固件和序列号", "04", "screen_about");
+        settings_card_create(column_0, "设备信息", "机型、固件、序列号", icon_info, "screen_about");
         } else {
         LV_LOG_WARN("`content` slot of `screen_scaffold_0` doesn't exist");
         }
