@@ -11,6 +11,7 @@
 		<prop name="step_down" type="int" default="-1" help="Added on -; must be negative" />
 		<prop name="min" type="int" default="20" />
 		<prop name="max" type="int" default="80" />
+		<prop name="edit_target" type="int" default="0" help="0 disables tap-to-type; 1/2/3 opens param_keypad on subject_edit_target" />
 	</api>
 
 	<styles>
@@ -19,6 +20,7 @@
 		<style name="style_step_btn" width="#touch_icon_sm" height="#touch_icon_md" bg_color="#color_chip" bg_opa="100%" radius="#radius_sm" border_width="1" border_color="#color_track" border_opa="#opa_border" shadow_width="0" pad_all="0" flex_main_place="center" flex_cross_place="center" flex_track_place="center" />
 		<style name="style_step_pressed" bg_color="#color_accent_soft" border_color="#color_accent" border_opa="100%" />
 		<style name="style_step_icon" image_recolor="#color_accent" image_recolor_opa="100%" />
+		<style name="style_value_pressed" text_opa="60%" />
 	</styles>
 
 	<!-- XML cannot negate a prop, so the two directions take separate step
@@ -35,7 +37,10 @@
 			<lv_image src="icon_minus" clickable="false"><style name="style_step_icon" /></lv_image>
 		</lv_button>
 
-		<lv_label bind_text="$subject" bind_text-fmt="%d" width="56" style_text_font="font_h4" style_text_align="center" />
+		<lv_label bind_text="$subject" bind_text-fmt="%d" width="56" style_text_font="font_num" style_text_align="center" clickable="true">
+			<style name="style_value_pressed" selector="pressed" />
+			<subject_set_int_event trigger="clicked" subject="subject_edit_target" value="$edit_target" />
+		</lv_label>
 
 		<lv_button>
 			<style name="style_step_btn" />

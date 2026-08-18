@@ -68,6 +68,8 @@ lv_obj_t * screen_mode_settings_create(void)
         settings_card_create(column_0, "搅拌分段", "预分散、打泡、均质", icon_refresh, "screen_stir_settings");
 
         container_create(column_0, 0, 0, LV_FLEX_FLOW_COLUMN, 1);
+
+        param_keypad_create(screen_scaffold_0_content);
         } else {
         LV_LOG_WARN("`content` slot of `screen_scaffold_0` doesn't exist");
         }

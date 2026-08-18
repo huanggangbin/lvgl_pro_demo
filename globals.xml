@@ -60,6 +60,9 @@
 		<color name="color_accent" value="0xA5D98A" help="Fresh matcha accent" />
 		<color name="color_accent_soft" value="0x203426" help="Soft accent fill / hero wash" />
 		<color name="color_accent_text" value="0x10170F" help="Text/icon on accent fills" />
+		<color name="color_stage_water" value="0xA5D98A" help="Water stage — same as accent" />
+		<color name="color_stage_powder" value="0xD4B86A" help="Powder stage — warm oat" />
+		<color name="color_stage_stir" value="0x7EB8A8" help="Stir stage — cool tea" />
 		<color name="color_danger" value="0xC45B5B" help="Stop / destructive (soft red)" />
 		<color name="color_track" value="0x304038" help="Neutral track" />
 		<color name="color_chip" value="0x1C261F" help="Chip / secondary button fill" />
@@ -144,6 +147,40 @@
 			bpp="4"
 			range="0x20-0x7F"
 			symbols="°"
+			as_file="false"
+		/>
+
+		<!-- Live numbers only. Montserrat's figures are proportional ("1" is
+		     381 units against "0" at 673), so a counter running up to 151.0
+		     changes width on every tick and the digits visibly slide. Source
+		     Code Pro is monospaced: every digit AND the dot advance 600 units,
+		     so a reading only ever changes which digits are lit, never where
+		     they sit. Sizes and weights mirror font_h5 / font_h4 / font_h1.
+		     Subset is digits, dot, minus and space. SIL OFL 1.1, see
+		     fonts/SourceCodePro.LICENSE.txt.
+		     Verify a replacement font with tools/check_digit_widths.py. -->
+		<bin
+			name="font_num_sm"
+			size="24"
+			src_path="fonts/SourceCodePro-Medium.ttf"
+			bpp="4"
+			range="0x20,0x2D-0x2E,0x30-0x39"
+			as_file="false"
+		/>
+		<bin
+			name="font_num"
+			size="26"
+			src_path="fonts/SourceCodePro-Semibold.ttf"
+			bpp="4"
+			range="0x20,0x2D-0x2E,0x30-0x39"
+			as_file="false"
+		/>
+		<bin
+			name="font_num_lg"
+			size="44"
+			src_path="fonts/SourceCodePro-Bold.ttf"
+			bpp="4"
+			range="0x20,0x2D-0x2E,0x30-0x39"
 			as_file="false"
 		/>
 
@@ -316,20 +353,26 @@
 
 		<int name="subject_mode_selected" value="1" min_value="1" max_value="6" help="Highlighted mode on home" />
 		<int name="subject_edit_mode" value="1" min_value="1" max_value="6" help="Mode being edited in mode settings" />
+		<int name="subject_edit_target" value="0" min_value="0" max_value="3" help="Which recipe_params_panel field the numeric keypad is editing: 0 closed, 1 water, 2 powder, 3 temp" />
 		<int name="subject_calib_tab" value="0" min_value="0" max_value="2" help="0 water 1 powder 2 scale" />
 		<int name="subject_scale_step" value="1" min_value="1" max_value="3" help="Scale calib wizard step" />
 
 		<int name="subject_cup_present" value="1" min_value="0" max_value="1" help="Cup on scale (sim)" />
 		<int name="subject_pan_present" value="1" min_value="0" max_value="1" help="Scale pan present (sim)" />
 		<int name="subject_scale_calibrated" value="1" min_value="0" max_value="1" help="Scale calibrated (sim)" />
+		<!-- OR of the fault conditions above; XML cannot combine subjects, so
+		     lvgl_ui_project.c recomputes it whenever one of them changes. -->
+		<int name="subject_alert" value="0" min_value="0" max_value="1" help="Any fault: no cup, uncalibrated, out of powder" />
 
 		<int name="subject_work_visible" value="0" min_value="0" max_value="1" help="Show work dialog overlay" />
+		<int name="subject_work_running" value="1" min_value="0" max_value="1" help="1 making, 0 done waiting confirm" />
 		<int name="subject_work_stage" value="1" min_value="1" max_value="3" help="1 water 2 powder 3 stir" />
 		<int name="subject_show_stage_water" value="1" min_value="0" max_value="1" help="Work UI: water block" />
 		<int name="subject_show_stage_powder" value="0" min_value="0" max_value="1" help="Work UI: powder block" />
 		<int name="subject_show_stage_stir" value="0" min_value="0" max_value="1" help="Work UI: stir block" />
 		<int name="subject_show_tip" value="0" min_value="0" max_value="1" help="Show tip dialog" />
 		<int name="subject_show_refill" value="0" min_value="0" max_value="1" help="Show refill dialog" />
+		<int name="subject_show_update" value="0" min_value="0" max_value="1" help="Show firmware update dialog" />
 		<int name="subject_show_calib_water" value="1" min_value="0" max_value="1" />
 		<int name="subject_show_calib_powder" value="0" min_value="0" max_value="1" />
 		<int name="subject_show_calib_scale" value="0" min_value="0" max_value="1" />
@@ -427,6 +470,22 @@
 		<int name="subject_total_dg" value="0" min_value="0" max_value="9" help="Total weight, tenths" />
 		<int name="subject_stir_progress" value="0" min_value="0" max_value="100" help="Stir progress %" />
 		<int name="subject_stir_remain_s" value="0" help="Stir remaining seconds" />
+
+		<!-- Current stage, published by the work timer. The production screen
+		     draws ONE panel from these instead of one panel per stage, so the
+		     layout cannot drift between 出水 / 出粉 / 搅拌. Progress is a
+		     percentage and needs a division, which XML cannot express. -->
+		<string name="subject_stage_name" value="出水" help="Active stage caption" />
+		<string name="subject_stage_unit" value="g" help="Unit of the active stage" />
+		<int name="subject_stage_cur_g" value="0" help="Active stage current value, whole" />
+		<int name="subject_stage_cur_dg" value="0" min_value="0" max_value="9" help="Active stage current value, tenths" />
+		<int name="subject_stage_target_g" value="0" help="Active stage target, whole" />
+		<int name="subject_stage_target_dg" value="0" min_value="0" max_value="9" help="Active stage target, tenths" />
+		<int name="subject_stage_progress" value="0" min_value="0" max_value="100" help="Current stage progress %, also used as overall when averaged" />
+		<int name="subject_prog_water" value="0" min_value="0" max_value="100" help="Water segment 0-100; stays 100 after the stage" />
+		<int name="subject_prog_powder" value="0" min_value="0" max_value="100" help="Powder segment 0-100; stays 100 after the stage" />
+		<int name="subject_prog_stir" value="0" min_value="0" max_value="100" help="Stir segment 0-100" />
+		<int name="subject_stage_frac_visible" value="1" min_value="0" max_value="1" help="0 hides the .x part, for whole-number stages such as seconds" />
 		<int name="subject_scale_weight_g" value="0" help="Live scale weight, whole grams" />
 		<int name="subject_scale_weight_dg" value="0" min_value="0" max_value="9" help="Live scale weight, tenths" />
 
@@ -438,7 +497,24 @@
 
 	<images>
 		<!-- Icons: Lucide (MIT). Raw 256px PNGs in images/icons/raw/ are
-		     downscaled to #icon_size on convert. -->
+		     downscaled to #icon_size on convert.
+		     alert / qr are drawn by images/icons/gen_shapes.py instead of
+		     gen_icons.py, because cairosvg needs a libcairo we do not have
+		     on Windows. -->
+		<convert
+			src="images/icons/raw/alert.png"
+			dest="images/icons/alert.png"
+			width="#icon_size"
+			color_format="argb8888"
+		/>
+		<data name="icon_alert" src_path="images/icons/alert.png" color_format="argb8888" />
+		<convert
+			src="images/icons/raw/qr.png"
+			dest="images/icons/qr.png"
+			width="#icon_size"
+			color_format="argb8888"
+		/>
+		<data name="icon_qr" src_path="images/icons/qr.png" color_format="argb8888" />
 		<convert
 			src="images/icons/raw/arrow_down.png"
 			dest="images/icons/arrow_down.png"

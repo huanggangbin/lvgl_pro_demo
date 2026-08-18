@@ -213,6 +213,18 @@ bool lvgl_ui_project_check_target(uint32_t target);
  */
 #define COLOR_ACCENT_TEXT lv_color_hex(0x10170F)
 /**
+ * Water stage — same as accent
+ */
+#define COLOR_STAGE_WATER lv_color_hex(0xA5D98A)
+/**
+ * Powder stage — warm oat
+ */
+#define COLOR_STAGE_POWDER lv_color_hex(0xD4B86A)
+/**
+ * Stir stage — cool tea
+ */
+#define COLOR_STAGE_STIR lv_color_hex(0x7EB8A8)
+/**
  * Stop / destructive (soft red)
  */
 #define COLOR_DANGER lv_color_hex(0xC45B5B)
@@ -282,6 +294,9 @@ extern lv_font_t * font_h4;
 extern lv_font_t * font_h3;
 extern lv_font_t * font_h2;
 extern lv_font_t * font_h1;
+extern lv_font_t * font_num_sm;
+extern lv_font_t * font_num;
+extern lv_font_t * font_num_lg;
 extern lv_font_t * font_cn;
 extern lv_font_t * font_cn_sm;
 extern lv_font_t * font_cn_title;
@@ -293,6 +308,8 @@ extern lv_font_t * font_cn_action;
  *----------------*/
 
 /* Targets: any */
+extern const void * icon_alert;
+extern const void * icon_qr;
 extern const void * icon_arrow_down;
 extern const void * icon_arrow_left;
 extern const void * icon_arrow_right;
@@ -348,18 +365,22 @@ extern lv_subject_t subject_theme_dark;
 extern lv_subject_t subject_show_keyboard;
 extern lv_subject_t subject_mode_selected;
 extern lv_subject_t subject_edit_mode;
+extern lv_subject_t subject_edit_target;
 extern lv_subject_t subject_calib_tab;
 extern lv_subject_t subject_scale_step;
 extern lv_subject_t subject_cup_present;
 extern lv_subject_t subject_pan_present;
 extern lv_subject_t subject_scale_calibrated;
+extern lv_subject_t subject_alert;
 extern lv_subject_t subject_work_visible;
+extern lv_subject_t subject_work_running;
 extern lv_subject_t subject_work_stage;
 extern lv_subject_t subject_show_stage_water;
 extern lv_subject_t subject_show_stage_powder;
 extern lv_subject_t subject_show_stage_stir;
 extern lv_subject_t subject_show_tip;
 extern lv_subject_t subject_show_refill;
+extern lv_subject_t subject_show_update;
 extern lv_subject_t subject_show_calib_water;
 extern lv_subject_t subject_show_calib_powder;
 extern lv_subject_t subject_show_calib_scale;
@@ -446,6 +467,17 @@ extern lv_subject_t subject_total_g;
 extern lv_subject_t subject_total_dg;
 extern lv_subject_t subject_stir_progress;
 extern lv_subject_t subject_stir_remain_s;
+extern lv_subject_t subject_stage_name;
+extern lv_subject_t subject_stage_unit;
+extern lv_subject_t subject_stage_cur_g;
+extern lv_subject_t subject_stage_cur_dg;
+extern lv_subject_t subject_stage_target_g;
+extern lv_subject_t subject_stage_target_dg;
+extern lv_subject_t subject_stage_progress;
+extern lv_subject_t subject_prog_water;
+extern lv_subject_t subject_prog_powder;
+extern lv_subject_t subject_prog_stir;
+extern lv_subject_t subject_stage_frac_visible;
 extern lv_subject_t subject_scale_weight_g;
 extern lv_subject_t subject_scale_weight_dg;
 extern lv_subject_t subject_wifi_scanned;
@@ -461,6 +493,8 @@ extern lv_subject_t subject_wifi_rssi;
 /*----------------
  * Event Callbacks
  *----------------*/
+
+void matcha_on_numpad(lv_event_t * e);
 
 /**
  * Initialize the component library
@@ -513,12 +547,12 @@ void lvgl_ui_project_init_gen(const char * asset_path);
 #include "components/matcha/mode_selector/mode_selector_gen.h"
 #include "components/matcha/mode_tile/mode_tile_gen.h"
 #include "components/matcha/nav_chip/nav_chip_gen.h"
+#include "components/matcha/param_keypad/param_keypad_gen.h"
 #include "components/matcha/recipe_params_panel/recipe_params_panel_gen.h"
 #include "components/matcha/recipe_readout/recipe_readout_gen.h"
 #include "components/matcha/recipe_stir_panel/recipe_stir_panel_gen.h"
 #include "components/matcha/recipe_summary/recipe_summary_gen.h"
 #include "components/matcha/recipe_temp_chip/recipe_temp_chip_gen.h"
-#include "components/matcha/recipe_work_target/recipe_work_target_gen.h"
 #include "components/matcha/refill_dialog/refill_dialog_gen.h"
 #include "components/matcha/scale_calibration_panel/scale_calibration_panel_gen.h"
 #include "components/matcha/settings_card/settings_card_gen.h"

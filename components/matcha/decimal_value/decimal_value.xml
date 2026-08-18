@@ -6,15 +6,21 @@
 	<api>
 		<prop name="whole" type="subject" default="subject_water_now_g" />
 		<prop name="frac" type="subject" default="subject_water_now_dg" />
+		<prop name="whole_width" type="int" default="48" help="Reserved px for the integer part. 3 monospaced digits = 48px at font_num, 80px at font_num_lg" />
 	</api>
 
 	<!-- Renders "<whole>.<frac>" from two int subjects, because
 	     lv_label_bind_text formats an int subject with a single "%d" and
 	     therefore cannot produce a decimal from one subject.
 	     The digits carry no font of their own: text_font inherits in LVGL, so
-	     the caller sizes this with style_text_font on the instance. -->
+	     the caller sizes this with style_text_font on the instance.
+
+	     The integer part is a fixed box, right aligned, so the total width does
+	     not depend on how many digits are showing. A live counter that grows
+	     from 6.4 to 151.0 would otherwise change width on every tick and, being
+	     centred, slide sideways the whole time. -->
 	<view extends="row" pad="0" gap="0" clickable="false">
-		<lv_label bind_text="$whole" bind_text-fmt="%d" clickable="false" />
+		<lv_label bind_text="$whole" bind_text-fmt="%d" width="$whole_width" style_text_align="right" clickable="false" />
 		<lv_label text="." clickable="false" />
 		<lv_label bind_text="$frac" bind_text-fmt="%d" clickable="false" />
 	</view>

@@ -37,7 +37,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * bar_create(lv_obj_t * parent, lv_subject_t * subject, int32_t min, int32_t max, lv_color_t color);
+lv_obj_t * bar_create(lv_obj_t * parent, lv_subject_t * subject, int32_t min, int32_t max, lv_color_t color, int32_t height);
 
 /**********************
  *      MACROS

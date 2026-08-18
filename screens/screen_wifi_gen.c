@@ -63,11 +63,11 @@ lv_obj_t * screen_wifi_create(void)
         lv_obj_t * column_1 = column_create(column_0, 0, SPACE_MD, 0, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
         lv_obj_set_width(column_1, lv_pct(100));
         lv_obj_bind_flag_if_not_eq(column_1, &subject_wifi_scanned, LV_OBJ_FLAG_HIDDEN, 1);
-        wifi_network_row_create(column_1, "AUTATA-Shop", -48);
+        wifi_network_row_create(column_1, "AUTATA-Shop", -48, "-48 dBm");
 
-        wifi_network_row_create(column_1, "Guest-WiFi", -72);
+        wifi_network_row_create(column_1, "Guest-WiFi", -72, "-72 dBm");
 
-        wifi_network_row_create(column_1, "Office-5G", -61);
+        wifi_network_row_create(column_1, "Office-5G", -61, "-61 dBm");
 
         lv_obj_t * column_2 = column_create(column_0, 0, SPACE_SM, 0, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
         lv_obj_set_width(column_2, lv_pct(100));

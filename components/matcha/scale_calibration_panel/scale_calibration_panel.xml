@@ -87,7 +87,7 @@
 				<bind_flag_if_eq flag="hidden" subject="subject_scale_step1" ref_value="0" />
 				<lv_label text="请清空秤盘" style_text_font="font_cn_title" />
 				<row pad="0" gap="#space_sm" horizontal_align="center" vertical_align="center">
-					<decimal_value whole="subject_scale_weight_g" frac="subject_scale_weight_dg" style_text_font="font_h1" style_text_color="#color_accent" />
+					<decimal_value whole="subject_scale_weight_g" frac="subject_scale_weight_dg" whole_width="80" style_text_font="font_num_lg" style_text_color="#color_accent" />
 					<lv_label text="g" style_text_font="font_h4" style_text_opa="#opa_muted" />
 				</row>
 			</column>
@@ -96,7 +96,7 @@
 				<bind_flag_if_eq flag="hidden" subject="subject_scale_step2" ref_value="0" />
 				<lv_label text="请放置 100g 砝码" style_text_font="font_cn_title" />
 				<row pad="0" gap="#space_sm" horizontal_align="center" vertical_align="center">
-					<decimal_value whole="subject_scale_weight_g" frac="subject_scale_weight_dg" style_text_font="font_h1" style_text_color="#color_accent" />
+					<decimal_value whole="subject_scale_weight_g" frac="subject_scale_weight_dg" whole_width="80" style_text_font="font_num_lg" style_text_color="#color_accent" />
 					<lv_label text="g" style_text_font="font_h4" style_text_opa="#opa_muted" />
 				</row>
 			</column>

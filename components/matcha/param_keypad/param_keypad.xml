@@ -1,0 +1,60 @@
+<component>
+	<previews>
+		<preview name="water" width="320" height="960" style_bg_color="#color_dark_bg">
+			<set_subject name="subject_edit_target" value="1" />
+		</preview>
+		<preview name="powder" width="320" height="960" style_bg_color="#color_dark_bg">
+			<set_subject name="subject_edit_target" value="2" />
+		</preview>
+		<preview name="temp" width="320" height="960" style_bg_color="#color_dark_bg">
+			<set_subject name="subject_edit_target" value="3" />
+		</preview>
+	</previews>
+
+	<!-- Single shared instance for one screen (screen_mode_settings), not one
+	     per recipe_params_panel. Which recipe to write into comes from
+	     subject_edit_mode (already tracks the panel being edited); which field
+	     comes from subject_edit_target (1 water / 2 powder / 3 temp).
+
+	     The "ready" (confirm) key needs the typed text parsed into whole+tenths
+	     and clamped per field, which XML cannot express declaratively — that
+	     part is a real C event_cb (matcha_on_numpad in lvgl_ui_project.c).
+	     It therefore will not do anything in the Pro editor's live WASM
+	     preview (only the layout above previews); verify the actual write via
+	     F5 desktop simulator. Cancel needs no C: it is a plain subject reset. -->
+	<styles>
+		<style
+			name="style_sheet"
+			bg_color="#color_dark_panel"
+			bg_opa="100%"
+			radius="#radius_default"
+			border_width="1"
+			border_color="#color_track"
+			border_opa="#opa_border"
+			pad_all="#space_lg"
+			pad_row="#space_md"
+		/>
+	</styles>
+
+	<view extends="column" width="100%" pad="0" gap="0" floating="true" align="bottom_mid">
+		<bind_flag_if_eq flag="hidden" subject="subject_edit_target" ref_value="0" />
+		<style name="style_sheet" />
+
+		<lv_label text="水量 (g)" style_text_font="font_cn_title" style_text_color="#color_accent">
+			<bind_flag_if_not_eq subject="subject_edit_target" flag="hidden" ref_value="1" />
+		</lv_label>
+		<lv_label text="粉量 (g)" style_text_font="font_cn_title" style_text_color="#color_accent">
+			<bind_flag_if_not_eq subject="subject_edit_target" flag="hidden" ref_value="2" />
+		</lv_label>
+		<lv_label text="水温 (°C)" style_text_font="font_cn_title" style_text_color="#color_accent">
+			<bind_flag_if_not_eq subject="subject_edit_target" flag="hidden" ref_value="3" />
+		</lv_label>
+
+		<text_input name="param_edit_input" text="" placeholder="输入数值" width="100%" />
+
+		<keyboard mode="number" textarea="param_edit_input">
+			<event_cb callback="matcha_on_numpad" trigger="ready" />
+			<subject_set_int_event trigger="cancel" subject="subject_edit_target" value="0" />
+		</keyboard>
+	</view>
+</component>

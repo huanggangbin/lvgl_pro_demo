@@ -7,26 +7,27 @@
 		<prop name="min" type="int" default="0" help="Lowest value" />
 		<prop name="max" type="int" default="100" help="Highest value" />
 		<prop name="color" type="color" default="#color_accent" help="Filled indicator color" />
+		<prop name="height" type="int" default="28" help="Track thickness" />
 	</api>
 
-	<!-- Read-only progress bar following $subject (no knob, not draggable).
-	     Give it a width where you use it. -->
+	<!-- Track only. Overlaying a percent on the fill fights the sage-on-charcoal
+	     palette (light text washes out, dark text vanishes on the empty side).
+	     The caller puts the number under the bar. -->
 	<styles>
-		<style name="style_bar_track" bg_color="#color_track" bg_opa="#opa_muted" radius="#radius_default" />
-		<style name="style_bar_indicator" bg_opa="100%" />
+		<style name="style_bar_track" bg_color="#color_track" bg_opa="100%" radius="100" />
+		<style name="style_bar_indicator" bg_opa="100%" radius="100" />
 	</styles>
 
 	<view
 		extends="lv_bar"
 		width="200"
-		height="#space_md"
+		height="$height"
 		min_value="$min"
 		max_value="$max"
 		bind_value="$subject"
 		style_bg_color-indicator="$color"
 	>
 		<style name="style_bar_track" />
-		<style name="style_bar_track" selector="indicator" />
 		<style name="style_bar_indicator" selector="indicator" />
 	</view>
 </component>

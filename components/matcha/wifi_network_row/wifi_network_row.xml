@@ -2,7 +2,11 @@
 	<previews><preview name="default" width="296" height="68" style_bg_color="#color_dark_bg" /></previews>
 	<api>
 		<prop name="ssid" type="string" default="AUTATA-Shop" />
-		<prop name="rssi" type="int" default="-48" help="Shown in the row and pushed to subject_wifi_rssi on select" />
+		<!-- Two props for one number: the int is what gets published, but a
+		     plain text= attribute takes a const char *, and XML has no way to
+		     format an int into a static string. Keep them in step. -->
+		<prop name="rssi" type="int" default="-48" help="Published to subject_wifi_rssi on select" />
+		<prop name="rssi_text" type="string" default="-48 dBm" help="Display form of rssi" />
 	</api>
 	<styles>
 		<style name="style_row" bg_color="#color_dark_panel" bg_opa="100%" radius="#radius_default" border_width="1" border_color="#color_track" border_opa="#opa_muted" shadow_width="0" pad_hor="#space_lg" flex_main_place="space_between" flex_cross_place="center" flex_track_place="center" />
@@ -16,6 +20,6 @@
 		<subject_set_string_event trigger="clicked" subject="subject_wifi_ssid" value="$ssid" />
 		<subject_set_int_event trigger="clicked" subject="subject_wifi_rssi" value="$rssi" />
 		<lv_label text="$ssid" clickable="false" style_text_font="font_h4" />
-		<lv_label text="$rssi" clickable="false" style_text_font="font_body" style_text_opa="#opa_muted" />
+		<lv_label text="$rssi_text" clickable="false" style_text_font="font_body" style_text_opa="#opa_muted" />
 	</view>
 </component>

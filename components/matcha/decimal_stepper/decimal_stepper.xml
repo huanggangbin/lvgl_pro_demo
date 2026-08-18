@@ -10,11 +10,13 @@
 		<prop name="frac" type="subject" default="subject_r1_water_dg" help="Tenths, 0-9" />
 		<prop name="min" type="int" default="10" />
 		<prop name="max" type="int" default="160" />
+		<prop name="edit_target" type="int" default="0" help="0 disables tap-to-type; 1/2/3 opens param_keypad on subject_edit_target" />
 	</api>
 
 	<styles>
 		<style name="style_step_btn" height="#touch_icon_md" bg_color="#color_chip" bg_opa="100%" radius="#radius_sm" border_width="1" border_color="#color_track" border_opa="#opa_border" shadow_width="0" pad_all="0" flex_main_place="center" flex_cross_place="center" flex_track_place="center" text_color="#color_accent" text_font="font_h5" />
 		<style name="style_step_pressed" bg_color="#color_accent_soft" border_color="#color_accent" border_opa="100%" />
+		<style name="style_value_pressed" opa="60%" />
 	</styles>
 
 	<!-- Two subjects, not one: lv_label_bind_text renders an int subject with a
@@ -26,7 +28,11 @@
 		<row width="100%" pad="0" gap="#space_sm" vertical_align="center">
 			<lv_label text="$label" style_text_font="font_cn" />
 			<container grow="1" pad="0" />
-			<decimal_value whole="$whole" frac="$frac" style_text_font="font_h4" />
+			<lv_obj width="content" height="content" clickable="true" style_pad_all="0" style_border_width="0" style_bg_opa="0%">
+				<style name="style_value_pressed" selector="pressed" />
+				<subject_set_int_event trigger="clicked" subject="subject_edit_target" value="$edit_target" />
+				<decimal_value whole="$whole" frac="$frac" style_text_font="font_num" />
+			</lv_obj>
 			<lv_label text="$unit" width="34" style_text_font="font_body" style_text_opa="#opa_muted" style_text_align="right" />
 		</row>
 

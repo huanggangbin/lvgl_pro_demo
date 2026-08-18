@@ -37,12 +37,12 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/mode_selector/mode_selector_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/mode_tile/mode_tile_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/nav_chip/nav_chip_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/param_keypad/param_keypad_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_params_panel/recipe_params_panel_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_readout/recipe_readout_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_stir_panel/recipe_stir_panel_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_summary/recipe_summary_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_temp_chip/recipe_temp_chip_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/matcha/recipe_work_target/recipe_work_target_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/refill_dialog/refill_dialog_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/scale_calibration_panel/scale_calibration_panel_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/matcha/settings_card/settings_card_gen.c
@@ -81,6 +81,10 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_h3_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_h4_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_h5_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_num_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_num_lg_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_num_sm_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_alert_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_arrow_down_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_arrow_left_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_arrow_right_data.c
@@ -112,6 +116,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_play_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_plus_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_power_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_qr_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_refresh_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_search_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_settings_data.c

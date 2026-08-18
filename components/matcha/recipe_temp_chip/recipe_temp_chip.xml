@@ -9,9 +9,11 @@
 	</api>
 
 	<!-- Target temperature of the recipe being brewed, gated on
-	     subject_mode_selected. -->
+	     subject_mode_selected. The unit is a separate label because font_num
+	     is a digits-only subset and has no ° glyph. -->
 	<view extends="row" pad="0" gap="0" vertical_align="center">
 		<bind_flag_if_not_eq subject="subject_mode_selected" flag="hidden" ref_value="$mode" />
-		<lv_label bind_text="$temp" bind_text-fmt="%d °C" style_text_font="font_h4" style_text_color="#color_accent" />
+		<lv_label bind_text="$temp" bind_text-fmt="%d" width="48" style_text_align="right" style_text_font="font_num" style_text_color="#color_accent" />
+		<lv_label text="°C" style_pad_left="#space_sm" style_text_font="font_h5" style_text_color="#color_accent" />
 	</view>
 </component>

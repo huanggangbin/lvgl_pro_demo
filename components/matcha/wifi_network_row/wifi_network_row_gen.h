@@ -37,7 +37,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * wifi_network_row_create(lv_obj_t * parent, const char * ssid, int32_t rssi);
+lv_obj_t * wifi_network_row_create(lv_obj_t * parent, const char * ssid, int32_t rssi, const char * rssi_text);
 
 /**********************
  *      MACROS

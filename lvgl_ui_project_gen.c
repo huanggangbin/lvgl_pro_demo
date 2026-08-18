@@ -81,6 +81,12 @@ lv_font_t * font_h2;
 extern lv_font_t font_h2_data;
 lv_font_t * font_h1;
 extern lv_font_t font_h1_data;
+lv_font_t * font_num_sm;
+extern lv_font_t font_num_sm_data;
+lv_font_t * font_num;
+extern lv_font_t font_num_data;
+lv_font_t * font_num_lg;
+extern lv_font_t font_num_lg_data;
 lv_font_t * font_cn;
 extern lv_font_t font_cn_data;
 lv_font_t * font_cn_sm;
@@ -95,6 +101,10 @@ extern lv_font_t font_cn_action_data;
  *----------------*/
 
 /* Targets: any */
+const void * icon_alert = NULL;
+extern const void * icon_alert_data;
+const void * icon_qr = NULL;
+extern const void * icon_qr_data;
 const void * icon_arrow_down = NULL;
 extern const void * icon_arrow_down_data;
 const void * icon_arrow_left = NULL;
@@ -216,18 +226,22 @@ lv_subject_t subject_theme_dark;
 lv_subject_t subject_show_keyboard;
 lv_subject_t subject_mode_selected;
 lv_subject_t subject_edit_mode;
+lv_subject_t subject_edit_target;
 lv_subject_t subject_calib_tab;
 lv_subject_t subject_scale_step;
 lv_subject_t subject_cup_present;
 lv_subject_t subject_pan_present;
 lv_subject_t subject_scale_calibrated;
+lv_subject_t subject_alert;
 lv_subject_t subject_work_visible;
+lv_subject_t subject_work_running;
 lv_subject_t subject_work_stage;
 lv_subject_t subject_show_stage_water;
 lv_subject_t subject_show_stage_powder;
 lv_subject_t subject_show_stage_stir;
 lv_subject_t subject_show_tip;
 lv_subject_t subject_show_refill;
+lv_subject_t subject_show_update;
 lv_subject_t subject_show_calib_water;
 lv_subject_t subject_show_calib_powder;
 lv_subject_t subject_show_calib_scale;
@@ -314,6 +328,17 @@ lv_subject_t subject_total_g;
 lv_subject_t subject_total_dg;
 lv_subject_t subject_stir_progress;
 lv_subject_t subject_stir_remain_s;
+lv_subject_t subject_stage_name;
+lv_subject_t subject_stage_unit;
+lv_subject_t subject_stage_cur_g;
+lv_subject_t subject_stage_cur_dg;
+lv_subject_t subject_stage_target_g;
+lv_subject_t subject_stage_target_dg;
+lv_subject_t subject_stage_progress;
+lv_subject_t subject_prog_water;
+lv_subject_t subject_prog_powder;
+lv_subject_t subject_prog_stir;
+lv_subject_t subject_stage_frac_visible;
 lv_subject_t subject_scale_weight_g;
 lv_subject_t subject_scale_weight_dg;
 lv_subject_t subject_wifi_scanned;
@@ -394,6 +419,24 @@ void lvgl_ui_project_init_gen(const char * asset_path)
             font_h1 = &font_h1_data;
 
         }
+        if (!font_num_sm) {
+            /* font_num_sm */
+            /* get font 'font_num_sm' from a C array */
+            font_num_sm = &font_num_sm_data;
+
+        }
+        if (!font_num) {
+            /* font_num */
+            /* get font 'font_num' from a C array */
+            font_num = &font_num_data;
+
+        }
+        if (!font_num_lg) {
+            /* font_num_lg */
+            /* get font 'font_num_lg' from a C array */
+            font_num_lg = &font_num_lg_data;
+
+        }
         if (!font_cn) {
             /* font_cn */
             /* get font 'font_cn' from a C array */
@@ -428,6 +471,14 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     /* Targets: any */
     #if LVGL_UI_PROJECT_CHECK_COMPILE_TARGET(LVGL_UI_PROJECT_TARGET_ALL)
     if (lvgl_ui_project_check_target(LVGL_UI_PROJECT_TARGET_ALL)) {
+        /* icon_alert */
+        if (!icon_alert) {
+            icon_alert = &icon_alert_data;
+        }
+        /* icon_qr */
+        if (!icon_qr) {
+            icon_qr = &icon_qr_data;
+        }
         /* icon_arrow_down */
         if (!icon_arrow_down) {
             icon_arrow_down = &icon_arrow_down_data;
@@ -724,6 +775,9 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_subject_init_int(&subject_edit_mode, 1);
     lv_subject_set_min_value_int(&subject_edit_mode, 1);
     lv_subject_set_max_value_int(&subject_edit_mode, 6);
+    lv_subject_init_int(&subject_edit_target, 0);
+    lv_subject_set_min_value_int(&subject_edit_target, 0);
+    lv_subject_set_max_value_int(&subject_edit_target, 3);
     lv_subject_init_int(&subject_calib_tab, 0);
     lv_subject_set_min_value_int(&subject_calib_tab, 0);
     lv_subject_set_max_value_int(&subject_calib_tab, 2);
@@ -739,9 +793,15 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_subject_init_int(&subject_scale_calibrated, 1);
     lv_subject_set_min_value_int(&subject_scale_calibrated, 0);
     lv_subject_set_max_value_int(&subject_scale_calibrated, 1);
+    lv_subject_init_int(&subject_alert, 0);
+    lv_subject_set_min_value_int(&subject_alert, 0);
+    lv_subject_set_max_value_int(&subject_alert, 1);
     lv_subject_init_int(&subject_work_visible, 0);
     lv_subject_set_min_value_int(&subject_work_visible, 0);
     lv_subject_set_max_value_int(&subject_work_visible, 1);
+    lv_subject_init_int(&subject_work_running, 1);
+    lv_subject_set_min_value_int(&subject_work_running, 0);
+    lv_subject_set_max_value_int(&subject_work_running, 1);
     lv_subject_init_int(&subject_work_stage, 1);
     lv_subject_set_min_value_int(&subject_work_stage, 1);
     lv_subject_set_max_value_int(&subject_work_stage, 3);
@@ -760,6 +820,9 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_subject_init_int(&subject_show_refill, 0);
     lv_subject_set_min_value_int(&subject_show_refill, 0);
     lv_subject_set_max_value_int(&subject_show_refill, 1);
+    lv_subject_init_int(&subject_show_update, 0);
+    lv_subject_set_min_value_int(&subject_show_update, 0);
+    lv_subject_set_max_value_int(&subject_show_update, 1);
     lv_subject_init_int(&subject_show_calib_water, 1);
     lv_subject_set_min_value_int(&subject_show_calib_water, 0);
     lv_subject_set_max_value_int(&subject_show_calib_water, 1);
@@ -1040,6 +1103,45 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_subject_set_min_value_int(&subject_stir_progress, 0);
     lv_subject_set_max_value_int(&subject_stir_progress, 100);
     lv_subject_init_int(&subject_stir_remain_s, 0);
+    static char subject_stage_name_buf[UI_SUBJECT_STRING_LENGTH];
+    static char subject_stage_name_prev_buf[UI_SUBJECT_STRING_LENGTH];
+    lv_subject_init_string(&subject_stage_name,
+                           subject_stage_name_buf,
+                           subject_stage_name_prev_buf,
+                           UI_SUBJECT_STRING_LENGTH,
+                           "出水"
+                          );
+    static char subject_stage_unit_buf[UI_SUBJECT_STRING_LENGTH];
+    static char subject_stage_unit_prev_buf[UI_SUBJECT_STRING_LENGTH];
+    lv_subject_init_string(&subject_stage_unit,
+                           subject_stage_unit_buf,
+                           subject_stage_unit_prev_buf,
+                           UI_SUBJECT_STRING_LENGTH,
+                           "g"
+                          );
+    lv_subject_init_int(&subject_stage_cur_g, 0);
+    lv_subject_init_int(&subject_stage_cur_dg, 0);
+    lv_subject_set_min_value_int(&subject_stage_cur_dg, 0);
+    lv_subject_set_max_value_int(&subject_stage_cur_dg, 9);
+    lv_subject_init_int(&subject_stage_target_g, 0);
+    lv_subject_init_int(&subject_stage_target_dg, 0);
+    lv_subject_set_min_value_int(&subject_stage_target_dg, 0);
+    lv_subject_set_max_value_int(&subject_stage_target_dg, 9);
+    lv_subject_init_int(&subject_stage_progress, 0);
+    lv_subject_set_min_value_int(&subject_stage_progress, 0);
+    lv_subject_set_max_value_int(&subject_stage_progress, 100);
+    lv_subject_init_int(&subject_prog_water, 0);
+    lv_subject_set_min_value_int(&subject_prog_water, 0);
+    lv_subject_set_max_value_int(&subject_prog_water, 100);
+    lv_subject_init_int(&subject_prog_powder, 0);
+    lv_subject_set_min_value_int(&subject_prog_powder, 0);
+    lv_subject_set_max_value_int(&subject_prog_powder, 100);
+    lv_subject_init_int(&subject_prog_stir, 0);
+    lv_subject_set_min_value_int(&subject_prog_stir, 0);
+    lv_subject_set_max_value_int(&subject_prog_stir, 100);
+    lv_subject_init_int(&subject_stage_frac_visible, 1);
+    lv_subject_set_min_value_int(&subject_stage_frac_visible, 0);
+    lv_subject_set_max_value_int(&subject_stage_frac_visible, 1);
     lv_subject_init_int(&subject_scale_weight_g, 0);
     lv_subject_init_int(&subject_scale_weight_dg, 0);
     lv_subject_set_min_value_int(&subject_scale_weight_dg, 0);
@@ -1079,6 +1181,9 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     check_font(&font_h3, "font_h3");
     check_font(&font_h2, "font_h2");
     check_font(&font_h1, "font_h1");
+    check_font(&font_num_sm, "font_num_sm");
+    check_font(&font_num, "font_num");
+    check_font(&font_num_lg, "font_num_lg");
     check_font(&font_cn, "font_cn");
     check_font(&font_cn_sm, "font_cn_sm");
     check_font(&font_cn_title, "font_cn_title");
@@ -1092,6 +1197,9 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_xml_register_font(NULL, "font_h3", font_h3);
     lv_xml_register_font(NULL, "font_h2", font_h2);
     lv_xml_register_font(NULL, "font_h1", font_h1);
+    lv_xml_register_font(NULL, "font_num_sm", font_num_sm);
+    lv_xml_register_font(NULL, "font_num", font_num);
+    lv_xml_register_font(NULL, "font_num_lg", font_num_lg);
     lv_xml_register_font(NULL, "font_cn", font_cn);
     lv_xml_register_font(NULL, "font_cn_sm", font_cn_sm);
     lv_xml_register_font(NULL, "font_cn_title", font_cn_title);
@@ -1102,18 +1210,22 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "subject_show_keyboard", &subject_show_keyboard);
     lv_xml_register_subject(NULL, "subject_mode_selected", &subject_mode_selected);
     lv_xml_register_subject(NULL, "subject_edit_mode", &subject_edit_mode);
+    lv_xml_register_subject(NULL, "subject_edit_target", &subject_edit_target);
     lv_xml_register_subject(NULL, "subject_calib_tab", &subject_calib_tab);
     lv_xml_register_subject(NULL, "subject_scale_step", &subject_scale_step);
     lv_xml_register_subject(NULL, "subject_cup_present", &subject_cup_present);
     lv_xml_register_subject(NULL, "subject_pan_present", &subject_pan_present);
     lv_xml_register_subject(NULL, "subject_scale_calibrated", &subject_scale_calibrated);
+    lv_xml_register_subject(NULL, "subject_alert", &subject_alert);
     lv_xml_register_subject(NULL, "subject_work_visible", &subject_work_visible);
+    lv_xml_register_subject(NULL, "subject_work_running", &subject_work_running);
     lv_xml_register_subject(NULL, "subject_work_stage", &subject_work_stage);
     lv_xml_register_subject(NULL, "subject_show_stage_water", &subject_show_stage_water);
     lv_xml_register_subject(NULL, "subject_show_stage_powder", &subject_show_stage_powder);
     lv_xml_register_subject(NULL, "subject_show_stage_stir", &subject_show_stage_stir);
     lv_xml_register_subject(NULL, "subject_show_tip", &subject_show_tip);
     lv_xml_register_subject(NULL, "subject_show_refill", &subject_show_refill);
+    lv_xml_register_subject(NULL, "subject_show_update", &subject_show_update);
     lv_xml_register_subject(NULL, "subject_show_calib_water", &subject_show_calib_water);
     lv_xml_register_subject(NULL, "subject_show_calib_powder", &subject_show_calib_powder);
     lv_xml_register_subject(NULL, "subject_show_calib_scale", &subject_show_calib_scale);
@@ -1200,6 +1312,17 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "subject_total_dg", &subject_total_dg);
     lv_xml_register_subject(NULL, "subject_stir_progress", &subject_stir_progress);
     lv_xml_register_subject(NULL, "subject_stir_remain_s", &subject_stir_remain_s);
+    lv_xml_register_subject(NULL, "subject_stage_name", &subject_stage_name);
+    lv_xml_register_subject(NULL, "subject_stage_unit", &subject_stage_unit);
+    lv_xml_register_subject(NULL, "subject_stage_cur_g", &subject_stage_cur_g);
+    lv_xml_register_subject(NULL, "subject_stage_cur_dg", &subject_stage_cur_dg);
+    lv_xml_register_subject(NULL, "subject_stage_target_g", &subject_stage_target_g);
+    lv_xml_register_subject(NULL, "subject_stage_target_dg", &subject_stage_target_dg);
+    lv_xml_register_subject(NULL, "subject_stage_progress", &subject_stage_progress);
+    lv_xml_register_subject(NULL, "subject_prog_water", &subject_prog_water);
+    lv_xml_register_subject(NULL, "subject_prog_powder", &subject_prog_powder);
+    lv_xml_register_subject(NULL, "subject_prog_stir", &subject_prog_stir);
+    lv_xml_register_subject(NULL, "subject_stage_frac_visible", &subject_stage_frac_visible);
     lv_xml_register_subject(NULL, "subject_scale_weight_g", &subject_scale_weight_g);
     lv_xml_register_subject(NULL, "subject_scale_weight_dg", &subject_scale_weight_dg);
     lv_xml_register_subject(NULL, "subject_wifi_scanned", &subject_wifi_scanned);
@@ -1209,12 +1332,15 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "subject_wifi_rssi", &subject_wifi_rssi);
 
     /* Register callbacks */
+    lv_xml_register_event_cb(NULL, "matcha_on_numpad", matcha_on_numpad);
 #endif
 
     /* Register all the global assets so that they won't be created again when globals.xml is parsed.
      * While running in the editor skip this step to update the preview when the XML changes */
 #if defined(LV_USE_XML) && LV_USE_XML && !defined(LV_EDITOR_PREVIEW)
     /* Register images */
+    lv_xml_register_image(NULL, "icon_alert", icon_alert);
+    lv_xml_register_image(NULL, "icon_qr", icon_qr);
     lv_xml_register_image(NULL, "icon_arrow_down", icon_arrow_down);
     lv_xml_register_image(NULL, "icon_arrow_left", icon_arrow_left);
     lv_xml_register_image(NULL, "icon_arrow_right", icon_arrow_right);
@@ -1304,6 +1430,13 @@ bool lvgl_ui_project_check_target(uint32_t target)
 }
 
 /* Callbacks */
+#if defined(LV_EDITOR_PREVIEW)
+void __attribute__((weak)) matcha_on_numpad(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("matcha_on_numpad was called\n");
+}
+#endif
 
 /**********************
  *   STATIC FUNCTIONS

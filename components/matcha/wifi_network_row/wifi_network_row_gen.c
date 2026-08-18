@@ -30,7 +30,7 @@
  *   GLOBAL FUNCTIONS
  **********************/
 
-lv_obj_t * wifi_network_row_create(lv_obj_t * parent, const char * ssid, int32_t rssi)
+lv_obj_t * wifi_network_row_create(lv_obj_t * parent, const char * ssid, int32_t rssi, const char * rssi_text)
 {
     LV_TRACE_OBJ_CREATE("begin");
 
@@ -86,7 +86,7 @@ lv_obj_t * wifi_network_row_create(lv_obj_t * parent, const char * ssid, int32_t
         lv_obj_set_style_text_font(lv_label_0, font_h4, 0);
 
         lv_obj_t * lv_label_1 = lv_label_create(lv_button_0);
-        lv_label_set_text(lv_label_1, rssi);
+        lv_label_set_text(lv_label_1, rssi_text);
         lv_obj_set_flag(lv_label_1, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_set_style_text_font(lv_label_1, font_body, 0);
         lv_obj_set_style_text_opa(lv_label_1, OPA_MUTED, 0);

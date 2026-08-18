@@ -14,9 +14,9 @@
 				</lv_label>
 				<column width="100%" pad="0" gap="#space_md">
 					<bind_flag_if_not_eq subject="subject_wifi_scanned" flag="hidden" ref_value="1" />
-					<wifi_network_row ssid="AUTATA-Shop" rssi="-48" />
-					<wifi_network_row ssid="Guest-WiFi" rssi="-72" />
-					<wifi_network_row ssid="Office-5G" rssi="-61" />
+					<wifi_network_row ssid="AUTATA-Shop" rssi="-48" rssi_text="-48 dBm" />
+					<wifi_network_row ssid="Guest-WiFi" rssi="-72" rssi_text="-72 dBm" />
+					<wifi_network_row ssid="Office-5G" rssi="-61" rssi_text="-61 dBm" />
 				</column>
 
 				<column width="100%" pad="0" gap="#space_sm">

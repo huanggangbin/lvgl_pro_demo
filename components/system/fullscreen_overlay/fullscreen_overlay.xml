@@ -12,7 +12,9 @@
 		<style name="style_fullscreen" bg_color="#color_dark_bg" bg_opa="100%" border_width="0" pad_all="0" />
 	</styles>
 
-	<view extends="lv_obj" width="100%" height="100%" floating="true" align="center" flex_flow="column">
+	<!-- Default hidden at create: WASM screen preview may paint the overlay
+	     before subject bindings apply. Use expression syntax, not hidden="true". -->
+	<view extends="lv_obj" width="100%" height="100%" floating="true" align="center" flex_flow="column" hidden="{true}">
 		<style name="style_fullscreen" />
 		<bind_flag_if_eq flag="hidden" subject="$visible_subject" ref_value="0" />
 		<container name="content" width="100%" height="100%" pad="0" />

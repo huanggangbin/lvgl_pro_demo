@@ -1,0 +1,13 @@
+Source Code Pro is used here for live numeric readouts only (digits, dot,
+minus, space). It is monospaced, which keeps a counting value from changing
+width as it runs.
+
+Copyright 2010-2019 Adobe (http://www.adobe.com/), with Reserved Font Name
+'Source'. Source is a trademark of Adobe in the United States and/or other
+countries.
+
+Licensed under the SIL Open Font License, Version 1.1.
+Full text: https://scripts.sil.org/OFL
+
+The OFL permits embedding in commercial products. The font must not be sold
+by itself, and any derivative renamed away from the reserved name 'Source'.

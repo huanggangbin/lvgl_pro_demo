@@ -175,8 +175,8 @@ lv_obj_t * scale_calibration_panel_create(lv_obj_t * parent)
         lv_obj_set_style_text_font(lv_label_9, font_cn_title, 0);
 
         lv_obj_t * row_6 = row_create(column_3, 0, SPACE_SM, 0, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
-        lv_obj_t * decimal_value_0 = decimal_value_create(row_6, &subject_scale_weight_g, &subject_scale_weight_dg);
-        lv_obj_set_style_text_font(decimal_value_0, font_h1, 0);
+        lv_obj_t * decimal_value_0 = decimal_value_create(row_6, &subject_scale_weight_g, &subject_scale_weight_dg, 80);
+        lv_obj_set_style_text_font(decimal_value_0, font_num_lg, 0);
         lv_obj_set_style_text_color(decimal_value_0, COLOR_ACCENT, 0);
 
         lv_obj_t * lv_label_10 = lv_label_create(row_6);
@@ -192,8 +192,8 @@ lv_obj_t * scale_calibration_panel_create(lv_obj_t * parent)
         lv_obj_set_style_text_font(lv_label_11, font_cn_title, 0);
 
         lv_obj_t * row_7 = row_create(column_4, 0, SPACE_SM, 0, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
-        lv_obj_t * decimal_value_1 = decimal_value_create(row_7, &subject_scale_weight_g, &subject_scale_weight_dg);
-        lv_obj_set_style_text_font(decimal_value_1, font_h1, 0);
+        lv_obj_t * decimal_value_1 = decimal_value_create(row_7, &subject_scale_weight_g, &subject_scale_weight_dg, 80);
+        lv_obj_set_style_text_font(decimal_value_1, font_num_lg, 0);
         lv_obj_set_style_text_color(decimal_value_1, COLOR_ACCENT, 0);
 
         lv_obj_t * lv_label_12 = lv_label_create(row_7);

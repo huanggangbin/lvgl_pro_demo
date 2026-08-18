@@ -18,15 +18,15 @@
 		<bind_flag_if_not_eq subject="subject_mode_selected" flag="hidden" ref_value="$mode" />
 		<column grow="1" gap="#space_xs" pad="0" clickable="false">
 			<lv_label text="水量 g" clickable="false" style_text_font="font_cn" style_text_opa="#opa_muted" />
-			<decimal_value whole="$water_g" frac="$water_dg" style_text_font="font_h4" />
+			<decimal_value whole="$water_g" frac="$water_dg" style_text_font="font_num" />
 		</column>
 		<column grow="1" gap="#space_xs" pad="0" clickable="false">
 			<lv_label text="粉量 g" clickable="false" style_text_font="font_cn" style_text_opa="#opa_muted" />
-			<decimal_value whole="$powder_g" frac="$powder_dg" style_text_font="font_h4" />
+			<decimal_value whole="$powder_g" frac="$powder_dg" style_text_font="font_num" />
 		</column>
 		<column grow="1" gap="#space_xs" pad="0" clickable="false">
 			<lv_label text="水温 °C" clickable="false" style_text_font="font_cn" style_text_opa="#opa_muted" />
-			<lv_label bind_text="$temp" bind_text-fmt="%d" width="100%" long_mode="clip" clickable="false" style_text_font="font_h4" />
+			<lv_label bind_text="$temp" bind_text-fmt="%d" width="100%" long_mode="clip" clickable="false" style_text_font="font_num" />
 		</column>
 	</view>
 </component>

@@ -62,6 +62,7 @@ lv_obj_t * fullscreen_overlay_create(lv_obj_t * parent, lv_subject_t * visible_s
         lv_obj_set_flag(lv_obj_0, LV_OBJ_FLAG_FLOATING, true);
         lv_obj_set_align(lv_obj_0, LV_ALIGN_CENTER);
         lv_obj_set_flex_flow(lv_obj_0, LV_FLEX_FLOW_COLUMN);
+        lv_obj_set_flag(lv_obj_0, LV_OBJ_FLAG_HIDDEN, true);
 
         lv_obj_add_style(lv_obj_0, &style_fullscreen, 0);
         lv_obj_bind_flag_if_eq(lv_obj_0, visible_subject, LV_OBJ_FLAG_HIDDEN, 0);
