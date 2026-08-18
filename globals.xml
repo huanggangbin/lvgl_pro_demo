@@ -84,15 +84,23 @@
 	     So font_body starts at 22 (1.77 mm cap) and anything carrying a
 	     number the operator reads uses font_h4 (26) or larger. -->
 	<fonts>
-		<!-- Keyboard symbols (backspace/enter/OK/arrows). Firmware uses
-		     sparse cmap; Pro preview WASM may still crash on this font. -->
+		<!-- FontAwesome MUST stay as several tiny ranges. One sparse
+		     range 0xF00C–0xF8A2 makes a ~2200-slot cmap; Pro WASM then
+		     crashes (table index is out of bounds) and the preview
+		     canvas keeps its size but paints nothing. -->
+		<bin name="font_sym_nl" size="22" src_path="fonts/FontAwesome5.ttf" bpp="4" range="0xF8A2" as_file="false" />
+		<bin name="font_sym_bs" size="22" src_path="fonts/FontAwesome5.ttf" bpp="4" range="0xF55A" as_file="false" lv_fallback="font_sym_nl" />
+		<bin name="font_sym_kb" size="22" src_path="fonts/FontAwesome5.ttf" bpp="4" range="0xF11C" as_file="false" lv_fallback="font_sym_bs" />
+		<bin name="font_sym_ud" size="22" src_path="fonts/FontAwesome5.ttf" bpp="4" range="0xF077-0xF078" as_file="false" lv_fallback="font_sym_kb" />
+		<bin name="font_sym_lr" size="22" src_path="fonts/FontAwesome5.ttf" bpp="4" range="0xF053-0xF054" as_file="false" lv_fallback="font_sym_ud" />
 		<bin
 			name="font_body_symbols"
 			size="22"
 			src_path="fonts/FontAwesome5.ttf"
 			bpp="4"
-			range="0xF00C,0xF00D,0xF053-0xF054,0xF077-0xF078,0xF11C,0xF55A,0xF8A2"
+			range="0xF00C,0xF00D"
 			as_file="false"
+			lv_fallback="font_sym_lr"
 		/>
 		<bin
 			name="font_body"

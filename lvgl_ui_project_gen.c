@@ -67,6 +67,16 @@ lv_obj_t * screen_wifi = NULL;
  * Fonts
  *----------------*/
 
+lv_font_t * font_sym_nl;
+extern lv_font_t font_sym_nl_data;
+lv_font_t * font_sym_bs;
+extern lv_font_t font_sym_bs_data;
+lv_font_t * font_sym_kb;
+extern lv_font_t font_sym_kb_data;
+lv_font_t * font_sym_ud;
+extern lv_font_t font_sym_ud_data;
+lv_font_t * font_sym_lr;
+extern lv_font_t font_sym_lr_data;
 lv_font_t * font_body_symbols;
 extern lv_font_t font_body_symbols_data;
 lv_font_t * font_body;
@@ -377,6 +387,36 @@ void lvgl_ui_project_init_gen(const char * asset_path)
 
     #if LVGL_UI_PROJECT_CHECK_COMPILE_TARGET(LVGL_UI_PROJECT_TARGET_ALL)
     if (lvgl_ui_project_check_target(LVGL_UI_PROJECT_TARGET_ALL)) {
+        if (!font_sym_nl) {
+            /* font_sym_nl */
+            /* get font 'font_sym_nl' from a C array */
+            font_sym_nl = &font_sym_nl_data;
+
+        }
+        if (!font_sym_bs) {
+            /* font_sym_bs */
+            /* get font 'font_sym_bs' from a C array */
+            font_sym_bs = &font_sym_bs_data;
+
+        }
+        if (!font_sym_kb) {
+            /* font_sym_kb */
+            /* get font 'font_sym_kb' from a C array */
+            font_sym_kb = &font_sym_kb_data;
+
+        }
+        if (!font_sym_ud) {
+            /* font_sym_ud */
+            /* get font 'font_sym_ud' from a C array */
+            font_sym_ud = &font_sym_ud_data;
+
+        }
+        if (!font_sym_lr) {
+            /* font_sym_lr */
+            /* get font 'font_sym_lr' from a C array */
+            font_sym_lr = &font_sym_lr_data;
+
+        }
         if (!font_body_symbols) {
             /* font_body_symbols */
             /* get font 'font_body_symbols' from a C array */
@@ -1174,6 +1214,11 @@ void lvgl_ui_project_init_gen(const char * asset_path)
 
     /* Check all fonts / default if needed. This prevents fonts that are used in one target but
        defined in another from causing assertion failures during rendering of the Preview. */
+    check_font(&font_sym_nl, "font_sym_nl");
+    check_font(&font_sym_bs, "font_sym_bs");
+    check_font(&font_sym_kb, "font_sym_kb");
+    check_font(&font_sym_ud, "font_sym_ud");
+    check_font(&font_sym_lr, "font_sym_lr");
     check_font(&font_body_symbols, "font_body_symbols");
     check_font(&font_body, "font_body");
     check_font(&font_h5, "font_h5");
@@ -1190,6 +1235,11 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     check_font(&font_cn_action, "font_cn_action");
 
     /* Register fonts */
+    lv_xml_register_font(NULL, "font_sym_nl", font_sym_nl);
+    lv_xml_register_font(NULL, "font_sym_bs", font_sym_bs);
+    lv_xml_register_font(NULL, "font_sym_kb", font_sym_kb);
+    lv_xml_register_font(NULL, "font_sym_ud", font_sym_ud);
+    lv_xml_register_font(NULL, "font_sym_lr", font_sym_lr);
     lv_xml_register_font(NULL, "font_body_symbols", font_body_symbols);
     lv_xml_register_font(NULL, "font_body", font_body);
     lv_xml_register_font(NULL, "font_h5", font_h5);

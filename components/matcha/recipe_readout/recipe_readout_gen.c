@@ -45,7 +45,7 @@ lv_obj_t * recipe_readout_create(lv_obj_t * parent, int32_t mode, lv_subject_t *
         lv_obj_set_flag(row_0, LV_OBJ_FLAG_CLICKABLE, false);
 
         lv_obj_bind_flag_if_not_eq(row_0, &subject_mode_selected, LV_OBJ_FLAG_HIDDEN, mode);
-        lv_obj_t * column_0 = column_create(row_0, 0, SPACE_XS, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+        lv_obj_t * column_0 = column_create(row_0, 0, SPACE_XS, 1, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START);
         lv_obj_set_flag(column_0, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_t * lv_label_0 = lv_label_create(column_0);
         lv_label_set_text(lv_label_0, "水量 g");
@@ -56,7 +56,7 @@ lv_obj_t * recipe_readout_create(lv_obj_t * parent, int32_t mode, lv_subject_t *
         lv_obj_t * decimal_value_0 = decimal_value_create(column_0, water_g, water_dg, 48);
         lv_obj_set_style_text_font(decimal_value_0, font_num, 0);
 
-        lv_obj_t * column_1 = column_create(row_0, 0, SPACE_XS, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+        lv_obj_t * column_1 = column_create(row_0, 0, SPACE_XS, 1, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START);
         lv_obj_set_flag(column_1, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_t * lv_label_1 = lv_label_create(column_1);
         lv_label_set_text(lv_label_1, "粉量 g");
@@ -67,7 +67,7 @@ lv_obj_t * recipe_readout_create(lv_obj_t * parent, int32_t mode, lv_subject_t *
         lv_obj_t * decimal_value_1 = decimal_value_create(column_1, powder_g, powder_dg, 48);
         lv_obj_set_style_text_font(decimal_value_1, font_num, 0);
 
-        lv_obj_t * column_2 = column_create(row_0, 0, SPACE_XS, 1, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+        lv_obj_t * column_2 = column_create(row_0, 0, SPACE_XS, 1, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START);
         lv_obj_set_flag(column_2, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_t * lv_label_2 = lv_label_create(column_2);
         lv_label_set_text(lv_label_2, "水温 °C");
@@ -77,8 +77,6 @@ lv_obj_t * recipe_readout_create(lv_obj_t * parent, int32_t mode, lv_subject_t *
 
         lv_obj_t * lv_label_3 = lv_label_create(column_2);
         lv_label_bind_text(lv_label_3, temp, "%d");
-        lv_obj_set_width(lv_label_3, lv_pct(100));
-        lv_label_set_long_mode(lv_label_3, LV_LABEL_LONG_MODE_CLIP);
         lv_obj_set_flag(lv_label_3, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_set_style_text_font(lv_label_3, font_num, 0);
 

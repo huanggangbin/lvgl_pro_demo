@@ -84,6 +84,11 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_num_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_num_lg_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_num_sm_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_sym_bs_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_sym_kb_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_sym_lr_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_sym_nl_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_sym_ud_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_alert_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_arrow_down_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_arrow_left_data.c

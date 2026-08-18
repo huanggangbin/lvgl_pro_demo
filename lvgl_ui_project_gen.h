@@ -287,6 +287,11 @@ extern lv_style_t style_matcha_secondary_action;
  *----------------*/
 
 /* Targets: any */
+extern lv_font_t * font_sym_nl;
+extern lv_font_t * font_sym_bs;
+extern lv_font_t * font_sym_kb;
+extern lv_font_t * font_sym_ud;
+extern lv_font_t * font_sym_lr;
 extern lv_font_t * font_body_symbols;
 extern lv_font_t * font_body;
 extern lv_font_t * font_h5;
